@@ -99,7 +99,7 @@
 - name: "Black Fen Way"
   latitude: 52.42068
   longitude: 0.30061
-  description: "A rural route on the outskirts of Ely in the Fens of East Anglia, winding through farmland and open fields towards the River Great Ouse."
+  description: "A rural route on the outskirts of Ely, East Anglia, winding through farmland and open fields towards the River Great Ouse."
 
 - name: "Walton-on-the-Naze"
   latitude: 51.86480
@@ -109,28 +109,46 @@
 - name: "East Tilbury"
   latitude: 51.48550
   longitude: 0.41402
-  description: "Open farmland, rough grassland and scrub within the Thames Estuary providing a varied landscape for wildlife."
+  description: "Open farmland, rough grassland and scrub bordering the Thames Estuary."
 
 - name: "Walberswick"
   latitude: 52.30988
   longitude: 1.66358
-  description: "A patchwork of coastal reedbeds, saltmarsh and tidal waterways"
+  description: "A patchwork of coastal reedbeds, saltmarsh and tidal waterways."
   image: "/assets/images/Walberswick_SuttonHoo/Grayling_2.JPG"
 
 - name: "Sutton Hoo"
   latitude: 52.09442
   longitude: 1.34094
-  description: "An Anglo-Saxon archaeological site with mosaic of open grassland, heathland and woodland edges"
+  description: "An Anglo-Saxon archaeological site with mosaic of open grassland, heathland and woodland edges."
   image: "/assets/images/Walberswick_SuttonHoo/Grayling_4.jpg"
 
 - name: "Welney"
   latitude: 52.52840
   longitude: 0.27877
-  description: "Wetland reserve in the heart of the Fens, renowned for its seasonal floods, rich birdlife and expansive views across the Ouse Washes"
+  description: "Wetland reserve in the heart of the Fens with expansive views across the Ouse Washes."
 
 - name: "Lakenheath"
   latitude: 52.44507
   longitude: 0.49789
-  description: "Mosaic of reedbeds, wet woodland and fenland habitats, amid the surrounding agricultural landscape"
+  description: "Mosaic of reedbeds, wet woodland and fenland habitats."
   image: "/assets/images/Lakenheath/Common_lizard_1.JPG"
+
+- name: "València Botanic Gardens"
+  latitude: 39.47697
+  longitude: -0.38624
+  description: "An oasis of greenery, exotic plants and towering palms."
+  image: "/assets/images/Valencia/Burbul_1.jpg"
+  
+- name: "Turia Gardens"
+  latitude: 39.461197
+  longitude: -0.35899
+  description: "A sprawling green corridor with palm-lined paths and landscaped gardens."
+  image: "/assets/images/Valencia/Langs_short_tailed_blue_2a.jpg"
+  
+- name: "l'Albufera"
+  latitude: 39.33836
+  longitude: -0.31865
+  description: "Coastal lagoon surrounded by rice fields, reedbeds and Mediterranean wetlands."
+  image: "/assets/images/Valencia/Pasha_2.JPG"
   
