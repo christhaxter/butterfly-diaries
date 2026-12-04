@@ -5,7 +5,7 @@ date: 2025-09-12
 location: "Étang du Scamandre & Pont des Tourradons, Montpellier"
 image: "/assets/images/Montpellier/Long_tailed_blue_2a.JPG"
 image_alt: "Long-tailed blue"
-excerpt_text: "A Suffolk adventure, from shingle paths to Saxon burial mounds, with a gray surprise."
+excerpt_text: "Exploring the wetlands and lagoons of the Petite Camargue, with a few unexpected wildlife encounters along the way."
 tags:
   - Swallowtail
   - Western bath white
@@ -78,7 +78,7 @@ night herons!
 Amazing, that was a new species for me. 
 
 <figure class="report-figure">
-  <img src="/butterfly-diaries/assets/images/Montpellier/Great_white_egret.JPG"
+  <img src="/butterfly-diaries/assets/images/Montpellier/Great_white_egret.jpg"
        alt="Great White Egret">
   <figcaption>Great White Egret</figcaption>
 </figure>
