@@ -17,6 +17,9 @@ tags:
 sites:
   - name: Étang du Scamandre
     species:
+      - Small white
+  - name: Pont des Tourradons
+    species:
       - Swallowtail
       - Western bath white
       - Long-tailed blue
