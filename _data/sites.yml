@@ -153,14 +153,14 @@
   image: "/assets/images/Valencia/Pasha_2a.jpg"
   
 - name: "Étang du Scamandre"
-  latitude: 43.61202
-  longitude: 4.34424
+  latitude: 43.61080
+  longitude: 4.34301
   description: "Wetland reserve of reedbeds, marshes and Mediterranean lagoons in the Petite Camargue."
   image: "/assets/images/Montpellier/Flamingos_1.JPG"
 
 - name: "Pont des Tourradons"
-  latitude: 43.61938
-  longitude: 4.26026
+  latitude: 43.61919
+  longitude: 4.25986
   description: "Marshes and waterways of the Petite Camargue, surrounded by reedbeds and wetland wildlife."
   image: "/assets/images/Montpellier/Long_tailed_blue_2a.JPG"
   
