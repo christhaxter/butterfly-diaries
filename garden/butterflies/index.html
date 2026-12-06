@@ -1,20 +1,48 @@
 ---
 layout: default
-title: Garden butterflies
+title: Butterflies
 description: Butterflies recorded in the garden throughout the year.
 ---
 
-<div class="page-content garden-category">
+<div class="journal-list">
 
-  <h1>Butterflies</h1>
+  <h1 class="page-title">Butterflies</h1>
 
-  <p>
+  <p class="page-intro">
     An ongoing record of the butterflies visiting the garden,
     including seasonal arrivals, familiar regulars and unexpected visitors.
   </p>
 
-  <div class="garden-chapters">
-    <!-- Add links to individual butterfly chapters here -->
-  </div>
+  <article class="journal-entry">
+
+    <a class="journal-entry-image"
+       href="{{ '/garden/butterflies/wall-brown.html' | relative_url }}">
+      <img src="{{ '/assets/images/Wall.JPG' | relative_url }}"
+           alt="Wall brown butterfly">
+    </a>
+
+    <div class="journal-entry-text">
+
+      <p class="journal-entry-date">9 September 2026</p>
+
+      <h2 class="journal-entry-title">
+        <a href="{{ '/garden/butterflies/wall-brown.html' | relative_url }}">
+          Another visit from the wall brown
+        </a>
+      </h2>
+
+      <p class="journal-entry-excerpt">
+        Another appearance from the wall brown in the garden,
+        continuing a remarkable run of sightings close to home.
+      </p>
+
+      <a class="read-more"
+         href="{{ '/garden/butterflies/wall-brown.html' | relative_url }}">
+        Read note →
+      </a>
+
+    </div>
+
+  </article>
 
 </div>
