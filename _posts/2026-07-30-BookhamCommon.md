@@ -253,7 +253,7 @@ dotted around.
   
 It is hard to know what is the best course of action to take in these cases. Should I stick with 
 a spot where one has been seen? Should I visit other potential promising areas? I figured, given 
-my new friend had just seen it in that specific spot, thatvwas the best move.
+my new friend had just seen it in that specific spot, that was the best move.
 
 I chose to spend most of the remaining time around these exact bushes. However, no hairstreaks 
 showed, only browns, and another neat but paler Jersey tiger moth.
