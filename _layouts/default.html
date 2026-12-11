@@ -244,6 +244,50 @@
         dropdown.classList.remove('is-open');
       });
     });
+    
+    // Lightbox for photographs in individual diary posts
+    {% if page.collection == "posts" %}
+
+    const postFigures = document.querySelectorAll(
+      '.site-main figure.report-figure, ' +
+      '.site-main figure.report-photo-stack, ' +
+      '.site-main figure.report-photo-pair, ' +
+      '.site-main figure.report-photo-trio'
+    );
+
+    postFigures.forEach(function (figure) {
+      const caption = figure.querySelector('figcaption');
+      const captionText = caption ? caption.textContent.trim() : '';
+
+      figure.querySelectorAll('img').forEach(function (photo) {
+        photo.classList.add('post-lightbox-image');
+        photo.setAttribute('tabindex', '0');
+        photo.setAttribute('role', 'button');
+
+        function showPhoto() {
+          lightboxImage.src = photo.currentSrc || photo.src;
+          lightboxImage.alt = photo.alt || '';
+
+          lightboxSpecies.textContent = captionText;
+          lightboxDetails.textContent = '';
+
+          lightbox.classList.add('is-open');
+          lightbox.setAttribute('aria-hidden', 'false');
+          closeButton.focus();
+        }
+
+        photo.addEventListener('click', showPhoto);
+
+        photo.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            showPhoto();
+          }
+        });
+      });
+    });
+
+    {% endif %}
   </script>
 
 </body>

@@ -1346,4 +1346,13 @@ details.places-index a:hover {
   }
 }
 
+/* Clickable photographs in diary posts */
+.post-lightbox-image {
+  cursor: zoom-in;
+}
+
+.post-lightbox-image:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
 
