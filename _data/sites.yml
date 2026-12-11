@@ -163,4 +163,27 @@
   longitude: 4.25986
   description: "Marshes and waterways of the Petite Camargue, surrounded by reedbeds and wetland wildlife."
   image: "/assets/images/Montpellier/Long_tailed_blue_2a.JPG"
+
+- name: "Park šuma Marjan"
+  latitude: 43.50839
+  longitude: 16.42726
+  description: "Mediterranean pine woodland, scrub and rocky limestone slopes."
+  image: "/assets/images/Split/Wall_brown.JPG"
   
+- name: "Šolta"
+  latitude: 43.39526
+  longitude: 16.29898
+  description: "Mediterranean island landscape of rocky coastline, pebble beaches, pine woodland, maquis scrub, olive groves and vineyards."
+  image: "/assets/images/Split/Cardinal_2.JPG"
+
+- name: "Šibenik & Amadria Park"
+  latitude: 43.69982
+  longitude: 15.89391
+  description: "Adriatic coastal habitats, pine woodland, Mediterranean scrub and landscaped resort gardens."
+  image: "/assets/images/Split/Red_winged_grasshopper.jpg"
+  
+- name: "Krka National Park"
+  latitude: 43.69982
+  longitude: 15.89391
+  description: "Limestone river landscapes, waterfalls, freshwater habitats, riparian woodland, Mediterranean scrub and rocky karst slopes."
+  image: "/assets/images/Split/Pygmy_cormorants.jpg"
