@@ -268,8 +268,8 @@
           lightboxImage.src = photo.currentSrc || photo.src;
           lightboxImage.alt = photo.alt || '';
 
-          lightboxSpecies.textContent = captionText;
-          lightboxDetails.textContent = '';
+          lightboxSpecies.textContent = '';
+          lightboxDetails.textContent = caption;
 
           lightbox.classList.add('is-open');
           lightbox.setAttribute('aria-hidden', 'false');
