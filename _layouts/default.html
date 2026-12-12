@@ -77,8 +77,13 @@
     </div>
   </header>
 
-  <main class="site-main">
+  <main class="site-main" id="top">
     {{ content }}
+    {% if page.collection == "posts" or page.path contains "garden/" %}
+      <p class="back-to-top">
+        <a href="#top">↑ Back to top</a>
+      </p>
+    {% endif %}
   </main>
 
   {% if page.collection == "posts" and page.tags.size > 0 %}
