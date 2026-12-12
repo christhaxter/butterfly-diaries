@@ -79,55 +79,56 @@
 
   <main class="site-main" id="top">
     {{ content }}
+
+    {% if page.collection == "posts" and page.tags.size > 0 %}
+      <section class="post-tags">
+        <h2>Filed under</h2>
+        <ul class="tag-list">
+          {% for tag in page.tags %}
+            <li>
+              <a href="{{ '/tags/' | relative_url }}?tag={{ tag | uri_escape }}">
+                {{ tag }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {% if page.collection == "posts" %}
+      {% capture share_text %}{{ page.title }} — Butterfly Diaries 🦋 {{ page.url | absolute_url }}{% endcapture %}
+
+      <section class="post-sharing">
+        <h2>Enjoyed this field trip?</h2>
+        <p>Share this report:</p>
+
+        <nav class="share-links" aria-label="Share this report">
+          <a href="https://bsky.app/intent/compose?text={{ share_text | strip | url_encode }}"
+             target="_blank" rel="noopener noreferrer">Bluesky</a>
+
+          <a href="https://twitter.com/intent/tweet?text={{ page.title | uri_escape }}&url={{ page.url | absolute_url | url_encode }}"
+             target="_blank" rel="noopener noreferrer">X</a>
+
+          <a href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}"
+             target="_blank" rel="noopener noreferrer">Facebook</a>
+        </nav>
+
+        <button
+          type="button"
+          class="copy-link-button"
+          data-share-url="{{ page.url | absolute_url }}">
+          Copy link
+        </button>
+      </section>
+    {% endif %}
+
+    {% if page.collection == "posts" or page.path contains "garden/" %}
+      <p class="back-to-top">
+        <a href="#top">↑ Back to top</a>
+      </p>
+    {% endif %}
+
   </main>
-
-  {% if page.collection == "posts" and page.tags.size > 0 %}
-    <section class="post-tags">
-      <h2>Filed under</h2>
-      <ul class="tag-list">
-        {% for tag in page.tags %}
-          <li>
-            <a href="{{ '/tags/' | relative_url }}?tag={{ tag | uri_escape }}">
-              {{ tag }}
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
-    </section>
-  {% endif %}
-
-  {% if page.collection == "posts" %}
-    {% capture share_text %}{{ page.title }} — Butterfly Diaries 🦋 {{ page.url | absolute_url }}{% endcapture %}
-
-    <section class="post-sharing">
-      <h2>Enjoyed this field trip?</h2>
-      <p>Share this report:</p>
-
-      <nav class="share-links" aria-label="Share this report">
-        <a href="https://bsky.app/intent/compose?text={{ share_text | strip | url_encode }}"
-           target="_blank" rel="noopener noreferrer">Bluesky</a>
-
-        <a href="https://twitter.com/intent/tweet?text={{ page.title | uri_escape }}&url={{ page.url | absolute_url | url_encode }}"
-           target="_blank" rel="noopener noreferrer">X</a>
-
-        <a href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}"
-           target="_blank" rel="noopener noreferrer">Facebook</a>
-      </nav>
-
-      <button
-        type="button"
-        class="copy-link-button"
-        data-share-url="{{ page.url | absolute_url }}">
-        Copy link
-      </button>
-    </section>
-  {% endif %}
-
-  {% if page.collection == "posts" or page.path contains "garden/" %}
-    <p class="back-to-top">
-      <a href="#top">↑ Back to top</a>
-    </p>
-  {% endif %}
   
   <footer class="site-footer">
     <p>Butterfly Diaries · © Chris Thaxter 2026 · All rights reserved</p>
@@ -275,7 +276,7 @@
           lightboxImage.alt = photo.alt || '';
 
           lightboxSpecies.textContent = '';
-          lightboxDetails.textContent = caption.textContent.trim();
+          lightboxDetails.textContent = captionText;
 
           lightbox.classList.add('is-open');
           lightbox.setAttribute('aria-hidden', 'false');
