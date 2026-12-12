@@ -4,17 +4,44 @@ title: Garden birds
 description: Birds recorded in and around the garden.
 ---
 
-<div class="page-content garden-category">
+<div class="journal-list">
 
-  <h1>Birds</h1>
+  <h1 class="page-title">Birds</h1>
 
-  <p>
+  <p class="page-intro">
     An ongoing record of the birds visiting the garden, from regular
     visitors to occasional appearances throughout the year.
   </p>
 
-  <div class="garden-chapters">
-    <!-- Add links to individual bird chapters here -->
-  </div>
+  <article class="journal-entry">
 
+    <a class="journal-entry-image"
+       href="{{ '/garden/birds/sightings/' | relative_url }}">
+      <img src="{{ '/assets/images/Garden/birds/Dark_eyed_junco_5.jpg' | relative_url }}"
+           alt="Dark-eyed junco">
+    </a>
+
+    <div class="journal-entry-text">
+
+      <p class="journal-entry-date">11 December 2026</p>
+
+      <h2 class="journal-entry-title">
+        <a href="{{ '/garden/birds/sightings/' | relative_url }}">
+          Birds in the garden
+        </a>
+      </h2>
+
+      <p class="journal-entry-excerpt">
+        An ongoing record of the birds visiting the garden, from regular visitors to occasional appearances throughout the year.
+      </p>
+
+      <a class="read-more"
+         href="{{ '/garden/birds/sightings/' | relative_url }}">
+        Read note →
+      </a>
+
+    </div>
+
+  </article>
+  
 </div>
