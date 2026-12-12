@@ -410,15 +410,20 @@ tags:
 
 <hr class="report-divider">
 
+{% if page.tags %}
 <section class="post-tags">
   <h2>Filed under</h2>
   <ul class="tag-list">
-    <li><a href="{{ '/tags/' | relative_url }}?tag=Ring%20Ouzel">Ring ouzel</a></li>
-    <li><a href="{{ '/tags/' | relative_url }}?tag=Dark-eyed%20junco">Dark-eyed junco</a></li>
-    <li><a href="{{ '/tags/' | relative_url }}?tag=Black%20redstart">Black redstart</a></li>
-    <li><a href="{{ '/tags/' | relative_url }}?tag=Garden">Garden</a></li>
+    {% for tag in page.tags %}
+      <li>
+        <a href="{{ '/tags/' | relative_url }}?tag={{ tag | url_encode }}">
+          {{ tag }}
+        </a>
+      </li>
+    {% endfor %}
   </ul>
 </section>
+{% endif %}
 
 {% capture share_text %}{{ page.title }} — Butterfly Diaries 🦋 {{ page.url | absolute_url }}{% endcapture %}
 

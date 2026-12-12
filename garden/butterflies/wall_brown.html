@@ -359,7 +359,46 @@ Amazing.
   </a>.
 </p>
 
-<p>
-  
-</p>
+<hr class="report-divider">
+
+{% if page.tags %}
+<section class="post-tags">
+  <h2>Filed under</h2>
+  <ul class="tag-list">
+    {% for tag in page.tags %}
+      <li>
+        <a href="{{ '/tags/' | relative_url }}?tag={{ tag | url_encode }}">
+          {{ tag }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% capture share_text %}{{ page.title }} — Butterfly Diaries 🦋 {{ page.url | absolute_url }}{% endcapture %}
+
+<section class="post-sharing">
+  <h2>Enjoyed this page?</h2>
+  <p>Share this page:</p>
+
+  <nav class="share-links" aria-label="Share this page">
+    <a href="https://bsky.app/intent/compose?text={{ share_text | strip | url_encode }}"
+       target="_blank" rel="noopener noreferrer">Bluesky</a>
+
+    <a href="https://twitter.com/intent/tweet?text={{ page.title | uri_escape }}&url={{ page.url | absolute_url | url_encode }}"
+       target="_blank" rel="noopener noreferrer">X</a>
+
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}"
+       target="_blank" rel="noopener noreferrer">Facebook</a>
+  </nav>
+
+  <button
+    type="button"
+    class="copy-link-button"
+    data-share-url="{{ page.url | absolute_url }}">
+    Copy link
+  </button>
+</section>
+
 </div>
