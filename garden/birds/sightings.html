@@ -403,4 +403,39 @@ excerpt_text: "A collection of some quite unusual bird sightings in the garden, 
   </figcaption>
 </figure>
 
+<hr class="report-divider">
+
+<section class="post-tags">
+  <h2>Filed under</h2>
+  <ul class="tag-list">
+    <li><a href="{{ '/tags/' | relative_url }}?tag=Ring%20Ouzel">Ring ouzel</a></li>
+    <li><a href="{{ '/tags/' | relative_url }}?tag=Dark-eyed%20junco">Dark-eyed junco</a></li>
+    <li><a href="{{ '/tags/' | relative_url }}?tag=Black%20redstart">Black redstart</a></li>
+    <li><a href="{{ '/tags/' | relative_url }}?tag=Garden">Garden</a></li>
+  </ul>
+</section>
+
+<section class="post-sharing">
+  <h2>Enjoyed this page?</h2>
+  <p>Share this page:</p>
+
+  <nav class="share-links" aria-label="Share this page">
+    <a href="https://bsky.app/intent/compose?text={{ page.title | append: ' — Butterfly Diaries 🦋 ' | append: page.url | absolute_url | url_encode }}"
+       target="_blank" rel="noopener noreferrer">Bluesky</a>
+
+    <a href="https://twitter.com/intent/tweet?text={{ page.title | uri_escape }}&url={{ page.url | absolute_url | url_encode }}"
+       target="_blank" rel="noopener noreferrer">X</a>
+
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}"
+       target="_blank" rel="noopener noreferrer">Facebook</a>
+  </nav>
+
+  <button
+    type="button"
+    class="copy-link-button"
+    data-share-url="{{ page.url | absolute_url }}">
+    Copy link
+  </button>
+</section>
+
 </div>
