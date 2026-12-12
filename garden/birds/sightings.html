@@ -415,12 +415,14 @@ excerpt_text: "A collection of some quite unusual bird sightings in the garden, 
   </ul>
 </section>
 
+{% capture share_text %}{{ page.title }} — Butterfly Diaries 🦋 {{ page.url | absolute_url }}{% endcapture %}
+
 <section class="post-sharing">
   <h2>Enjoyed this page?</h2>
   <p>Share this page:</p>
 
   <nav class="share-links" aria-label="Share this page">
-    <a href="https://bsky.app/intent/compose?text={{ page.title | append: ' — Butterfly Diaries 🦋 ' | append: page.url | absolute_url | url_encode }}"
+    <a href="https://bsky.app/intent/compose?text={{ share_text | strip | url_encode }}"
        target="_blank" rel="noopener noreferrer">Bluesky</a>
 
     <a href="https://twitter.com/intent/tweet?text={{ page.title | uri_escape }}&url={{ page.url | absolute_url | url_encode }}"
