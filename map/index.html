@@ -11,6 +11,117 @@ permalink: /map/
   visited in search of butterflies. Click on the markers to discover more.
 </p>
 
+<div id="species-filter">
+  <div class="species-filter-row">
+    <label for="species-select">Find a species:</label>
+    <select id="species-select">
+      <option value="">Select a species...</option>
+    </select>
+    <button type="button" id="add-species">Add species</button>
+  </div>
+
+  <div id="selected-species">
+    <span class="species-filter-heading">Selected species:</span>
+    <span id="species-selection-list">None</span>
+    <button type="button" id="clear-species">Clear all</button>
+  </div>
+
+  <div id="species-map-key">
+    <span class="species-filter-heading">Map key — number of selected species recorded:</span>
+    <span class="species-key-item"><i class="species-key-dot count-1"></i> 1</span>
+    <span class="species-key-item"><i class="species-key-dot count-2"></i> 2</span>
+    <span class="species-key-item"><i class="species-key-dot count-3"></i> 3</span>
+    <span class="species-key-item"><i class="species-key-dot count-4"></i> 4</span>
+    <span class="species-key-item"><i class="species-key-dot count-5"></i> 5+</span>
+  </div>
+</div>
+
+<style>
+  #species-filter {
+    margin: 15px 0;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: #fff;
+    font-size: 14px;
+  }
+
+  .species-filter-row,
+  #selected-species,
+  #species-map-key {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #selected-species,
+  #species-map-key {
+    margin-top: 10px;
+  }
+
+  #species-select {
+    max-width: 260px;
+    padding: 5px;
+  }
+
+  #species-filter button {
+    padding: 5px 9px;
+    cursor: pointer;
+  }
+
+  .species-filter-heading {
+    font-weight: bold;
+  }
+
+  .species-selection {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: #eee;
+  }
+
+  .species-remove {
+    border: none;
+    background: transparent;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0 2px !important;
+  }
+
+  .species-key-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .species-key-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #d7191c;
+  }
+
+  .species-key-dot.count-2 { background: #b51217; }
+  .species-key-dot.count-3 { background: #900d12; }
+  .species-key-dot.count-4 { background: #6d080d; }
+  .species-key-dot.count-5 { background: #480408; }
+
+  @media (max-width: 600px) {
+    #species-filter {
+      font-size: 13px;
+    }
+
+    #species-select {
+      max-width: 100%;
+      flex: 1 1 160px;
+    }
+  }
+</style>
+
 <div id="butterfly-map"></div>
 
 <link
@@ -246,7 +357,159 @@ permalink: /map/
     {% endfor %}
   ];
   
-    // Highlight a site when arriving from a journal post.
+    // Build a unique list of species recorded in diary posts.
+  // Species names are normalised for matching, but displayed as recorded.
+  function normaliseSpecies(name) {
+    return String(name).trim().toLowerCase();
+  }
+
+  const speciesOptions = new Map();
+
+  posts.forEach(function (post) {
+    (post.sites || []).forEach(function (siteRecord) {
+      (siteRecord.species || []).forEach(function (species) {
+        const name = String(species).trim();
+
+        if (name) {
+          const key = normaliseSpecies(name);
+
+          if (!speciesOptions.has(key)) {
+            speciesOptions.set(key, name);
+          }
+        }
+      });
+    });
+  });
+
+  const speciesSelect = document.getElementById("species-select");
+
+  Array.from(speciesOptions.entries())
+    .sort(function (a, b) {
+      return a[1].localeCompare(b[1]);
+    })
+    .forEach(function (entry) {
+      const option = document.createElement("option");
+      option.value = entry[0];
+      option.textContent = entry[1];
+      speciesSelect.appendChild(option);
+    });
+
+  // Currently selected species.
+  const selectedSpecies = new Set();
+
+  // Species recorded at each individual map site.
+  const speciesBySiteId = new Map();
+
+  // Markers are styled according to the number of selected species recorded.
+  function applyMarkerAppearance(marker) {
+    const siteId = Array.from(markersBySiteId.entries())
+      .find(function (entry) {
+        return entry[1] === marker;
+      });
+
+    if (!siteId) return;
+
+    const recordedSpecies = speciesBySiteId.get(siteId[0]) || new Set();
+
+    let matchCount = 0;
+
+    selectedSpecies.forEach(function (species) {
+      if (recordedSpecies.has(species)) {
+        matchCount++;
+      }
+    });
+
+    const brightness = {
+      1: 1.05,
+      2: 0.85,
+      3: 0.70,
+      4: 0.57,
+      5: 0.45
+    };
+
+    const icon = marker.getElement();
+
+    if (!icon) return;
+
+    let filter = "";
+
+    if (matchCount > 0) {
+      const level = Math.min(matchCount, 5);
+
+      filter =
+        "hue-rotate(155deg) saturate(2) brightness(" +
+        brightness[level] +
+        ")";
+    }
+
+    if (marker === highlightedMarker) {
+      filter += " drop-shadow(0 0 3px white)";
+    }
+
+    icon.style.filter = filter;
+  }
+
+  function updateSpeciesMarkerStyles() {
+    markersBySiteId.forEach(function (marker) {
+      applyMarkerAppearance(marker);
+    });
+  }
+
+  function renderSelectedSpecies() {
+    const container = document.getElementById("species-selection-list");
+    container.replaceChildren();
+
+    if (selectedSpecies.size === 0) {
+      container.textContent = "None";
+      return;
+    }
+
+    selectedSpecies.forEach(function (species) {
+      const item = document.createElement("span");
+      item.className = "species-selection";
+
+      const name = document.createElement("span");
+      name.textContent = speciesOptions.get(species) || species;
+      item.appendChild(name);
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "species-remove";
+      remove.textContent = "×";
+      remove.title = "Remove " + name.textContent;
+      remove.setAttribute("aria-label", "Remove " + name.textContent);
+
+      remove.addEventListener("click", function () {
+        selectedSpecies.delete(species);
+        renderSelectedSpecies();
+        updateSpeciesMarkerStyles();
+      });
+
+      item.appendChild(remove);
+      container.appendChild(item);
+    });
+  }
+
+  document.getElementById("add-species").addEventListener("click", function () {
+    const species = speciesSelect.value;
+
+    if (!species) return;
+
+    selectedSpecies.add(species);
+    speciesSelect.value = "";
+
+    renderSelectedSpecies();
+    updateSpeciesMarkerStyles();
+  });
+
+  document.getElementById("clear-species").addEventListener("click", function () {
+    selectedSpecies.clear();
+
+    renderSelectedSpecies();
+    updateSpeciesMarkerStyles();
+  });
+  
+  // Highlight a site when arriving from a journal post.
   const markersBySiteId = new Map();
   let highlightedMarker = null;
   let clearHighlightButton = null;
@@ -255,11 +518,12 @@ permalink: /map/
     if (highlightedMarker) {
       highlightedMarker.setZIndexOffset(0);
 
-      const icon = highlightedMarker.getElement();
-      if (icon) icon.style.filter = "";
+      const previousMarker = highlightedMarker;
 
       highlightedMarker.closePopup();
       highlightedMarker = null;
+
+      applyMarkerAppearance(previousMarker);
     }
 
     if (clearHighlightButton) {
@@ -288,11 +552,7 @@ permalink: /map/
     highlightedMarker = marker;
     marker.setZIndexOffset(1000);
 
-    const icon = marker.getElement();
-    if (icon) {
-      icon.style.filter =
-        "hue-rotate(150deg) saturate(2) drop-shadow(0 0 3px white)";
-    }
+    applyMarkerAppearance(marker);
 
     butterflyMap.flyTo(
       marker.getLatLng(),
@@ -380,6 +640,18 @@ permalink: /map/
       .sort(function (a, b) {
         return a.post.sortDate.localeCompare(b.post.sortDate);
       });
+      
+    // Combine species from all diary posts for this site.
+    // A species is counted only once per site.
+    const siteSpecies = new Set();
+
+    matchingPosts.forEach(function (item) {
+      (item.siteRecord.species || []).forEach(function (species) {
+        siteSpecies.add(normaliseSpecies(species));
+      });
+    });
+
+    speciesBySiteId.set(site.id, siteSpecies);
 
     const popup = document.createElement("div");
 
@@ -533,6 +805,9 @@ permalink: /map/
     });
   });
 
+  // Apply the initial species-filter appearance to all markers.
+  updateSpeciesMarkerStyles();
+  
   // Automatically highlight a site specified in the URL.
   const requestedSite = new URLSearchParams(
     window.location.search
