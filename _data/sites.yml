@@ -146,10 +146,10 @@
   description: "A sprawling green corridor with palm-lined paths and landscaped gardens."
   image: "/assets/images/Valencia/Langs_short_tailed_blue_2a.jpg"
   
-- name: "l'Albufera"
+- name: "l'Albufera and Devesa"
   latitude: 39.33836
   longitude: -0.31865
-  description: "Coastal lagoon surrounded by rice fields, reedbeds and Mediterranean wetlands."
+  description: "Coastal lagoon, rice fields and reedbeds, alongside the dunes, pine woodland and Mediterranean scrub of the Devesa."
   image: "/assets/images/Valencia/Pasha_2a.jpg"
   
 - name: "Étang du Scamandre"
