@@ -91,17 +91,9 @@
                 <a href="{{ '/map/' | relative_url }}?site={{ site.name | slugify | url_encode }}">
                   View on map →
                 </a>
-                  {% assign place_id = site.name | slugify %}
-                  {% capture place_anchor %}id="{{ place_id }}"{% endcapture %}
-                  {% assign places_page = site.pages | where: "url", "/places/" | first %}
-                  
-                  {% if places_page.content contains place_anchor %}
-                    <a href="{{ '/places/' | relative_url }}#{{ place_id }}">
-                      Explore places →
-                    </a>
-                  {% else %}
-                    <span class="place-link-unavailable">Explore places →</span>
-                  {% endif %}
+                <a href="{{ '/places/' | relative_url }}#{{ site.name | slugify }}">
+                  Explore places →
+                </a>
               </span>
             </li>
           {% endfor %}
