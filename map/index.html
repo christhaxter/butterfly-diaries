@@ -365,10 +365,6 @@ permalink: /map/
     // Marker highlight click
     markersBySiteId.set(site.id, marker);
 
-    marker.on("click", function () {
-      highlightSite(site.id, true);
-    });
-    
     // Find posts that include this site, and sort them chronologically.
     const matchingPosts = posts
       .map(function (post) {
