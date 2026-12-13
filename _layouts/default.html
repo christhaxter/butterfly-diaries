@@ -81,14 +81,20 @@
     {{ content }}
 
     {% if page.collection == "posts" and page.sites.size > 0 %}
-      <section class="post-map-links">
-        <h2>Find these sites on the map</h2>
+      <section class="post-places">
+        <h2>Explore these places</h2>
         <ul>
           {% for site in page.sites %}
             <li>
-              <a href="{{ '/map/' | relative_url }}?site={{ site.name | slugify | url_encode }}">
-                View {{ site.name }} on the map
-              </a>
+              <strong>{{ site.name }}</strong>
+              <span class="place-navigation">
+                <a href="{{ '/map/' | relative_url }}?site={{ site.name | slugify | url_encode }}">
+                  View on map →
+                </a>
+                <a href="{{ '/places/' | relative_url }}#{{ site.name | slugify }}">
+                  Explore places →
+                </a>
+              </span>
             </li>
           {% endfor %}
         </ul>
