@@ -71,6 +71,8 @@ description: Butterfly habitats and destinations explored on field trips around 
     </div>
   </section>
 
+  <hr class="report-divider">
+
   <section class="place-card" id="totternhoe">
     <img
       class="place-landscape"
@@ -100,6 +102,8 @@ description: Butterfly habitats and destinations explored on field trips around 
     </div>
   </section>
   
+  <hr class="report-divider">
+  
   <section class="place-card" id="hickling-broad">
     <img
       class="place-landscape"
@@ -128,6 +132,8 @@ description: Butterfly habitats and destinations explored on field trips around 
       </p>
     </div>
   </section>
+  
+  <hr class="report-divider">
 
   <section class="place-card" id="fermyn-woods">
     <img
@@ -165,6 +171,8 @@ description: Butterfly habitats and destinations explored on field trips around 
     </div>
   </section>
   
+  <hr class="report-divider">
+  
   <section class="place-card" id="hockley-woods">
     <img
       class="place-landscape"
@@ -197,6 +205,8 @@ description: Butterfly habitats and destinations explored on field trips around 
       </p>
     </div>
   </section>
+  
+  <hr class="report-divider">
 
   <section class="place-card" id="aston-rowant">
     <img
@@ -234,6 +244,8 @@ description: Butterfly habitats and destinations explored on field trips around 
       </p>
     </div>
   </section>
+  
+  <hr class="report-divider">
 
   <section class="place-card" id="beddington-farmlands">
     <img
@@ -267,6 +279,8 @@ description: Butterfly habitats and destinations explored on field trips around 
       </p>
     </div>
   </section>
+  
+  <hr class="report-divider">
 
   <section class="place-card" id="bookham-commons">
     <img
@@ -299,6 +313,8 @@ description: Butterfly habitats and destinations explored on field trips around 
       </p>
     </div>
   </section>
+  
+  <hr class="report-divider">
   
   <section class="place-card" id="ringstead-downs">
     <img
@@ -333,6 +349,8 @@ description: Butterfly habitats and destinations explored on field trips around 
       </p>
     </div>
   </section>
+  
+  <hr class="report-divider">
 
   <section class="place-card" id="ely-common-meadow">
     <img
@@ -366,6 +384,8 @@ description: Butterfly habitats and destinations explored on field trips around 
       </p>
     </div>
   </section>
+  
+  <hr class="report-divider">
 
   <section class="place-card" id="black-fen-way">
     <img
@@ -405,6 +425,8 @@ description: Butterfly habitats and destinations explored on field trips around 
       </p>
     </div>
   </section>
+  
+  <hr class="report-divider">
 
   <section class="place-card" id="walton-on-the-naze">
     <img
@@ -443,6 +465,8 @@ description: Butterfly habitats and destinations explored on field trips around 
       </p>
     </div>
   </section>
+  
+  <hr class="report-divider">
 
   <section class="place-card" id="east-tilbury">
     <img
@@ -478,6 +502,8 @@ description: Butterfly habitats and destinations explored on field trips around 
     </div>
   </section>
   
+  <hr class="report-divider">
+  
   <section class="place-card" id="walberswick">
     <img
       class="place-landscape"
@@ -510,6 +536,8 @@ description: Butterfly habitats and destinations explored on field trips around 
       </p>
     </div>
   </section>
+  
+  <hr class="report-divider">
 
   <section class="place-card" id="sutton-hoo">
     <img
@@ -542,6 +570,8 @@ description: Butterfly habitats and destinations explored on field trips around 
       </p>
     </div>
   </section>
+  
+  <hr class="report-divider">
   
   <section class="place-card" id="l-albufera-and-devesa">
     <img
@@ -581,4 +611,15 @@ description: Butterfly habitats and destinations explored on field trips around 
 <script>
   document.getElementById("place-count").textContent =
     document.querySelectorAll(".place-card").length;
+
+  // Automatically generate map links from each place card's ID.
+  document.querySelectorAll(".place-card").forEach(function (card) {
+    const mapLink = card.querySelector('.place-links a[href*="/map/"]');
+
+    if (!mapLink) return;
+
+    mapLink.href =
+      {{ '/map/' | relative_url | jsonify }} +
+      "?site=" + encodeURIComponent(card.id);
+  });
 </script>
