@@ -235,6 +235,7 @@ permalink: /map/
   const sites = [
     {% for site in site.data.sites %}
     {
+      id: {{ site.name | slugify | jsonify }},
       name: {{ site.name | jsonify }},
       latitude: {{ site.latitude | jsonify }},
       longitude: {{ site.longitude | jsonify }},
@@ -244,11 +245,130 @@ permalink: /map/
     }{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ];
+  
+    // Highlight a site when arriving from a journal post.
+  const markersBySiteId = new Map();
+  let highlightedMarker = null;
+  let clearHighlightButton = null;
+
+  function clearSiteHighlight(updateUrl) {
+    if (highlightedMarker) {
+      highlightedMarker.setZIndexOffset(0);
+
+      const icon = highlightedMarker.getElement();
+      if (icon) icon.style.filter = "";
+
+      highlightedMarker.closePopup();
+      highlightedMarker = null;
+    }
+
+    if (clearHighlightButton) {
+      clearHighlightButton.style.display = "none";
+    }
+
+    if (updateUrl) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("site");
+
+      history.replaceState(
+        {},
+        "",
+        url.pathname + url.search + url.hash
+      );
+    }
+  }
+
+  function highlightSite(siteId, updateUrl) {
+    const marker = markersBySiteId.get(siteId);
+
+    if (!marker) return;
+
+    clearSiteHighlight(false);
+
+    highlightedMarker = marker;
+    marker.setZIndexOffset(1000);
+
+    const icon = marker.getElement();
+    if (icon) {
+      icon.style.filter =
+        "hue-rotate(150deg) saturate(2) drop-shadow(0 0 3px white)";
+    }
+
+    butterflyMap.flyTo(
+      marker.getLatLng(),
+      Math.max(butterflyMap.getZoom(), 10),
+      { duration: 0.8 }
+    );
+
+    marker.openPopup();
+
+    if (clearHighlightButton) {
+      clearHighlightButton.style.display = "block";
+    }
+
+    if (updateUrl) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("site", siteId);
+
+      history.replaceState(
+        {},
+        "",
+        url.pathname + url.search + url.hash
+      );
+    }
+  }
+
+  // Control to remove the highlighted marker.
+  const clearHighlightControl = L.control({
+    position: "topright"
+  });
+
+  clearHighlightControl.onAdd = function () {
+    const container = L.DomUtil.create(
+      "div",
+      "leaflet-bar"
+    );
+
+    clearHighlightButton = L.DomUtil.create(
+      "a",
+      "",
+      container
+    );
+
+    clearHighlightButton.href = "#";
+    clearHighlightButton.textContent = "× Clear highlight";
+    clearHighlightButton.title = "Clear highlighted site";
+    clearHighlightButton.style.width = "auto";
+    clearHighlightButton.style.padding = "0 10px";
+    clearHighlightButton.style.lineHeight = "32px";
+    clearHighlightButton.style.fontSize = "13px";
+    clearHighlightButton.style.fontWeight = "normal";
+    clearHighlightButton.style.display = "none";
+    clearHighlightButton.style.whiteSpace = "nowrap";
+
+    L.DomEvent.disableClickPropagation(container);
+
+    L.DomEvent.on(clearHighlightButton, "click", function (event) {
+      L.DomEvent.preventDefault(event);
+      clearSiteHighlight(true);
+    });
+
+    return container;
+  };
+
+  clearHighlightControl.addTo(butterflyMap);
 
   sites.forEach(function (site) {
     const marker = L.marker([site.latitude, site.longitude])
       .addTo(butterflyMap);
 
+    // Marker highlight click
+    markersBySiteId.set(site.id, marker);
+
+    marker.on("click", function () {
+      highlightSite(site.id, true);
+    });
+    
     // Find posts that include this site, and sort them chronologically.
     const matchingPosts = posts
       .map(function (post) {
@@ -417,4 +537,12 @@ permalink: /map/
     });
   });
 
+  // Automatically highlight a site specified in the URL.
+  const requestedSite = new URLSearchParams(
+    window.location.search
+  ).get("site");
+
+  if (requestedSite && markersBySiteId.has(requestedSite)) {
+    highlightSite(requestedSite, false);
+  }
 </script>

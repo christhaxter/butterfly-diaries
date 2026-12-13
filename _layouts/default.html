@@ -80,6 +80,21 @@
   <main class="site-main" id="top">
     {{ content }}
 
+    {% if page.collection == "posts" and page.sites.size > 0 %}
+      <section class="post-map-links">
+        <h2>Find these sites on the map</h2>
+        <ul>
+          {% for site in page.sites %}
+            <li>
+              <a href="{{ '/map/' | relative_url }}?site={{ site.name | slugify | url_encode }}">
+                View {{ site.name }} on the map
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+    
     {% if page.collection == "posts" and page.tags.size > 0 %}
       <section class="post-tags">
         <h2>Filed under</h2>
