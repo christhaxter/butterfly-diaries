@@ -1356,3 +1356,9 @@ details.places-index a:hover {
   outline-offset: 3px;
 }
 
+/* if place link is unavailable grey out */
+.place-link-unavailable {
+  color: #999;
+  cursor: default;
+}
+
