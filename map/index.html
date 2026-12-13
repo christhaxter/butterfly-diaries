@@ -870,6 +870,16 @@ permalink: /map/
       });
     }
 
+    // Link directly to this site's entry in the Places index.
+    const placesLink = document.createElement("a");
+    placesLink.href =
+      {{ '/places/' | relative_url | jsonify }} + "#" + site.id;
+    placesLink.textContent = "Explore places →";
+    placesLink.style.display = "block";
+    placesLink.style.marginTop = "10px";
+
+    popup.appendChild(placesLink);
+    
     // Keep popups compact on mobile.
     marker.bindPopup(popup, {
       maxWidth: window.matchMedia("(max-width: 600px)").matches ? 220 : 320,
