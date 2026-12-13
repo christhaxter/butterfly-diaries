@@ -12,14 +12,28 @@ permalink: /map/
 </p>
 
 <div id="species-filter">
-  <div class="species-filter-row">
-    <label for="species-select">Find a species:</label>
-    <select id="species-select">
-      <option value="">Select a species...</option>
-    </select>
-    <button type="button" id="add-species">Add species</button>
-  </div>
 
+  <div id="species-filter-searches">
+
+    <div class="species-filter-row">
+      
+      <label for="species-select">Find a species:</label>
+      <select id="species-select">
+        <option value="">Select a species...</option>
+      </select>
+      <button type="button" id="add-species">Add species</button>
+    </div>
+
+    <div class="species-filter-row">
+      <label for="site-select">Find a site:</label>
+      <select id="site-select">
+        <option value="">Select a site...</option>
+      </select>
+      <button type="button" id="find-site">Find site</button>
+    </div>
+    
+  </div>
+  
   <div id="selected-species">
     <span class="species-filter-heading">Selected species:</span>
     <span id="species-selection-list">None</span>
@@ -34,6 +48,7 @@ permalink: /map/
     <span class="species-key-item"><i class="species-key-dot count-4"></i> 4</span>
     <span class="species-key-item"><i class="species-key-dot count-5"></i> 5+</span>
   </div>
+
 </div>
 
 <style>
@@ -46,28 +61,48 @@ permalink: /map/
     font-size: 14px;
   }
 
-  .species-filter-row,
+  /* Species and site searches */
+  #species-filter-searches {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .species-filter-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .species-filter-row label {
+    flex: 0 0 auto;
+  }
+
+  #species-select,
+  #site-select {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 260px;
+    padding: 5px;
+  }
+
+  #species-filter button {
+    flex: 0 0 auto;
+    padding: 5px 9px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Selected species and map key */
   #selected-species,
   #species-map-key {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-  }
-
-  #selected-species,
-  #species-map-key {
     margin-top: 10px;
-  }
-
-  #species-select {
-    max-width: 260px;
-    padding: 5px;
-  }
-
-  #species-filter button {
-    padding: 5px 9px;
-    cursor: pointer;
   }
 
   .species-filter-heading {
@@ -110,14 +145,19 @@ permalink: /map/
   .species-key-dot.count-4 { background: #6d080d; }
   .species-key-dot.count-5 { background: #480408; }
 
+  /* Mobile layout */
   @media (max-width: 600px) {
     #species-filter {
       font-size: 13px;
     }
 
-    #species-select {
-      max-width: 100%;
-      flex: 1 1 160px;
+    #species-filter-searches {
+      grid-template-columns: 1fr;
+    }
+
+    #species-select,
+    #site-select {
+      max-width: none;
     }
   }
 </style>
@@ -357,7 +397,22 @@ permalink: /map/
     {% endfor %}
   ];
   
-    // Build a unique list of species recorded in diary posts.
+  // Populate the site search dropdown alphabetically.
+  const siteSelect = document.getElementById("site-select");
+
+  sites
+    .slice()
+    .sort(function (a, b) {
+      return a.name.localeCompare(b.name);
+    })
+    .forEach(function (site) {
+      const option = document.createElement("option");
+      option.value = site.id;
+      option.textContent = site.name;
+      siteSelect.appendChild(option);
+    });
+  
+  // Build a unique list of species recorded in diary posts.
   // Species names are normalised for matching, but displayed as recorded.
   function normaliseSpecies(name) {
     return String(name).trim().toLowerCase();
@@ -443,6 +498,10 @@ permalink: /map/
     }
 
     if (marker === highlightedMarker) {
+      if (matchCount === 0) {
+        filter = "hue-rotate(150deg) saturate(2)";
+      }
+
       filter += " drop-shadow(0 0 3px white)";
     }
 
@@ -577,6 +636,15 @@ permalink: /map/
       );
     }
   }
+
+  // Find and highlight a selected site.
+  document.getElementById("find-site").addEventListener("click", function () {
+    const siteId = siteSelect.value;
+
+    if (!siteId) return;
+
+    highlightSite(siteId, true);
+  });
 
   // Control to remove the highlighted marker.
   const clearHighlightControl = L.control({
