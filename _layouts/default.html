@@ -93,7 +93,7 @@
                 </a>
                   {% assign place_id = site.name | slugify %}
                   {% capture place_anchor %}id="{{ place_id }}"{% endcapture %}
-                  {% assign places_page = site.pages | where: "path", "places/index.html" | first %}
+                  {% assign places_page = site.pages | where: "url", "/places/" | first %}
                   
                   {% if places_page.content contains place_anchor %}
                     <a href="{{ '/places/' | relative_url }}#{{ place_id }}">
