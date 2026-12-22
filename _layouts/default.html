@@ -41,26 +41,25 @@
             <a href="{{ '/species/' | relative_url }}">Species directory</a>
           </div>
         </div>
-        
-        <div class="nav-dropdown">
-          <a href="#"
-             class="nav-dropdown-toggle nav-dropdown-toggle-only"
-             aria-haspopup="true">
-            Journey <span aria-hidden="true">▾</span>
-          </a>
-
-          <div class="nav-dropdown-menu">
-            <a href="{{ '/journey/' | relative_url }}">Journey overview</a>
-            <a href="{{ '/journey/plans/' | relative_url }}">Plans</a>
-            <a href="{{ '/journey/results/' | relative_url }}">Results</a>
-          </div>
-        </div>
 
         <a href="{{ '/places/' | relative_url }}">Places</a>
         <a href="{{ '/gallery/' | relative_url }}">Gallery</a>
         <a href="{{ '/map/' | relative_url }}">Map</a>
         <a href="{{ '/garden/' | relative_url }}">Garden</a>
 
+        <div class="nav-dropdown">
+          <a href="#"
+             class="nav-dropdown-toggle nav-dropdown-toggle-only"
+             aria-haspopup="true">
+            Stats <span aria-hidden="true">▾</span>
+          </a>
+
+          <div class="nav-dropdown-menu">
+            <a href="{{ '/stats/' | relative_url }}">Explore</a>
+            <a href="{{ '/stats/results/' | relative_url }}">Results</a>
+          </div>
+        </div>
+        
         <div class="nav-dropdown">
           <a href="{{ '/about/' | relative_url }}"
              class="nav-dropdown-toggle"
@@ -69,6 +68,8 @@
           </a>
           <div class="nav-dropdown-menu">
             <a href="{{ '/about/' | relative_url }}">Motivation</a>
+            <a href="{{ '/journey/' | relative_url }}">Journey overview</a>
+            <a href="{{ '/plans/' | relative_url }}">Plans</a>
             <a href="{{ '/kit/' | relative_url }}">My Kit</a>
             <a href="{{ '/contact/' | relative_url }}">Contact</a>
           </div>
