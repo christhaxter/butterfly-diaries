@@ -65,16 +65,39 @@ permalink: /map/
     <div id="species-filter-searches">
 
       <div class="species-filter-row">
-        <label id="species-select-label">Find a species:</label>
+        <label for="species-picker-toggle">Find a species:</label>
       
-        <div
-          id="species-select"
-          class="species-checkbox-list"
-          role="group"
-          aria-labelledby="species-select-label"
-        ></div>
+        <div id="species-picker" class="species-picker">
       
-        <button type="button" id="add-species">Add species</button>
+          <button
+            type="button"
+            id="species-picker-toggle"
+            aria-expanded="false"
+            aria-controls="species-picker-panel"
+          >
+            <span id="species-picker-summary">Select species...</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+      
+          <div id="species-picker-panel" hidden>
+      
+            <div
+              id="species-select"
+              class="species-checkbox-list"
+              role="group"
+              aria-label="Available butterfly species"
+            ></div>
+      
+            <div class="species-picker-actions">
+              <span id="species-pending-count">0 selected</span>
+              <button type="button" id="add-species" disabled>
+                Add selected
+              </button>
+            </div>
+      
+          </div>
+      
+        </div>
       </div>
 
       <div class="species-filter-row">
@@ -244,25 +267,72 @@ permalink: /map/
   }
   
   /* Scrollable multi-species selection list */
-  .species-checkbox-list {
+  /* Species picker */
+  .species-picker {
+    position: relative;
     flex: 1 1 auto;
     min-width: 0;
     max-width: 260px;
-    max-height: 190px;
-    overflow-y: auto;
-    box-sizing: border-box;
+  }
   
-    padding: 6px 8px;
+  #species-picker-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 9px;
+  
     border: 1px solid #ccc;
     border-radius: 4px;
     background: #fff;
+    color: #333;
+  
+    font-size: 13px;
+    font-weight: normal;
+    text-align: left;
+    cursor: pointer;
+  }
+  
+  #species-picker-toggle:hover {
+    background: #f5f5f5;
+  }
+  
+  /* Floating species checklist */
+  #species-picker-panel {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    z-index: 1200;
+  
+    width: 100%;
+    min-width: 230px;
+    box-sizing: border-box;
+  
+    padding: 7px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+  }
+  
+  #species-picker-panel[hidden] {
+    display: none;
+  }
+  
+  .species-checkbox-list {
+    max-height: 190px;
+    overflow-y: auto;
   }
   
   .species-checkbox-option {
     display: flex;
     align-items: center;
     gap: 7px;
-    padding: 3px 0;
+    padding: 5px 3px;
+  
     font-size: 13px;
     cursor: pointer;
   }
@@ -270,6 +340,38 @@ permalink: /map/
   .species-checkbox-option input {
     flex: 0 0 auto;
     margin: 0;
+  }
+  
+  /* Checklist footer */
+  .species-picker-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  
+    margin-top: 7px;
+    padding-top: 8px;
+    border-top: 1px solid #eee;
+  }
+  
+  #species-pending-count {
+    color: #666;
+    font-size: 12px;
+  }
+  
+  #add-species {
+    padding: 6px 10px !important;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #f5f5f5;
+    color: #333;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  
+  #add-species:disabled {
+    opacity: 0.45;
+    cursor: default;
   }
 
   #species-filter button {
@@ -370,14 +472,14 @@ permalink: /map/
     }
 
     .species-filter-row > label {
-      flex: 0 0 auto;
+      flex: 0 0 100%;
     }
     
-    #species-select,
+    .species-picker,
     #site-select {
       max-width: none;
     }
-
+    
     #species-map-key {
       gap: 6px;
       padding: 8px;
@@ -846,8 +948,49 @@ permalink: /map/
     updateFilterIndicator();
   }
 
-  document.getElementById("add-species").addEventListener("click", function () {
+  // Species picker controls.
+  const speciesPicker = document.getElementById("species-picker");
+  const speciesPickerToggle = document.getElementById("species-picker-toggle");
+  const speciesPickerPanel = document.getElementById("species-picker-panel");
+  const speciesPickerSummary = document.getElementById("species-picker-summary");
+  const speciesPendingCount = document.getElementById("species-pending-count");
+  const addSpeciesButton = document.getElementById("add-species");
   
+  // Open or close the species checklist.
+  function setSpeciesPickerOpen(open) {
+    speciesPickerPanel.hidden = !open;
+    speciesPickerToggle.setAttribute("aria-expanded", String(open));
+  }
+  
+  speciesPickerToggle.addEventListener("click", function () {
+    setSpeciesPickerOpen(speciesPickerPanel.hidden);
+  });
+  
+  // Update the pending and applied selection counts.
+  function updateSpeciesPickerDisplay() {
+    const checked = speciesSelect.querySelectorAll(
+      'input[type="checkbox"]:checked'
+    );
+  
+    const pendingCount = checked.length;
+  
+    speciesPendingCount.textContent = pendingCount + " selected";
+  
+    addSpeciesButton.disabled = pendingCount === 0;
+  
+    if (selectedSpecies.size === 0) {
+      speciesPickerSummary.textContent = "Select species...";
+    } else {
+      speciesPickerSummary.textContent =
+        selectedSpecies.size + " species selected";
+    }
+  }
+  
+  // Update the count whenever a checkbox is ticked or unticked.
+  speciesSelect.addEventListener("change", updateSpeciesPickerDisplay);
+  
+  // Add all checked species in one operation.
+  addSpeciesButton.addEventListener("click", function () {
     const checkedSpecies = speciesSelect.querySelectorAll(
       'input[type="checkbox"]:checked'
     );
@@ -861,7 +1004,28 @@ permalink: /map/
   
     renderSelectedSpecies();
     updateSpeciesMarkerStyles();
+  
+    updateSpeciesPickerDisplay();
+    setSpeciesPickerOpen(false);
   });
+  
+  // Close when clicking outside the species picker.
+  document.addEventListener("click", function (event) {
+    if (!speciesPicker.contains(event.target)) {
+      setSpeciesPickerOpen(false);
+    }
+  });
+  
+  // Close when Escape is pressed.
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !speciesPickerPanel.hidden) {
+      setSpeciesPickerOpen(false);
+      speciesPickerToggle.focus();
+    }
+  });
+  
+  // Initialise the display.
+  updateSpeciesPickerDisplay();
 
   document.getElementById("clear-species").addEventListener("click", function () {
     selectedSpecies.clear();
