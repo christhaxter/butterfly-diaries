@@ -1874,7 +1874,7 @@ permalink: /map/
   yearSelect.addEventListener("change", refreshDateFilterOptions);
 
   // Apply the initial date-filter state.
-  updateDateFilters();
+  refreshDateFilterOptions();
 
   // Automatically highlight a site specified in the URL.
   const requestedSite = new URLSearchParams(
