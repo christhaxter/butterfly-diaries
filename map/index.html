@@ -11,60 +11,215 @@ permalink: /map/
   visited in search of butterflies. Click on the markers to discover more.
 </p>
 
-<div id="species-filter">
+<div class="map-controls">
 
-  <div id="species-filter-searches">
+  <!-- Filters toggle -->
+  <button
+    type="button"
+    id="filters-toggle"
+    aria-expanded="false"
+    aria-controls="species-filter"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <line x1="4" y1="6" x2="20" y2="6"/>
+      <circle cx="9" cy="6" r="2" fill="white"/>
+      <line x1="4" y1="12" x2="20" y2="12"/>
+      <circle cx="15" cy="12" r="2" fill="white"/>
+      <line x1="4" y1="18" x2="20" y2="18"/>
+      <circle cx="11" cy="18" r="2" fill="white"/>
+    </svg>
 
-    <div class="species-filter-row">
-      
-      <label for="species-select">Find a species:</label>
-      <select id="species-select">
-        <option value="">Select a species...</option>
-      </select>
-      <button type="button" id="add-species">Add species</button>
+    <span>Filters</span>
+
+    <span id="active-filter-count" hidden>0</span>
+  </button>
+
+</div>
+
+<div class="map-shell">
+
+  <div id="butterfly-map"></div>
+
+  <!-- Collapsible filter panel -->
+  <div id="species-filter" hidden>
+
+    <div class="filter-panel-heading">
+      <strong>Map filters</strong>
+      <button
+        type="button"
+        id="filters-close"
+        aria-label="Close filters"
+      >×</button>
     </div>
 
-    <div class="species-filter-row">
-      <label for="site-select">Find a site:</label>
-      <select id="site-select">
-        <option value="">Select a site...</option>
-      </select>
-      <button type="button" id="find-site">Find site</button>
+    <div id="species-filter-searches">
+
+      <div class="species-filter-row">
+        <label for="species-select">Find a species:</label>
+        <select id="species-select">
+          <option value="">Select a species...</option>
+        </select>
+        <button type="button" id="add-species">Add species</button>
+      </div>
+
+      <div class="species-filter-row">
+        <label for="site-select">Find a site:</label>
+        <select id="site-select">
+          <option value="">Select a site...</option>
+        </select>
+        <button type="button" id="find-site">Find site</button>
+      </div>
+
     </div>
-    
-  </div>
-  
-  <div id="selected-species">
-    <span class="species-filter-heading">Selected species:</span>
-    <span id="species-selection-list">None</span>
-    <button type="button" id="clear-species">Clear all</button>
+
+    <div id="selected-species">
+      <span class="species-filter-heading">Selected species:</span>
+      <span id="species-selection-list">None</span>
+      <button type="button" id="clear-species">Clear all</button>
+    </div>
+
   </div>
 
+  <!-- Permanently visible map key -->
   <div id="species-map-key">
-    <span class="species-filter-heading">Map key — number of selected species recorded:</span>
-    <span class="species-key-item"><i class="species-key-dot count-1"></i> 1</span>
-    <span class="species-key-item"><i class="species-key-dot count-2"></i> 2</span>
-    <span class="species-key-item"><i class="species-key-dot count-3"></i> 3</span>
-    <span class="species-key-item"><i class="species-key-dot count-4"></i> 4</span>
-    <span class="species-key-item"><i class="species-key-dot count-5"></i> 5+</span>
+    <span class="species-filter-heading">
+      Map key — number of selected species recorded:
+    </span>
+
+    <span class="species-key-item">
+      <i class="species-key-dot count-1"></i> 1
+    </span>
+
+    <span class="species-key-item">
+      <i class="species-key-dot count-2"></i> 2
+    </span>
+
+    <span class="species-key-item">
+      <i class="species-key-dot count-3"></i> 3
+    </span>
+
+    <span class="species-key-item">
+      <i class="species-key-dot count-4"></i> 4
+    </span>
+
+    <span class="species-key-item">
+      <i class="species-key-dot count-5"></i> 5+
+    </span>
   </div>
 
 </div>
 
 <style>
-  #species-filter {
-    margin: 15px 0;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
+  /* Map container and overlay positioning */
+  .map-shell {
+    position: relative;
+    width: 100%;
+    margin: 0 0 15px;
+  }
+  
+  /* Filters button */
+  #filters-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  
+    margin: 15px 0 8px;
+    padding: 9px 13px;
+  
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  
     background: #fff;
+    color: #333;
     font-size: 14px;
+    font-weight: 600;
+  
+    cursor: pointer;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.25);
+  }
+
+  #filters-toggle:hover {
+    background: #f5f5f5;
+  }
+
+  #active-filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+
+    border-radius: 10px;
+    background: #b51217;
+    color: white;
+
+    font-size: 11px;
+    font-weight: bold;
+  }
+
+  #active-filter-count[hidden] {
+    display: none;
+  }
+
+  /* Floating filter panel */
+  #species-filter {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1100;
+
+    width: min(540px, calc(100% - 24px));
+    box-sizing: border-box;
+
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+
+    background: #fff;
+    color: #333;
+    font-size: 14px;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+  }
+
+  #species-filter[hidden] {
+    display: none;
+  }
+
+  .filter-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+
+  #filters-close {
+    border: none;
+    background: transparent;
+    color: #555;
+    font-size: 24px;
+    line-height: 1;
+    padding: 0 3px;
+    cursor: pointer;
   }
 
   /* Species and site searches */
   #species-filter-searches {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 
@@ -95,14 +250,15 @@ permalink: /map/
     white-space: nowrap;
   }
 
-  /* Selected species and map key */
-  #selected-species,
-  #species-map-key {
+  /* Selected species */
+  #selected-species {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 10px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
   }
 
   .species-filter-heading {
@@ -126,6 +282,31 @@ permalink: /map/
     padding: 0 2px !important;
   }
 
+  /* Permanently visible map key */
+  #species-map-key {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    max-width: calc(100% - 24px);
+    padding: 9px 12px;
+
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.95);
+
+    color: #333;
+    font-size: 12px;
+
+    box-shadow: 0 1px 5px rgba(0,0,0,0.2);
+  }
+
   .species-key-item {
     display: inline-flex;
     align-items: center;
@@ -147,26 +328,62 @@ permalink: /map/
 
   /* Mobile layout */
   @media (max-width: 600px) {
+
+    #filters-toggle {
+      top: 10px;
+      left: 10px;
+      padding: 9px 12px;
+    }
+
     #species-filter {
+      top: 10px;
+      left: 10px;
+      width: calc(100% - 20px);
+      padding: 12px;
       font-size: 13px;
     }
 
-    #species-filter-searches {
-      grid-template-columns: 1fr;
+    .species-filter-row {
+      flex-wrap: wrap;
+    }
+
+    .species-filter-row label {
+      flex-basis: 100%;
     }
 
     #species-select,
     #site-select {
       max-width: none;
     }
-    
+
+    #species-map-key {
+      bottom: 10px;
+      left: 10px;
+      gap: 6px;
+      padding: 8px;
+      font-size: 11px;
+    }
+
     #species-map-key .species-filter-heading {
       flex-basis: 100%;
     }
   }
-</style>
 
-<div id="butterfly-map"></div>
+  /* Full-screen map also includes its floating controls */
+  .map-shell.map-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+
+  .map-shell.map-fullscreen #butterfly-map {
+    height: 100%;
+    height: 100dvh;
+  }
+</style>
 
 <link
   rel="stylesheet"
@@ -312,7 +529,7 @@ permalink: /map/
       function toggleFullscreen(event) {
         L.DomEvent.preventDefault(event);
 
-        const mapElement = document.getElementById("butterfly-map");
+        const mapElement = document.querySelector(".map-shell");
         const isFullscreen =
           mapElement.classList.contains("map-fullscreen");
 
@@ -459,6 +676,26 @@ permalink: /map/
   // Species recorded at each individual map site.
   const speciesBySiteId = new Map();
 
+  // Update the active-filter indicator.
+  // Species selections count as one active category.
+  // A highlighted site counts as another.
+  function updateFilterIndicator() {
+    let activeCount = 0;
+
+    if (selectedSpecies.size > 0) {
+      activeCount++;
+    }
+
+    if (highlightedMarker !== null) {
+      activeCount++;
+    }
+
+    const indicator = document.getElementById("active-filter-count");
+
+    indicator.textContent = activeCount;
+    indicator.hidden = activeCount === 0;
+  }
+  
   // Markers are styled according to the number of selected species recorded.
   function applyMarkerAppearance(marker) {
     const siteId = Array.from(markersBySiteId.entries())
@@ -524,6 +761,7 @@ permalink: /map/
 
     if (selectedSpecies.size === 0) {
       container.textContent = "None";
+      updateFilterIndicator();
       return;
     }
 
@@ -551,6 +789,8 @@ permalink: /map/
       item.appendChild(remove);
       container.appendChild(item);
     });
+    
+    updateFilterIndicator();
   }
 
   document.getElementById("add-species").addEventListener("click", function () {
@@ -585,6 +825,8 @@ permalink: /map/
 
       highlightedMarker.closePopup();
       highlightedMarker = null;
+      
+      updateFilterIndicator();
 
       applyMarkerAppearance(previousMarker);
     }
@@ -613,6 +855,7 @@ permalink: /map/
     clearSiteHighlight(false);
 
     highlightedMarker = marker;
+    updateFilterIndicator();
     marker.setZIndexOffset(1000);
 
     applyMarkerAppearance(marker);
