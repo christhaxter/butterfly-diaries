@@ -248,33 +248,37 @@ permalink: /map/
   }
 
   .species-filter-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
     align-items: center;
-    flex-wrap: nowrap;
     gap: 8px;
     min-width: 0;
   }
-
-  .species-filter-row label {
-    flex: 0 0 auto;
+  
+  .species-filter-row > label {
+    margin: 0;
   }
 
   #site-select {
-    flex: 1 1 auto;
+    width: 100%;
     min-width: 0;
-    max-width: 260px;
-    padding: 5px;
+    box-sizing: border-box;
+    padding: 6px 9px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
+    color: #333;
+    font-size: 13px;
   }
   
   /* Scrollable multi-species selection list */
   /* Species picker */
   .species-picker {
     position: relative;
-    flex: 1 1 auto;
+    width: 100%;
     min-width: 0;
-    max-width: 260px;
   }
-  
+    
   #species-picker-toggle {
     display: flex;
     align-items: center;
@@ -473,11 +477,6 @@ permalink: /map/
 
     .species-filter-row > label {
       flex: 0 0 100%;
-    }
-    
-    .species-picker,
-    #site-select {
-      max-width: none;
     }
     
     #species-map-key {
@@ -1029,9 +1028,10 @@ permalink: /map/
 
   document.getElementById("clear-species").addEventListener("click", function () {
     selectedSpecies.clear();
-
+  
     renderSelectedSpecies();
     updateSpeciesMarkerStyles();
+    updateSpeciesPickerDisplay();
   });
   
   // Highlight a site when arriving from a journal post.
