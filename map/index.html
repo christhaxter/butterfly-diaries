@@ -72,22 +72,37 @@ permalink: /map/
       </div>
     
       <div class="species-filter-row">
-        <label for="month-select">Find a month:</label>
-        <select id="month-select">
-          <option value="">All months</option>
-          <option value="01">January</option>
-          <option value="02">February</option>
-          <option value="03">March</option>
-          <option value="04">April</option>
-          <option value="05">May</option>
-          <option value="06">June</option>
-          <option value="07">July</option>
-          <option value="08">August</option>
-          <option value="09">September</option>
-          <option value="10">October</option>
-          <option value="11">November</option>
-          <option value="12">December</option>
-        </select>
+        <label for="month-picker-toggle">Find month(s):</label>
+      
+        <div id="month-picker" class="species-picker">
+      
+          <button
+            type="button"
+            id="month-picker-toggle"
+            aria-expanded="false"
+            aria-controls="month-picker-panel"
+          >
+            <span id="month-picker-summary">Select months...</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+      
+          <div id="month-picker-panel" hidden>
+            <div
+              id="month-select"
+              class="species-checkbox-list"
+              role="group"
+              aria-label="Available months"
+            ></div>
+      
+            <div class="species-picker-actions">
+              <span id="month-pending-count">0 selected</span>
+              <button type="button" id="add-months" disabled>
+                Add selected
+              </button>
+            </div>
+          </div>
+      
+        </div>
       </div>
     
       <div class="species-filter-row">
@@ -138,6 +153,12 @@ permalink: /map/
       <span class="species-filter-heading">Selected species:</span>
       <span id="species-selection-list">None</span>
       <button type="button" id="clear-species">Clear all</button>
+    </div>
+
+    <div id="selected-months">
+      <span class="species-filter-heading">Selected months:</span>
+      <span id="month-selection-list">All months</span>
+      <button type="button" id="clear-months">Clear all</button>
     </div>
 
   </div>
@@ -295,9 +316,8 @@ permalink: /map/
     font-size: 13px;
   }
   
-  /* Year and month selectors */
-  #year-select,
-  #month-select {
+  /* Year selector */
+  #year-select {
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
@@ -317,7 +337,8 @@ permalink: /map/
     min-width: 0;
   }
     
-  #species-picker-toggle {
+  #species-picker-toggle,
+  #month-picker-toggle {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -338,12 +359,14 @@ permalink: /map/
     cursor: pointer;
   }
   
-  #species-picker-toggle:hover {
+  #species-picker-toggle:hover,
+  #month-picker-toggle:hover {
     background: #f5f5f5;
   }
   
   /* Floating species checklist */
-  #species-picker-panel {
+  #species-picker-panel,
+  #month-picker-panel {
     position: absolute;
     top: calc(100% + 5px);
     left: 0;
@@ -360,7 +383,8 @@ permalink: /map/
     box-shadow: 0 3px 12px rgba(0,0,0,0.2);
   }
   
-  #species-picker-panel[hidden] {
+  #species-picker-panel[hidden],
+  #month-picker-panel[hidden] {
     display: none;
   }
   
@@ -432,6 +456,15 @@ permalink: /map/
     margin-top: 12px;
     padding-top: 10px;
     border-top: 1px solid #eee;
+  }
+  
+  /* Selected months */
+  #selected-months {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
   }
 
   .species-filter-heading {
@@ -510,11 +543,8 @@ permalink: /map/
     }
 
     .species-filter-row {
-      flex-wrap: wrap;
-    }
-
-    .species-filter-row > label {
-      flex: 0 0 100%;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 5px;
     }
     
     #species-map-key {
@@ -782,6 +812,25 @@ permalink: /map/
     {% endfor %}
   ];
 
+  // Populate the year selector from the dates of all journal posts.
+  const yearSelect = document.getElementById("year-select");
+
+  const availableYears = Array.from(
+    new Set(
+      posts
+        .map(function (post) {
+          return post.sortDate.slice(0, 4);
+        })
+    )
+  ).sort().reverse();
+
+  availableYears.forEach(function (year) {
+    const option = document.createElement("option");
+    option.value = year;
+    option.textContent = year;
+    yearSelect.appendChild(option);
+  });
+  
   // Save the site's base URL before using "site" for individual site records.
   {% assign site_baseurl = site.baseurl %}
 
@@ -862,11 +911,179 @@ permalink: /map/
       speciesSelect.appendChild(option);
     });
 
-  // Currently selected species.
+  // Currently selected species and months.
   const selectedSpecies = new Set();
+  const selectedMonths = new Set();
 
   // Species recorded at each individual map site.
   const speciesBySiteId = new Map();
+
+  // Month names and their corresponding numeric values.
+  const monthNames = [
+    ["01", "January"],
+    ["02", "February"],
+    ["03", "March"],
+    ["04", "April"],
+    ["05", "May"],
+    ["06", "June"],
+    ["07", "July"],
+    ["08", "August"],
+    ["09", "September"],
+    ["10", "October"],
+    ["11", "November"],
+    ["12", "December"]
+  ];
+
+  // Month picker elements.
+  const monthPicker = document.getElementById("month-picker");
+  const monthPickerToggle = document.getElementById("month-picker-toggle");
+  const monthPickerPanel = document.getElementById("month-picker-panel");
+  const monthPickerSummary = document.getElementById("month-picker-summary");
+  const monthSelect = document.getElementById("month-select");
+  const monthPendingCount = document.getElementById("month-pending-count");
+  const addMonthsButton = document.getElementById("add-months");
+
+  // Build the month checklist.
+  monthNames.forEach(function (entry) {
+    const option = document.createElement("label");
+    option.className = "species-checkbox-option";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = entry[0];
+
+    const name = document.createElement("span");
+    name.textContent = entry[1];
+
+    option.appendChild(checkbox);
+    option.appendChild(name);
+
+    monthSelect.appendChild(option);
+  });
+
+  function setMonthPickerOpen(open) {
+    monthPickerPanel.hidden = !open;
+    monthPickerToggle.setAttribute("aria-expanded", String(open));
+  }
+
+  monthPickerToggle.addEventListener("click", function () {
+    setMonthPickerOpen(monthPickerPanel.hidden);
+  });
+
+  function updateMonthPickerDisplay() {
+    const checked = monthSelect.querySelectorAll(
+      'input[type="checkbox"]:checked'
+    );
+
+    const pendingCount = checked.length;
+
+    monthPendingCount.textContent = pendingCount + " selected";
+    addMonthsButton.disabled = pendingCount === 0;
+
+    if (selectedMonths.size === 0) {
+      monthPickerSummary.textContent = "Select months...";
+    } else {
+      monthPickerSummary.textContent =
+        selectedMonths.size + " months selected";
+    }
+  }
+
+  monthSelect.addEventListener("change", updateMonthPickerDisplay);
+
+  function renderSelectedMonths() {
+    const container = document.getElementById("month-selection-list");
+    container.replaceChildren();
+
+    if (selectedMonths.size === 0) {
+      container.textContent = "All months";
+      updateFilterIndicator();
+      return;
+    }
+
+    monthNames.forEach(function (entry) {
+      const month = entry[0];
+
+      if (!selectedMonths.has(month)) return;
+
+      const item = document.createElement("span");
+      item.className = "species-selection";
+
+      const name = document.createElement("span");
+      name.textContent = entry[1];
+      item.appendChild(name);
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "species-remove";
+      remove.textContent = "×";
+      remove.title = "Remove " + entry[1];
+      remove.setAttribute("aria-label", "Remove " + entry[1]);
+
+      remove.addEventListener("click", function () {
+        selectedMonths.delete(month);
+        renderSelectedMonths();
+        updateMonthPickerDisplay();
+        updateDateFilters();
+      });
+
+      item.appendChild(remove);
+      container.appendChild(item);
+    });
+
+    updateFilterIndicator();
+  }
+
+  // Apply all checked months.
+  addMonthsButton.addEventListener("click", function () {
+    const checkedMonths = monthSelect.querySelectorAll(
+      'input[type="checkbox"]:checked'
+    );
+
+    if (checkedMonths.length === 0) return;
+
+    checkedMonths.forEach(function (checkbox) {
+      selectedMonths.add(checkbox.value);
+      checkbox.checked = false;
+    });
+
+    renderSelectedMonths();
+    updateMonthPickerDisplay();
+    updateDateFilters();
+
+    setMonthPickerOpen(false);
+  });
+
+  // Clear all selected months.
+  document.getElementById("clear-months").addEventListener("click", function () {
+    selectedMonths.clear();
+
+    monthSelect.querySelectorAll(
+      'input[type="checkbox"]:checked'
+    ).forEach(function (checkbox) {
+      checkbox.checked = false;
+    });
+
+    renderSelectedMonths();
+    updateMonthPickerDisplay();
+    updateDateFilters();
+  });
+
+  // Close the month picker when clicking outside it.
+  document.addEventListener("click", function (event) {
+    if (!monthPicker.contains(event.target)) {
+      setMonthPickerOpen(false);
+    }
+  });
+
+  // Close the month picker with Escape.
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !monthPickerPanel.hidden) {
+      setMonthPickerOpen(false);
+      monthPickerToggle.focus();
+    }
+  });
+
+  updateMonthPickerDisplay();
 
   // Update the active-filter indicator.
   // Species selections count as one active category.
@@ -878,6 +1095,14 @@ permalink: /map/
       activeCount++;
     }
 
+    if (yearSelect.value) {
+      activeCount++;
+    }
+
+    if (selectedMonths.size > 0) {
+      activeCount++;
+    }
+    
     if (highlightedMarker !== null) {
       activeCount++;
     }
@@ -1193,6 +1418,9 @@ permalink: /map/
 
   clearHighlightControl.addTo(butterflyMap);
 
+  // Keep the complete journal visit history for each site.
+  const postsBySiteId = new Map();
+  
   sites.forEach(function (site) {
     const marker = L.marker([site.latitude, site.longitude])
       .addTo(butterflyMap);
@@ -1215,6 +1443,8 @@ permalink: /map/
       .sort(function (a, b) {
         return a.post.sortDate.localeCompare(b.post.sortDate);
       });
+      
+    postsBySiteId.set(site.id, matchingPosts);
       
     // Combine species from all diary posts for this site.
     // A species is counted only once per site.
@@ -1390,9 +1620,124 @@ permalink: /map/
     });
   });
 
-  // Apply the initial species-filter appearance to all markers.
-  updateSpeciesMarkerStyles();
-  
+  // Apply year and month filters to the map.
+  // These filters control pin visibility and the diary records
+  // used to calculate species marker colouring.
+  function updateDateFilters() {
+    const selectedYear = yearSelect.value;
+
+    const hasDateFilter =
+      selectedYear !== "" || selectedMonths.size > 0;
+
+    const visibleSiteIds = new Set();
+
+    sites.forEach(function (site) {
+      const sitePosts = postsBySiteId.get(site.id) || [];
+
+      const qualifyingPosts = sitePosts.filter(function (item) {
+        const postYear = item.post.sortDate.slice(0, 4);
+        const postMonth = item.post.sortDate.slice(5, 7);
+
+        const yearMatches =
+          !selectedYear || postYear === selectedYear;
+
+        const monthMatches =
+          selectedMonths.size === 0 ||
+          selectedMonths.has(postMonth);
+
+        return yearMatches && monthMatches;
+      });
+
+      // Without date filters, all sites remain visible.
+      // With date filters, a site needs at least one matching visit.
+      const visible =
+        !hasDateFilter || qualifyingPosts.length > 0;
+
+      if (visible) {
+        visibleSiteIds.add(site.id);
+      }
+
+      // Species colouring is based only on posts within
+      // the currently selected date period.
+      const recordedSpecies = new Set();
+
+      qualifyingPosts.forEach(function (item) {
+        (item.siteRecord.species || []).forEach(function (species) {
+          recordedSpecies.add(normaliseSpecies(species));
+        });
+      });
+
+      speciesBySiteId.set(site.id, recordedSpecies);
+    });
+
+    // Clear a highlighted site if the date filters exclude it.
+    if (highlightedMarker) {
+      const highlightedEntry = Array.from(markersBySiteId.entries())
+        .find(function (entry) {
+          return entry[1] === highlightedMarker;
+        });
+
+      if (highlightedEntry && !visibleSiteIds.has(highlightedEntry[0])) {
+        clearSiteHighlight(true);
+      }
+    }
+
+    // Show or hide markers according to the date filters.
+    markersBySiteId.forEach(function (marker, siteId) {
+      if (visibleSiteIds.has(siteId)) {
+        if (!butterflyMap.hasLayer(marker)) {
+          marker.addTo(butterflyMap);
+        }
+      } else {
+        if (butterflyMap.hasLayer(marker)) {
+          butterflyMap.removeLayer(marker);
+        }
+      }
+    });
+
+    // Rebuild the site dropdown using date availability only.
+    // Species selections never affect this list.
+    const previousSiteId = siteSelect.value;
+
+    siteSelect.replaceChildren();
+
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Select a site...";
+    siteSelect.appendChild(placeholder);
+
+    sites
+      .filter(function (site) {
+        return visibleSiteIds.has(site.id);
+      })
+      .slice()
+      .sort(function (a, b) {
+        return a.name.localeCompare(b.name);
+      })
+      .forEach(function (site) {
+        const option = document.createElement("option");
+        option.value = site.id;
+        option.textContent = site.name;
+        siteSelect.appendChild(option);
+      });
+
+    // Retain the current dropdown selection if it is still available.
+    if (visibleSiteIds.has(previousSiteId)) {
+      siteSelect.value = previousSiteId;
+    } else {
+      siteSelect.value = "";
+    }
+
+    updateSpeciesMarkerStyles();
+    updateFilterIndicator();
+  }
+
+  // Changing the year updates the map independently of species selection.
+  yearSelect.addEventListener("change", updateDateFilters);
+
+  // Apply the initial date-filter state.
+  updateDateFilters();
+
   // Automatically highlight a site specified in the URL.
   const requestedSite = new URLSearchParams(
     window.location.search
