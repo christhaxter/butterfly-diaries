@@ -65,10 +65,15 @@ permalink: /map/
     <div id="species-filter-searches">
 
       <div class="species-filter-row">
-        <label for="species-select">Find a species:</label>
-        <select id="species-select">
-          <option value="">Select a species...</option>
-        </select>
+        <label id="species-select-label">Find a species:</label>
+      
+        <div
+          id="species-select"
+          class="species-checkbox-list"
+          role="group"
+          aria-labelledby="species-select-label"
+        ></div>
+      
         <button type="button" id="add-species">Add species</button>
       </div>
 
@@ -231,12 +236,40 @@ permalink: /map/
     flex: 0 0 auto;
   }
 
-  #species-select,
   #site-select {
     flex: 1 1 auto;
     min-width: 0;
     max-width: 260px;
     padding: 5px;
+  }
+  
+  /* Scrollable multi-species selection list */
+  .species-checkbox-list {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 260px;
+    max-height: 190px;
+    overflow-y: auto;
+    box-sizing: border-box;
+  
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
+  }
+  
+  .species-checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 3px 0;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  
+  .species-checkbox-option input {
+    flex: 0 0 auto;
+    margin: 0;
   }
 
   #species-filter button {
@@ -336,10 +369,10 @@ permalink: /map/
       flex-wrap: wrap;
     }
 
-    .species-filter-row label {
-      flex-basis: 100%;
+    .species-filter-row > label {
+      flex: 0 0 auto;
     }
-
+    
     #species-select,
     #site-select {
       max-width: none;
@@ -668,15 +701,25 @@ permalink: /map/
   });
 
   const speciesSelect = document.getElementById("species-select");
-
+  
   Array.from(speciesOptions.entries())
     .sort(function (a, b) {
       return a[1].localeCompare(b[1]);
     })
     .forEach(function (entry) {
-      const option = document.createElement("option");
-      option.value = entry[0];
-      option.textContent = entry[1];
+      const option = document.createElement("label");
+      option.className = "species-checkbox-option";
+  
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.value = entry[0];
+  
+      const name = document.createElement("span");
+      name.textContent = entry[1];
+  
+      option.appendChild(checkbox);
+      option.appendChild(name);
+  
       speciesSelect.appendChild(option);
     });
 
@@ -804,13 +847,18 @@ permalink: /map/
   }
 
   document.getElementById("add-species").addEventListener("click", function () {
-    const species = speciesSelect.value;
-
-    if (!species) return;
-
-    selectedSpecies.add(species);
-    speciesSelect.value = "";
-
+  
+    const checkedSpecies = speciesSelect.querySelectorAll(
+      'input[type="checkbox"]:checked'
+    );
+  
+    if (checkedSpecies.length === 0) return;
+  
+    checkedSpecies.forEach(function (checkbox) {
+      selectedSpecies.add(checkbox.value);
+      checkbox.checked = false;
+    });
+  
     renderSelectedSpecies();
     updateSpeciesMarkerStyles();
   });
