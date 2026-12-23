@@ -90,33 +90,29 @@ permalink: /map/
 
   </div>
 
-  <!-- Permanently visible map key -->
-  <div id="species-map-key">
-    <span class="species-filter-heading">
-      Map key — number of selected species recorded:
-    </span>
+</div>
 
-    <span class="species-key-item">
-      <i class="species-key-dot count-1"></i> 1
-    </span>
+<!-- Permanently visible map key -->
+<div id="species-map-key">
+  <span class="species-filter-heading">
+    Map key — number of selected species recorded:
+  </span>
 
-    <span class="species-key-item">
-      <i class="species-key-dot count-2"></i> 2
-    </span>
-
-    <span class="species-key-item">
-      <i class="species-key-dot count-3"></i> 3
-    </span>
-
-    <span class="species-key-item">
-      <i class="species-key-dot count-4"></i> 4
-    </span>
-
-    <span class="species-key-item">
-      <i class="species-key-dot count-5"></i> 5+
-    </span>
-  </div>
-
+  <span class="species-key-item">
+    <i class="species-key-dot count-1"></i> 1
+  </span>
+  <span class="species-key-item">
+    <i class="species-key-dot count-2"></i> 2
+  </span>
+  <span class="species-key-item">
+    <i class="species-key-dot count-3"></i> 3
+  </span>
+  <span class="species-key-item">
+    <i class="species-key-dot count-4"></i> 4
+  </span>
+  <span class="species-key-item">
+    <i class="species-key-dot count-5"></i> 5+
+  </span>
 </div>
 
 <style>
@@ -284,27 +280,20 @@ permalink: /map/
 
   /* Permanently visible map key */
   #species-map-key {
-    position: absolute;
-    bottom: 12px;
-    left: 12px;
-    z-index: 1000;
-
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-
-    max-width: calc(100% - 24px);
+  
+    margin: 8px 0 15px;
     padding: 9px 12px;
-
+  
     border: 1px solid #ddd;
     border-radius: 6px;
-    background: rgba(255,255,255,0.95);
-
+    background: #fff;
+  
     color: #333;
     font-size: 12px;
-
-    box-shadow: 0 1px 5px rgba(0,0,0,0.2);
   }
 
   .species-key-item {
@@ -357,31 +346,38 @@ permalink: /map/
     }
 
     #species-map-key {
-      bottom: 10px;
-      left: 10px;
       gap: 6px;
       padding: 8px;
       font-size: 11px;
     }
-
+    
     #species-map-key .species-filter-heading {
       flex-basis: 100%;
     }
   }
 
-  /* Full-screen map also includes its floating controls */
+  /* Full-screen map */
   .map-shell.map-fullscreen {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    width: 100%;
-    height: 100%;
-    margin: 0;
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+  
+    z-index: 99999 !important;
+  
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+  
+    margin: 0 !important;
+    padding: 0 !important;
   }
-
+  
   .map-shell.map-fullscreen #butterfly-map {
-    height: 100%;
-    height: 100dvh;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0;
   }
 </style>
 
@@ -398,6 +394,25 @@ permalink: /map/
 ></script>
 
 <script>
+
+  // Open and close the filter panel.
+  const filtersToggle = document.getElementById("filters-toggle");
+  const filtersPanel = document.getElementById("species-filter");
+  const filtersClose = document.getElementById("filters-close");
+  
+  function setFiltersOpen(open) {
+    filtersPanel.hidden = !open;
+    filtersToggle.setAttribute("aria-expanded", String(open));
+  }
+  
+  filtersToggle.addEventListener("click", function () {
+    setFiltersOpen(filtersPanel.hidden);
+  });
+  
+  filtersClose.addEventListener("click", function () {
+    setFiltersOpen(false);
+  });
+  
   const butterflyMap = L.map("butterfly-map", {
     zoomControl: false
   }).setView(
@@ -536,12 +551,14 @@ permalink: /map/
         if (isFullscreen) {
           mapElement.classList.remove("map-fullscreen");
           document.body.style.overflow = "";
+          document.documentElement.style.overflow = "";
           button.textContent = "⛶";
           button.title = "Expand map";
           button.setAttribute("aria-label", "Expand map");
         } else {
           mapElement.classList.add("map-fullscreen");
           document.body.style.overflow = "hidden";
+          document.documentElement.style.overflow = "hidden";
           button.textContent = "×";
           button.title = "Return to page";
           button.setAttribute("aria-label", "Return to page");
@@ -549,7 +566,7 @@ permalink: /map/
 
         setTimeout(function () {
           map.invalidateSize();
-        }, 150);
+        }, 250);
       }
 
       L.DomEvent.on(button, "click", toggleFullscreen);
