@@ -1620,6 +1620,69 @@ permalink: /map/
     });
   });
 
+  /* update the species available to be picked*/
+  function updateAvailableSpecies() {
+    const availableSpecies = new Map();
+  
+    const selectedYear = yearSelect.value;
+  
+    // Gather species from posts matching the selected year and months.
+    posts.forEach(function (post) {
+      const postYear = post.sortDate.slice(0, 4);
+      const postMonth = post.sortDate.slice(5, 7);
+  
+      const yearMatches = !selectedYear || postYear === selectedYear;
+      const monthMatches =
+        selectedMonths.size === 0 || selectedMonths.has(postMonth);
+  
+      if (!yearMatches || !monthMatches) return;
+  
+      (post.sites || []).forEach(function (siteRecord) {
+        (siteRecord.species || []).forEach(function (name) {
+          const displayName = String(name).trim();
+          const key = normaliseSpecies(displayName);
+  
+          if (displayName && !availableSpecies.has(key)) {
+            availableSpecies.set(key, displayName);
+          }
+        });
+      });
+    });
+  
+    // Remove active species filters that are no longer available.
+    Array.from(selectedSpecies).forEach(function (species) {
+      if (!availableSpecies.has(species)) {
+        selectedSpecies.delete(species);
+      }
+    });
+  
+    // Rebuild the species checklist.
+    speciesSelect.innerHTML = "";
+  
+    Array.from(availableSpecies.entries())
+      .sort(function (a, b) {
+        return a[1].localeCompare(b[1]);
+      })
+      .forEach(function (entry) {
+        const label = document.createElement("label");
+        label.className = "species-checkbox-option";
+  
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = entry[0];
+  
+        const name = document.createElement("span");
+        name.textContent = entry[1];
+  
+        label.appendChild(checkbox);
+        label.appendChild(name);
+        speciesSelect.appendChild(label);
+      });
+  
+    renderSelectedSpecies();
+    updateSpeciesPickerDisplay();
+  }
+
   // Apply year and month filters to the map.
   // These filters control pin visibility and the diary records
   // used to calculate species marker colouring.
@@ -1728,6 +1791,7 @@ permalink: /map/
       siteSelect.value = "";
     }
 
+    updateAvailableSpecies();
     updateSpeciesMarkerStyles();
     updateFilterIndicator();
   }
