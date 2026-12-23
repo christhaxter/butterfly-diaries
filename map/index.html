@@ -815,22 +815,6 @@ permalink: /map/
   // Populate the year selector from the dates of all journal posts.
   const yearSelect = document.getElementById("year-select");
 
-  const availableYears = Array.from(
-    new Set(
-      posts
-        .map(function (post) {
-          return post.sortDate.slice(0, 4);
-        })
-    )
-  ).sort().reverse();
-
-  availableYears.forEach(function (year) {
-    const option = document.createElement("option");
-    option.value = year;
-    option.textContent = year;
-    yearSelect.appendChild(option);
-  });
-  
   // Save the site's base URL before using "site" for individual site records.
   {% assign site_baseurl = site.baseurl %}
 
@@ -1023,7 +1007,7 @@ permalink: /map/
         selectedMonths.delete(month);
         renderSelectedMonths();
         updateMonthPickerDisplay();
-        updateDateFilters();
+        refreshDateFilterOptions();
       });
 
       item.appendChild(remove);
@@ -1048,7 +1032,7 @@ permalink: /map/
 
     renderSelectedMonths();
     updateMonthPickerDisplay();
-    updateDateFilters();
+    refreshDateFilterOptions();
 
     setMonthPickerOpen(false);
   });
@@ -1065,7 +1049,7 @@ permalink: /map/
 
     renderSelectedMonths();
     updateMonthPickerDisplay();
-    updateDateFilters();
+    refreshDateFilterOptions();
   });
 
   // Close the month picker when clicking outside it.
@@ -1683,6 +1667,96 @@ permalink: /map/
     updateSpeciesPickerDisplay();
   }
 
+  /* filter dynamically */
+  function refreshDateFilterOptions() {
+    const selectedYear = yearSelect.value;
+  
+    // First, find the months that have posts in the selected year.
+    const availableMonths = new Set();
+  
+    posts.forEach(function (post) {
+      const postYear = post.sortDate.slice(0, 4);
+      const postMonth = post.sortDate.slice(5, 7);
+  
+      if (!selectedYear || postYear === selectedYear) {
+        availableMonths.add(postMonth);
+      }
+    });
+  
+    // Remove selected months that aren't available in this year.
+    Array.from(selectedMonths).forEach(function (month) {
+      if (!availableMonths.has(month)) {
+        selectedMonths.delete(month);
+      }
+    });
+  
+    // Now find the years that contain posts in the selected months.
+    const availableYears = new Set();
+  
+    posts.forEach(function (post) {
+      const postYear = post.sortDate.slice(0, 4);
+      const postMonth = post.sortDate.slice(5, 7);
+  
+      if (
+        selectedMonths.size === 0 ||
+        selectedMonths.has(postMonth)
+      ) {
+        availableYears.add(postYear);
+      }
+    });
+  
+    // Rebuild the year dropdown.
+    yearSelect.innerHTML = "";
+  
+    const allYearsOption = document.createElement("option");
+    allYearsOption.value = "";
+    allYearsOption.textContent = "All years";
+    yearSelect.appendChild(allYearsOption);
+  
+    Array.from(availableYears)
+      .sort()
+      .reverse()
+      .forEach(function (year) {
+        const option = document.createElement("option");
+        option.value = year;
+        option.textContent = year;
+        yearSelect.appendChild(option);
+      });
+  
+    // Retain the selected year if it is still available.
+    yearSelect.value = availableYears.has(selectedYear) ? selectedYear : "";
+  
+    // Rebuild the month checklist using the available months.
+    monthSelect.innerHTML = "";
+  
+    monthNames.forEach(function (month) {
+      const monthNumber = month[0];
+      const monthName = month[1];
+  
+      if (!availableMonths.has(monthNumber)) return;
+  
+      const label = document.createElement("label");
+      label.className = "species-checkbox-option";
+  
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.value = monthNumber;
+  
+      const name = document.createElement("span");
+      name.textContent = monthName;
+  
+      label.appendChild(checkbox);
+      label.appendChild(name);
+      monthSelect.appendChild(label);
+    });
+  
+    renderSelectedMonths();
+    updateMonthPickerDisplay();
+  
+    // Apply the updated date selection to the map and species list.
+    updateDateFilters();
+  }
+  
   // Apply year and month filters to the map.
   // These filters control pin visibility and the diary records
   // used to calculate species marker colouring.
@@ -1797,7 +1871,7 @@ permalink: /map/
   }
 
   // Changing the year updates the map independently of species selection.
-  yearSelect.addEventListener("change", updateDateFilters);
+  yearSelect.addEventListener("change", refreshDateFilterOptions);
 
   // Apply the initial date-filter state.
   updateDateFilters();
