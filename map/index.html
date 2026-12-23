@@ -63,12 +63,38 @@ permalink: /map/
     </div>
 
     <div id="species-filter-searches">
-
+    
+      <div class="species-filter-row">
+        <label for="year-select">Find a year:</label>
+        <select id="year-select">
+          <option value="">All years</option>
+        </select>
+      </div>
+    
+      <div class="species-filter-row">
+        <label for="month-select">Find a month:</label>
+        <select id="month-select">
+          <option value="">All months</option>
+          <option value="01">January</option>
+          <option value="02">February</option>
+          <option value="03">March</option>
+          <option value="04">April</option>
+          <option value="05">May</option>
+          <option value="06">June</option>
+          <option value="07">July</option>
+          <option value="08">August</option>
+          <option value="09">September</option>
+          <option value="10">October</option>
+          <option value="11">November</option>
+          <option value="12">December</option>
+        </select>
+      </div>
+    
       <div class="species-filter-row">
         <label for="species-picker-toggle">Find a species:</label>
-      
+    
         <div id="species-picker" class="species-picker">
-      
+    
           <button
             type="button"
             id="species-picker-toggle"
@@ -78,28 +104,26 @@ permalink: /map/
             <span id="species-picker-summary">Select species...</span>
             <span aria-hidden="true">▾</span>
           </button>
-      
+    
           <div id="species-picker-panel" hidden>
-      
             <div
               id="species-select"
               class="species-checkbox-list"
               role="group"
               aria-label="Available butterfly species"
             ></div>
-      
+    
             <div class="species-picker-actions">
               <span id="species-pending-count">0 selected</span>
               <button type="button" id="add-species" disabled>
                 Add selected
               </button>
             </div>
-      
           </div>
-      
+    
         </div>
       </div>
-
+    
       <div class="species-filter-row">
         <label for="site-select">Find a site:</label>
         <select id="site-select">
@@ -107,7 +131,7 @@ permalink: /map/
         </select>
         <button type="button" id="find-site">Find site</button>
       </div>
-
+    
     </div>
 
     <div id="selected-species">
@@ -249,7 +273,7 @@ permalink: /map/
 
   .species-filter-row {
     display: grid;
-    grid-template-columns: 110px minmax(0, 1fr);
+    grid-template-columns: 110px minmax(0, 1fr) auto;
     align-items: center;
     gap: 8px;
     min-width: 0;
@@ -260,6 +284,20 @@ permalink: /map/
   }
 
   #site-select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 6px 9px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
+    color: #333;
+    font-size: 13px;
+  }
+  
+  /* Year and month selectors */
+  #year-select,
+  #month-select {
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
