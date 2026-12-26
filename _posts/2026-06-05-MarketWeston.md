@@ -24,6 +24,19 @@ sites:
       - Small white
       - Burnet companion
       - Cinnabar
+    species_counts:
+      Small heath: 4
+      Meadow brown: 3
+      Common blue: 2
+      Holly blue: 1
+      Painted lady: 1
+      Red admiral: 1
+      Small white: 1
+      Burnet companion: 3
+      Cinnabar: 1
+    effort:
+      start_time: "11:45"
+      end_time: "13:35"
   - name: Devil's Dyke
     species:
       - Small heath
@@ -35,6 +48,19 @@ sites:
       - Painted lady
       - Marbled white
       - Burnet companion
+    species_counts:
+      Small heath: 4
+      Common blue: 6
+      Brown argus: 1
+      Adonis blue: 1
+      Meadow brown: 3
+      Small skipper: 1
+      Painted lady: 1
+      Marbled white: 3
+      Burnet companion: 2
+    effort:
+      start_time: "14:45"
+      end_time: "16:00"
 ---
 
 <p class="post-date">

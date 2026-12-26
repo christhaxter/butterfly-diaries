@@ -30,6 +30,24 @@ sites:
       - Green-veined white
       - Brimstone
       - Burnet companion
+    species_counts:
+      Holly blue: 3
+      Common blue: 1
+      Small blue: 8
+      Speckled wood: 1
+      Red admiral: 1
+      Large skipper: 1
+      Dingy skipper: 7
+      Grizzled skipper: 1
+      Duke of Burgundy: 1
+      Orange tip: 1
+      Large white: 1
+      Green-veined white: 1
+      Brimstone: 1
+      Burnet companion: 1
+    effort:
+      start_time: "09:20"
+      end_time: "11:00"
 ---
 
 <p class="post-date">

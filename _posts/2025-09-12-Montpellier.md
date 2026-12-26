@@ -14,6 +14,9 @@ tags:
   - Southern small white
   - Scamandre
   - Pont des Tourradons
+effort:
+    start_time: "09:30"
+    end_time: "12:30"
 sites:
   - name: Étang du Scamandre
     coverage: partial

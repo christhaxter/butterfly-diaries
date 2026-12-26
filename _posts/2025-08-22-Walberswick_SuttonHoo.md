@@ -12,6 +12,9 @@ tags:
   - Field trips
   - Walberswick
   - Sutton Hoo
+effort:
+    start_time: "09:00"
+    end_time: "15:30"
 sites:
   - name: Walberswick
     coverage: partial
