@@ -37,6 +37,41 @@ sites:
       - Green-veined white
       - Brimstone
       - Marbled white
+    species_counts:
+      Small heath: 4
+      Holly blue: 5
+      Meadow brown:
+        count: 30
+        estimated: true
+      Gatekeeper:
+        count: 25
+        estimated: true
+      Ringlet:
+        count: 25
+        estimated: true
+      Large skipper:
+        count: 20
+        estimated: true
+      Purple hairstreak: 10
+      Red admiral: 10
+      Painted lady: 4
+      Peacock: 5
+      Comma: 5
+      Purple emperor: 2
+      White admiral:
+      Silver-washed fritillary: 6
+      Speckled wood: 5
+      Small white:
+        count: 10
+        estimated: true
+      Green-veined white:
+        count: 10
+        estimated: true
+      Brimstone: 1
+      Marbled white: 5
+    effort:
+      start_time: "08:45"
+      end_time: "12:15"
 ---
 
 <p class="post-date">

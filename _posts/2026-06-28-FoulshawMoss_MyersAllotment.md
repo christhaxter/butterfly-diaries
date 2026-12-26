@@ -15,12 +15,23 @@ tags:
   - Myers Allotment
 sites:
   - name: Foulshaw Moss
+    date: 2026-06-26
+    coverage: partial
     species:
       - Speckled wood
       - Large skipper
       - Large heath
-      - Green-veined white 
+      - Green-veined white
+    species_counts:
+      Speckled wood: 1
+      Large skipper: 2
+      Large heath: 4
+      Green-veined white: 
+    effort:
+      start_time: "13:55"
+      end_time: "14:30"
   - name: Myers Allotment
+    date: 2026-06-28
     species:
       - Meadow brown
       - Ringlet
@@ -32,6 +43,20 @@ sites:
       - Speckled wood
       - Small white
       - Green-veined white
+    species_counts:
+      Meadow brown: 15
+      Ringlet: 12
+      Northern brown argus: 4
+      Small skipper: 5
+      Red admiral: 1
+      Comma: 4
+      Painted lady: 3
+      Speckled wood: 1
+      Small white: 1
+      Green-veined white: 2
+    effort:
+      start_time: "12:00"
+      end_time: "13:15"
 ---
 
 <p class="post-date">

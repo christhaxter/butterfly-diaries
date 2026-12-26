@@ -13,6 +13,7 @@ tags:
   - Green Lane
 sites:
   - name: Euston Drove
+    date: 2026-07-07
     species:
       - Holly blue
       - Meadow brown
@@ -23,12 +24,34 @@ sites:
       - Comma
       - Speckled wood
       - Small skipper
+    species_counts:
+      Holly blue: 2
+      Meadow brown: 5
+      Gatekeeper: 5
+      White-letter hairstreak: 1
+      Red admiral: 1
+      Peacock: 4
+      Comma: 2
+      Speckled wood: 1
+      Small skipper: 2
+    effort:
+      start_time: "12:25"
+      end_time: "13:30"
   - name: Green Lane
+    date: 2026-07-08
     species:
       - Holly blue
       - Comma
       - Small white
       - White-letter hairstreak
+    species_counts:
+      Holly blue: 3
+      Comma: 1
+      Small white: 2
+      White-letter hairstreak: 1
+    effort:
+      start_time: "12:25"
+      end_time: "13:20"
 ---
 
 <p class="post-date">

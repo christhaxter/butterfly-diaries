@@ -28,6 +28,34 @@ sites:
       - Marbled white
       - Brimstone
       - Common heath
+    species_counts:
+      Small heath: 5
+      Common blue: 2
+      Meadow brown:
+        count: 25
+        estimated: true
+      Ringlet: 1
+      Small skipper: 1
+      Painted lady: 1
+      Comma: 1
+      Dark green fritillary:
+        count: 20
+        estimated: true
+      Small white:
+        count: 20
+        estimated: true
+      Green-veined white:
+        count: 5
+        estimated: true
+      Large white: 5
+      Marbled white:
+        count: 75
+        estimated: true
+      Brimstone: 1
+      Common heath: 1
+    effort:
+      start_time: "10:00"
+      end_time: "12:20"
 ---
 
 <p class="post-date">

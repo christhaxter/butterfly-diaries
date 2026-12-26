@@ -27,6 +27,23 @@ sites:
       - Green-veined white
       - Marbled white
       - Latticed heath
+    species_counts:
+      Common blue: 1
+      Meadow brown: 8
+      Gatekeeper: 15
+      Ringlet: 4
+      Essex skipper: 10
+      Red admiral: 1
+      Painted lady: 1
+      Peacock: 2
+      Small white: 5
+      Large white: 3
+      Green-veined white: 1
+      Marbled white: 5
+      Latticed heath: 1
+    effort:
+      start_time: "11:30"
+      end_time: "12:25"
 ---
 
 <p class="post-date">
