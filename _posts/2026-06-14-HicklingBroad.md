@@ -23,10 +23,31 @@ sites:
       - Small white
       - Green-veined white
       - Six-spot burnet
+    species_counts:
+      Meadow brown: 1
+      Common blue: 1
+      Red admiral: 2
+      Painted lady: 3
+      Swallowtail: 6
+      Small white: 1
+      Green-veined white: 1
+      Six-spot burnet: 1
+    effort:
+      start_time: "10:30"
+      end_time: "12:50"
   - name: Buxton Heath
+    coverage: partial
     species:
       - Silver-studded blue
       - Meadow Brown
+    species_counts:
+      Silver-studded blue:
+        count: 20
+        estimated: true
+      Meadow brown: 1
+    effort:
+      start_time: "13:50"
+      end_time: "14:25"
 ---
 
 <p class="post-date">

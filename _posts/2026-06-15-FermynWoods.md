@@ -26,6 +26,21 @@ sites:
       - Comma
       - Small white
       - Marbled white
+    species_counts:
+      Small heath: 4
+      Common blue: 1
+      Large skipper: 7
+      Meadow brown: 3
+      Ringlet: 1
+      Black hairstreak: 1
+      Red admiral: 3
+      Painted lady: 2
+      Comma: 2
+      Small white: 1
+      Marbled white: 8
+    effort:
+      start_time: "11:10"
+      end_time: "16:00"
 ---
 
 <p class="post-date">

@@ -301,7 +301,7 @@ view, but I think that adds a bit of character.
 </figure>
 
 Amazing. Species 43. But the horseflies were then so disruptive and we had to move on fast 
-and by now, we felt had to get down the hill. A pair of mating green-veiled whites were also 
+and by now, we felt had to get down the hill. A pair of mating green-veined whites were also 
 good to see. This place was seriously buzzing – the insect density just felt very high.
 
 <figure class="report-figure">

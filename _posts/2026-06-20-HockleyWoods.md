@@ -18,7 +18,6 @@ sites:
       - Holly blue
       - Ringlet
       - Meadow brown
-      - Ringlet
       - Large skipper
       - Silver-washed fritillary
       - Heath fritillary
@@ -28,6 +27,22 @@ sites:
       - Painted lady
       - Small white
       - Large white
+    species_counts:
+      Holly blue: 2
+      Ringlet: 5
+      Meadow brown: 12
+      Large skipper: 2 
+      Silver-washed fritillary: 3
+      Heath fritillary: 15
+      Speckled wood: 3
+      White admiral: 2
+      Comma: 8
+      Painted lady: 1
+      Small white: 10
+      Large white: 2
+    effort:
+      start_time: "09:30"
+      end_time: "11:15"
 ---
 
 <p class="post-date">
