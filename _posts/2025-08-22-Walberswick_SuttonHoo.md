@@ -14,12 +14,19 @@ tags:
   - Sutton Hoo
 sites:
   - name: Walberswick
+    coverage: partial
     species:
       - Common blue
       - Grayling
       - Wall brown
       - Small white
+    species_counts:
+      Common blue: 1
+      Grayling: 1
+      Wall brown: 1
+      Small white: 2
   - name: Sutton Hoo
+    coverage: partial
     species:
       - Brown argus
       - Grayling
@@ -30,6 +37,16 @@ sites:
       - Speckled wood
       - Meadow brown
       - Comma
+    species_counts:
+      Brown argus: 1
+      Grayling: 2
+      Common blue: 2
+      Red admiral: 1
+      Small white: 3
+      Large white: 1
+      Speckled wood: 2
+      Meadow brown: 4
+      Comma: 1
 ---
 
 <p class="post-date">

@@ -16,8 +16,11 @@ tags:
   - Pont des Tourradons
 sites:
   - name: Étang du Scamandre
+    coverage: partial
     species:
       - Small white
+    species_counts:
+      Small white: 1
   - name: Pont des Tourradons
     species:
       - Swallowtail
@@ -26,6 +29,12 @@ sites:
       - Clouded yellow
       - Southern small white
       - Small white
+    species_counts:
+      Swallowtail: 1
+      Western bath white: 1
+      Long-tailed blue: 1
+      Southern small white: 1
+      Small white: 1
 ---
 
 <p class="post-date">
