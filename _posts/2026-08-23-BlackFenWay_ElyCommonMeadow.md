@@ -75,24 +75,6 @@ sites:
       end_time: "13:25"
 ---
 
-holly blue (1), small heath (10), 
-red admiral (5), peacock (4), painted lady (1), meadow brown (4), small white (26`*`), 
-green-veined white (4`*`), large white (1), clouded yellow (1), speckled wood (2), 
-hummingbird hawk moth (1)
-
-Numbers are approximate for brown argus, and small white
-
-
-## Stats
-
-**Start time:** 10:40
-
-**End time:** 13:25
-
-**Steps:** ca. 11k
-
-
-
 <p class="post-date">
   23 August 2026 · Black Fen Way and Ely Common Meadow, Cambridgeshire
 </p>
