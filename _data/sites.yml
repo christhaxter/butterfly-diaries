@@ -1,8 +1,14 @@
 - name: "Devil's Dyke"
-  latitude: 52.22902
-  longitude: 0.36736
+  latitude: 52.22885
+  longitude: 0.36716
   description: "Chalk grassland, Suffolk"
-
+  
+- name: "Devil's Dyke (Burwell)"
+  latitude: 52.25823
+  longitude: 0.31480
+  description: "Chalk grassland, Suffolk"
+  image: "/assets/images/Devils_Dyke/2026_07_11/Chalk_hill_blue_9.jpg"
+  
 - name: "Market Weston Fen"
   latitude: 52.371594
   longitude: 0.912702
