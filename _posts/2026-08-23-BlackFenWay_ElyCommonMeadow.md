@@ -25,15 +25,29 @@ sites:
       - Small copper
       - Small heath
       - Small white
+    species_counts:
+      Brown argus: 1
+      Common blue: 1
+      Green-veined white: 2
+      Meadow Brown: 1
+      Painted lady: 1
+      Peacock: 2
+      Red admiral: 3
+      Small copper: 2
+      Small heath: 5
+      Small white: 15
+    effort:
+      start_time: "10:40"
+      end_time: "12:30"
   - name: Ely Common Meadow
     species:
       - Brown argus
       - Common blue
       - Meadow brown
       - Peacock
-      - Small copper
       - Small heath
       - Small white
+      - Small copper
       - Clouded yellow
       - Green-veined white
       - Holly blue
@@ -41,7 +55,43 @@ sites:
       - Red admiral
       - Speckled wood
       - Hummingbird hawkmoth
+    species_counts:
+      Brown argus: 21
+      Common blue: 9
+      Meadow brown: 3
+      Small copper: 4
+      Peacock: 2
+      Small heath: 5
+      Small white: 12
+      Clouded yellow: 1
+      Green-veined white: 2
+      Holly blue: 1
+      Large white: 1
+      Red admiral: 1
+      Speckled wood: 2
+      Hummingbird hawkmoth: 1
+    effort:
+      start_time: "12:30"
+      end_time: "13:25"
 ---
+
+holly blue (1), small heath (10), 
+red admiral (5), peacock (4), painted lady (1), meadow brown (4), small white (26`*`), 
+green-veined white (4`*`), large white (1), clouded yellow (1), speckled wood (2), 
+hummingbird hawk moth (1)
+
+Numbers are approximate for brown argus, and small white
+
+
+## Stats
+
+**Start time:** 10:40
+
+**End time:** 13:25
+
+**Steps:** ca. 11k
+
+
 
 <p class="post-date">
   23 August 2026 · Black Fen Way and Ely Common Meadow, Cambridgeshire

@@ -25,6 +25,25 @@ sites:
       - Small white
       - Large white
       - Green-veined white
+    species_counts: 
+      Small heath: 10
+      Brown argus: 15
+      Common blue: 10
+      Adonis blue: 8
+      Small copper: 1
+      Red admiral: 1
+      Peacock: 1
+      Painted lady: 1
+      Small white:
+        count: 10
+        estimated: true
+      Large white: 1
+      Green-veined white:
+        count: 1
+        estimated: true
+    effort:
+      start_time: "11:20"
+      end_time: "13:20"
 ---
 
 <p class="post-date">
@@ -361,7 +380,8 @@ this one up as a success.
 ### Butterflies (10)
 
 Small heath (10), brown argus (15), common blue (10), Adonis blue (8), small copper (1), 
-red admiral (1), peacock (1), small white (10`*`), large white (1), green-veined white (1`*`)
+red admiral (1), peacock (1), painted lady (1), small white (10`*`), large white (1), 
+green-veined white (1`*`)
 
 `*`not fully separated all
 

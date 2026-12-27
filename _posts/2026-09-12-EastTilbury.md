@@ -25,6 +25,22 @@ sites:
       - Large white
       - Clouded yellow
       - Wall brown
+    species_counts: 
+      Brown argus: 2
+      Common blue: 3
+      Queen of Spain fritillary: 8
+      Red admiral: 1
+      Painted lady: 1
+      Small white:
+        count: 10
+        estimated: true
+      Green-veined white: 2
+      Large white: 1
+      Clouded yellow: 4
+      Wall brown: 7
+    effort:
+      start_time: "10:50"
+      end_time: "13:40"
 ---
 
 <p class="post-date">

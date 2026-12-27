@@ -34,6 +34,25 @@ sites:
       - Silver-Y
       - Six-spot burnet
       - Buff-tip [caterpillar]
+    species_counts:
+      Small heath: 5
+      Brown argus: 3
+      Common blue: 14
+      Chalk hill blue: 18
+      Holly blue: 1
+      Meadow brown: 8
+      Gatekeeper: 2
+      Ringlet: 1
+      Silver-spotted skipper: 20
+      Speckled wood: 1
+      Purple hairstreak: 1
+      Small white: 1
+      Silver-Y: 1
+      Six-spot burnet: 1
+      Buff-tip [caterpillar]: 1
+    effort:
+      start_time: "11:45"
+      end_time: "13:05"
   - name: Bernwood Meadows
     species:
       - Small heath
@@ -47,6 +66,21 @@ sites:
       - Red admiral
       - Small white
       - Hummingbird hawkmoth
+    species_counts:
+      Small heath: 10
+      Brown argus: 1
+      Common blue: 10
+      Meadow brown: 15
+      Gatekeeper: 4
+      Small copper: 1
+      Small tortoiseshell: 1
+      Comma: 1
+      Red admiral: 1
+      Small white: 5
+      Hummingbird hawkmoth: 1
+    effort:
+      start_time: "14:00"
+      end_time: "16:40"
 ---
 
 <p class="post-date">

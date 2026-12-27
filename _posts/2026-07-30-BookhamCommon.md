@@ -26,6 +26,21 @@ sites:
       - Small white
       - Clouded yellow
       - Jersey tiger
+    species_counts:
+      Small heath: 10
+      Common blue: 1
+      Holly blue: 5
+      Meadow brown: 15
+      Gatekeeper: 20
+      Small copper: 3
+      Red admiral: 1 
+      Painted lady: 1
+      Small white: 5
+      Clouded yellow: 1
+      Jersey tiger: 2
+    effort:
+      start_time: "09:45"
+      end_time: "14:00"
 ---
 
 <p class="post-date">

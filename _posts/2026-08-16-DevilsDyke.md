@@ -29,6 +29,23 @@ sites:
       - Large white
       - Clouded yellow
       - Hummingbird hawkmoth
+    species_counts:
+      Small heath: 25
+      Brown argus: 1
+      Common blue: 15
+      Chalk hill blue: 28
+      Adonis blue: 1
+      Meadow brown: 1
+      Small copper: 4
+      Red admiral: 1
+      Painted lady: 1
+      Small white: 1
+      Large white: 1
+      Clouded yellow: 1
+      Hummingbird hawkmoth: 2
+    effort:
+      start_time: "14:00"
+      end_time: "17:00"
 ---
 
 <p class="post-date">
@@ -420,8 +437,8 @@ to look forward to.
 ### Butterflies (12)
 
 Small heath (25), brown argus (1), common blue (15), chalk hill blue (28), adonis blue (1), 
-large white (1), small white (12), small copper (4), painted lady (1), clouded yellow (1), meadow 
-brown (1), humingbird hawkmoth (2)
+large white (1), small white (12), small copper (4), red admiral (1), 
+painted lady (1), clouded yellow (1), meadow brown (1), hummingbird hawkmoth (2)
 
 ### Other: birds`*`
   

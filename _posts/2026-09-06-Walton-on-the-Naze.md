@@ -28,6 +28,29 @@ sites:
       - Wall brown
       - Speckled wood
       - Hummingbird hawkmoth
+    species_counts: 
+      Small heath: 8
+      Brown argus: 1
+      Common blue: 7
+      Small copper: 1
+      Red admiral:
+        count: 2
+        estimated: true
+      Peacock: 1
+      Painted lady:
+        count: 8
+        estimated: true
+      Small white:
+        count: 10
+        estimated: true
+      Large white: 1
+      Clouded yellow: 1
+      Wall brown: 3
+      Speckled wood: 1
+      Hummingbird hawkmoth: 1
+    effort:
+      start_time: "11:00"
+      end_time: "15:45"
 ---
 
 <p class="post-date">

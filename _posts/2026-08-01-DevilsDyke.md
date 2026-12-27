@@ -25,6 +25,23 @@ sites:
       - Small white
       - Large white
       - Hummingbird hawkmoth
+    species_counts:
+      Small heath: 6
+      Common blue: 10
+      Holly blue: 1
+      Chalk hill blue:
+        count: 70
+        estimated: true
+      Meadow brown: 3
+      Gatekeeper: 2
+      Small copper: 1
+      Red admiral: 1
+      Small white: 8
+      Large white: 1
+      Hummingbird hawkmoth: 1
+    effort:
+      start_time: "09:40"
+      end_time: "11:25"
 ---
 
 <p class="post-date">

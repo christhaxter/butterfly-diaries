@@ -22,7 +22,23 @@ sites:
       - Small white
       - Large white
       - Common heath
-      - Humingbird hawkmoth
+      - Hummingbird hawkmoth
+    species_counts:
+      Small heath: 10
+      Brown argus: 2
+      Common blue: 7
+      Chalk hill blue:
+        count: 150
+        estimated: true
+      Meadow brown: 8
+      Gatekeeper: 5
+      Small white: 8
+      Large white: 2
+      Common heath: 1
+      Hummingbird hawkmoth: 4
+    effort:
+      start_time: "12:30"
+      end_time: "14:20"
 ---
 
 <p class="post-date">
@@ -255,7 +271,7 @@ won’t be the last time I am here this year.
 ## Species tally (10)
 
 Small heath (10), brown argus (2), common blue (7), chalk hill blue (150), meadow brown (8), 
-gatekeeper (5), small white (8), large white (2), common heath (1), humingbird hawkmoth (4)
+gatekeeper (5), small white (8), large white (2), common heath (1), hummingbird hawkmoth (4)
 
 ## Stats
 

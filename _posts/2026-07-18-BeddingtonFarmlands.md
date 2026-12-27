@@ -31,6 +31,32 @@ sites:
       - Green-veined white
       - Clouded yellow
       - Jersey tiger
+    species_counts:
+      Brown argus: 1
+      Common blue: 10
+      Holly blue: 6
+      Brown hairstreak: 1
+      Meadow brown:
+        count: 25
+        estimated: true
+      Gatekeeper:
+        count: 20
+        estimated: true
+      Speckled wood: 10
+      Red admiral: 4 
+      Painted lady: 2
+      Peacock: 1
+      Comma: 2
+      Small white:
+        count: 10
+        estimated: true
+      Large white: 1
+      Green-veined white: 1
+      Clouded yellow: 3
+      Jersey tiger: 3
+    effort:
+      start_time: "10:45"
+      end_time: "14:40"
 ---
 
 <p class="post-date">

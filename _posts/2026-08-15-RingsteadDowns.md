@@ -24,6 +24,25 @@ sites:
       - Small white
       - Green-veined white
       - Clouded yellow
+    species_counts:
+      Small heath: 15 
+      Brown argus: 4
+      Common blue: 20
+      Meadow brown: 25
+      Speckled wood: 2
+      Comma: 1
+      Red admiral: 1
+      Painted lady: 1
+      Small white:
+        count: 50
+        estimated: true
+      Green-veined white:
+        count: 5
+        estimated: true
+      Clouded yellow: 2
+    effort:
+      start_time: "14:30"
+      end_time: "17:00"
 ---
 
 <p class="post-date">
