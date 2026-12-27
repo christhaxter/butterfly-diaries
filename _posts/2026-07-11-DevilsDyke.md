@@ -11,6 +11,7 @@ tags:
   - Marbled white
   - Field trips
   - Devil's Dyke
+  - Devil's Dyke (Burwell)
 sites:
   - name: Devil's Dyke (Burwell)
     date: 2026-07-11
@@ -59,9 +60,8 @@ sites:
     effort:
       start_time: "09:40"
       end_time: "12:50"
-sites:
   - name: Devil's Dyke
-    date: 2026-07-11
+    date: 2026-07-12
     species:
       - Small heath
       - Brown argus
