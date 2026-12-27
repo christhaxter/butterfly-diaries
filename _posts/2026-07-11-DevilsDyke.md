@@ -12,7 +12,8 @@ tags:
   - Field trips
   - Devil's Dyke
 sites:
-  - name: Devil's Dyke
+  - name: Devil's Dyke (Burwell)
+    date: 2026-07-11
     species:
       - Small heath
       - Brown argus
@@ -26,6 +27,50 @@ sites:
       - Red admiral
       - Painted lady
       - Peacock
+      - Marbled white
+      - Small white
+      - Large white
+      - Brimstone
+    species_counts:
+      Small heath: 1
+      Brown argus: 4
+      Common blue: 6
+      Chalk hill blue:
+        count: 50
+        estimated: true
+      Holly blue: 1
+      Essex skipper: 4
+      Meadow brown:
+        count: 40
+        estimated: true
+      Gatekeeper:
+        count: 100
+        estimated: true
+      Ringlet: 5
+      Red admiral: 6
+      Painted lady: 6
+      Peacock: 10
+      Marbled white: 10
+      Small white:
+        count: 10
+        estimated: true
+      Large white: 1
+      Brimstone: 4
+    effort:
+      start_time: "09:40"
+      end_time: "12:50"
+sites:
+  - name: Devil's Dyke
+    date: 2026-07-11
+    species:
+      - Small heath
+      - Brown argus
+      - Common blue
+      - Chalk hill blue
+      - Meadow brown
+      - Gatekeeper
+      - Red admiral
+      - Peacock
       - Comma
       - Marbled white
       - Small white
@@ -33,6 +78,33 @@ sites:
       - Green-veined white
       - Brimstone
       - Latticed heath
+    species_counts:
+      Small heath: 10
+      Brown argus: 3
+      Common blue: 6
+      Chalk hill blue:
+        count: 150
+        estimated: true
+      Meadow brown:
+        count: 25
+        estimated: true
+      Gatekeeper:
+        count: 50
+        estimated: true
+      Red admiral: 1
+      Peacock: 3
+      Comma: 2
+      Marbled white: 15
+      Small white:
+        count: 15
+        estimated: true
+      Large white: 5
+      Green-veined white: 2
+      Brimstone: 1
+      Latticed heath: 1
+    effort:
+      start_time: "09:05"
+      end_time: "11:30"
 ---
 
 <p class="post-date">
