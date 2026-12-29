@@ -134,7 +134,7 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
         <option value="overview">Overview</option>
         <option value="annual">Annual patterns</option>
         <option value="species">Species rankings</option>
-        <option value="phenology">Seasonal patterns</option>
+        <option value="phenology">Seasonal trends</option>
         <option value="sites">Sites and locations</option>
       </select>
     </div>
@@ -147,6 +147,49 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
       </p>
     </div>
 
+    <!-- Seasonal trends controls -->
+    <div class="seasonal-controls" id="seasonal-controls" hidden>
+
+      <div class="seasonal-control">
+        <label for="seasonal-species">Species</label>
+        <select id="seasonal-species" multiple>
+        </select>
+        <p class="control-help">
+          Select one or more species to compare.
+        </p>
+      </div>
+
+      <div class="seasonal-control">
+        <label for="seasonal-years">Years</label>
+        <select id="seasonal-years" multiple>
+        </select>
+        <p class="control-help">
+          Select the years to overlay.
+        </p>
+      </div>
+
+      <div class="seasonal-control">
+        <label>Seasonal window</label>
+        <div class="seasonal-date-range">
+
+          <div>
+            <label for="seasonal-start">Start</label>
+            <input type="date" id="seasonal-start">
+          </div>
+
+          <div>
+            <label for="seasonal-end">End</label>
+            <input type="date" id="seasonal-end">
+          </div>
+
+        </div>
+        <p class="control-help">
+          The same month and day window will be applied to each selected year.
+        </p>
+      </div>
+
+    </div>
+    
     <!-- Main visualisation -->
     <div class="explorer-chart-container" id="explorer-chart-container">
 

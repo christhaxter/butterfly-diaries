@@ -38,6 +38,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const errorMessage = document.getElementById("explorer-error");
   const detailsContainer = document.getElementById("analysis-details");
 
+  const seasonalControls = document.getElementById("seasonal-controls");
+  const seasonalSpeciesSelect = document.getElementById("seasonal-species");
+  const seasonalYearsSelect = document.getElementById("seasonal-years");
+  const seasonalStartInput = document.getElementById("seasonal-start");
+  const seasonalEndInput = document.getElementById("seasonal-end");
+  
   // ----------------------------------------------------------
   // Analysis descriptions
   // ----------------------------------------------------------
@@ -62,9 +68,9 @@ document.addEventListener("DOMContentLoaded", function () {
     },
 
     phenology: {
-      title: "Seasonal patterns",
+      title: "Seasonal trends",
       description:
-        "Investigate when different species are recorded throughout the year."
+        "Compare the seasonal recording patterns of selected species across different years."
     },
 
     sites: {
@@ -156,6 +162,45 @@ document.addEventListener("DOMContentLoaded", function () {
     groupSelect.appendChild(groupOption);
   }
 
+  // ----------------------------------------------------------
+  // Populate Seasonal trends controls
+  // ----------------------------------------------------------
+
+  function populateSeasonalControls() {
+
+    const speciesNames = getAllSpecies(dataset.posts);
+
+    speciesNames.forEach(function (name) {
+      const option = document.createElement("option");
+      option.value = name;
+      option.textContent = name;
+      seasonalSpeciesSelect.appendChild(option);
+    });
+
+    const years = new Set();
+
+    dataset.posts.forEach(function (post) {
+      (post.sites || []).forEach(function (site) {
+        const date = getSiteDate(site, post);
+
+        if (date) {
+          years.add(date.substring(0, 4));
+        }
+      });
+    });
+
+    Array.from(years)
+      .sort()
+      .forEach(function (year) {
+        const option = document.createElement("option");
+        option.value = year;
+        option.textContent = year;
+        option.selected = true;
+        seasonalYearsSelect.appendChild(option);
+      });
+
+  }
+  
   // ----------------------------------------------------------
   // Apply shared filters
   // ----------------------------------------------------------
@@ -692,6 +737,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const selectedAnalysis = analysisSelect.value;
     const analysis = analyses[selectedAnalysis] || analyses.overview;
+    seasonalControls.hidden = selectedAnalysis !== "phenology";
 
     analysisTitle.textContent = analysis.title;
     analysisDescription.textContent = analysis.description;
@@ -703,6 +749,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+    if (selectedAnalysis === "phenology") {
+
+      chartContainer.replaceChildren();
+      detailsContainer.replaceChildren();
+
+      const message = document.createElement("p");
+      message.className = "explorer-message";
+      message.textContent =
+        "Select the species, years and seasonal window to explore.";
+
+      chartContainer.appendChild(message);
+      return;
+
+    }
+    
     chartContainer.replaceChildren();
     detailsContainer.replaceChildren();
 
@@ -782,6 +843,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       populateFilters();
+      populateSeasonalControls();
 
       loadingMessage.hidden = true;
       errorMessage.hidden = true;
