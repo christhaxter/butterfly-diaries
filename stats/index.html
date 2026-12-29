@@ -18,63 +18,66 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
     </p>
   </header>
 
+  
   <!-- Shared filters -->
-  <section class="explorer-filters" aria-labelledby="filter-heading">
+  <section class="explorer-filters" id="explorer-filters"
+           aria-labelledby="filter-heading">
 
-    <details class="filter-disclosure">
+    <button type="button"
+            class="filter-toggle"
+            id="toggle-filters"
+            aria-expanded="false"
+            aria-controls="filter-controls">
+      <span id="filter-heading">Filter the records</span>
+      <span class="filter-chevron" aria-hidden="true"></span>
+    </button>
 
-      <summary class="filter-disclosure-heading">
-        <span id="filter-heading">Filter the records</span>
-        <span class="filter-chevron" aria-hidden="true"></span>
-      </summary>
+    <div class="filter-disclosure-content" id="filter-controls">
 
-      <div class="filter-disclosure-content">
+      <div class="explorer-section-heading">
+        <h2 class="filter-desktop-heading">Filter the records</h2>
+        <button type="button" id="reset-filters" class="explorer-reset">
+          Reset filters
+        </button>
+      </div>
 
-        <div class="explorer-section-heading">
-          <button type="button" id="reset-filters" class="explorer-reset">
-            Reset filters
-          </button>
+      <div class="filter-grid">
+
+        <div class="filter-control">
+          <label for="filter-start-date">From</label>
+          <input type="date" id="filter-start-date">
         </div>
 
-        <div class="filter-grid">
+        <div class="filter-control">
+          <label for="filter-end-date">To</label>
+          <input type="date" id="filter-end-date">
+        </div>
 
-          <div class="filter-control">
-            <label for="filter-start-date">From</label>
-            <input type="date" id="filter-start-date">
-          </div>
+        <div class="filter-control">
+          <label for="filter-species">Species</label>
+          <select id="filter-species">
+            <option value="">All species</option>
+          </select>
+        </div>
 
-          <div class="filter-control">
-            <label for="filter-end-date">To</label>
-            <input type="date" id="filter-end-date">
-          </div>
+        <div class="filter-control">
+          <label for="filter-group">Species group</label>
+          <select id="filter-group">
+            <option value="">All groups</option>
+          </select>
+        </div>
 
-          <div class="filter-control">
-            <label for="filter-species">Species</label>
-            <select id="filter-species">
-              <option value="">All species</option>
-            </select>
-          </div>
-
-          <div class="filter-control">
-            <label for="filter-group">Species group</label>
-            <select id="filter-group">
-              <option value="">All groups</option>
-            </select>
-          </div>
-
-          <div class="filter-control">
-            <label for="filter-source">Data source</label>
-            <select id="filter-source">
-              <option value="">All sources</option>
-              <option value="diary">Butterfly Diaries</option>
-            </select>
-          </div>
-
+        <div class="filter-control">
+          <label for="filter-source">Data source</label>
+          <select id="filter-source">
+            <option value="">All sources</option>
+            <option value="diary">Butterfly Diaries</option>
+          </select>
         </div>
 
       </div>
 
-    </details>
+    </div>
 
     <p class="filter-note" id="filter-summary" aria-live="polite">
       Loading records...
@@ -171,3 +174,18 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
 </div>
 
 <script src="{{ '/assets/js/data-explorer.js' | relative_url }}" defer></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const filters = document.getElementById("explorer-filters");
+  const toggle = document.getElementById("toggle-filters");
+
+  if (!filters || !toggle) return;
+
+  toggle.addEventListener("click", function () {
+    const isOpen = filters.classList.toggle("filters-open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+});
+</script>
+

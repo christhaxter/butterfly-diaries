@@ -286,68 +286,75 @@
   }
 }
 
+
 /* ============================================================
-   Filter disclosure
+   Responsive filter toggle
    ============================================================ */
 
-/* Desktop: always show filter controls */
+/* Toggle button is mobile-only */
 
-@media (min-width: 541px) {
-
-  .filter-disclosure > summary {
-    display: none !important;
-  }
-
-  .filter-disclosure > .filter-disclosure-content {
-    display: block !important;
-    visibility: visible !important;
-  }
-
+.filter-toggle {
+  display: none;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--explorer-sage-dark);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
 }
 
-/* Mobile: collapsible filter controls */
+.filter-chevron {
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--explorer-sage-dark);
+  border-bottom: 2px solid var(--explorer-sage-dark);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+
+.filter-toggle[aria-expanded="true"] .filter-chevron {
+  transform: rotate(225deg);
+}
+
+/* Desktop: filters always visible */
+
+.filter-disclosure-content {
+  display: block;
+}
+
+.filter-desktop-heading {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* Mobile: filters collapsed until requested */
 
 @media (max-width: 540px) {
 
-  .filter-disclosure > summary {
+  .filter-toggle {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    cursor: pointer;
-    list-style: none;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--explorer-sage-dark);
-    padding: 0.2rem 0;
   }
 
-  .filter-disclosure > summary::-webkit-details-marker {
+  .filter-desktop-heading {
     display: none;
   }
 
-  .filter-chevron {
-    width: 9px;
-    height: 9px;
-    border-right: 2px solid var(--explorer-sage-dark);
-    border-bottom: 2px solid var(--explorer-sage-dark);
-    transform: rotate(45deg);
-    transition: transform 0.2s ease;
-    flex-shrink: 0;
-    margin-right: 4px;
-  }
-
-  .filter-disclosure[open] .filter-chevron {
-    transform: rotate(225deg);
-  }
-
-  .filter-disclosure > .filter-disclosure-content {
-    display: none !important;
+  .filter-disclosure-content {
+    display: none;
     padding-top: 1rem;
   }
 
-  .filter-disclosure[open] > .filter-disclosure-content {
-    display: block !important;
+  .explorer-filters.filters-open .filter-disclosure-content {
+    display: block;
   }
 
   .filter-disclosure-content .explorer-section-heading {
@@ -362,3 +369,4 @@
   }
 
 }
+
