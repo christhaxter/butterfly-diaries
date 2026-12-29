@@ -982,7 +982,7 @@ document.addEventListener("DOMContentLoaded", function () {
         fill: "#555b55",
         "font-size": mobile ? 9 : 12,
         "text-anchor": "middle"
-      }, date.toLocaleDateString("en-GB", { month: "short" }));
+      }, date.toLocaleDateString("en-GB", { month: "short" })));
 
     });
 
