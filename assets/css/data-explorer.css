@@ -382,11 +382,11 @@
   border-radius: 9px;
 }
 
-/* Desktop: settings always visible */
-
-.seasonal-controls > summary {
-  display: none;
+.seasonal-controls[hidden] {
+  display: none !important;
 }
+
+/* Desktop layout */
 
 .seasonal-control-grid {
   display: grid;
@@ -437,12 +437,6 @@
   min-width: 0;
 }
 
-/* Keep the controls visible on desktop even when details is closed */
-
-.seasonal-controls:not([open]) > .seasonal-control-grid {
-  display: grid;
-}
-
 /* Tablet */
 
 @media (max-width: 900px) {
@@ -455,7 +449,7 @@
   }
 }
 
-/* Mobile: collapsed settings panel */
+/* Mobile */
 
 @media (max-width: 540px) {
 
@@ -463,54 +457,13 @@
     padding: 1rem;
   }
 
-  .seasonal-controls > summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    list-style: none;
-    color: var(--explorer-sage-dark);
-    font-weight: 600;
-    font-size: 1rem;
-  }
-
-  .seasonal-controls > summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .seasonal-controls > summary::after {
-    content: "";
-    width: 9px;
-    height: 9px;
-    border-right: 2px solid var(--explorer-sage-dark);
-    border-bottom: 2px solid var(--explorer-sage-dark);
-    transform: rotate(45deg);
-    transition: transform 0.2s ease;
-    margin-right: 4px;
-  }
-
-  .seasonal-controls[open] > summary::after {
-    transform: rotate(225deg);
-  }
-
   .seasonal-control-grid {
     grid-template-columns: 1fr;
     gap: 1.25rem;
-    padding-top: 1.25rem;
   }
 
   .seasonal-control select[multiple] {
     height: 12rem;
     min-height: 12rem;
   }
-
-  .seasonal-date-range {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Respect the existing JavaScript visibility control */
-
-.seasonal-controls[hidden] {
-  display: none !important;
 }
