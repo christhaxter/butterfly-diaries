@@ -1,13 +1,161 @@
 ---
 layout: default
 title: Explore the data
-description: An interactive experience to explore the data collected.
+description: Explore and analyse butterfly records from Butterfly Diaries.
 ---
 
-<h1>Explore the data</h1>
+<link rel="stylesheet" href="{{ '/assets/css/data-explorer.css' | relative_url }}">
 
-<p>
-  Placeholder for further javascript and html for an interactive exploration and
-  examination of the data and a means to plot and visualise the sightings,
-  ideally with a tie-in with my own irecord sightings.
-</p>
+<div class="data-explorer" id="data-explorer"
+     data-source-url="{{ '/assets/data/butterfly-diaries-data.json' | relative_url }}">
+
+  <header class="explorer-header">
+    <h1>Explore the data</h1>
+    <p>
+      Explore the butterfly records collected on my travels and local visits.
+      Filter the observations, investigate patterns and discover how sightings
+      vary between species, sites and years.
+    </p>
+  </header>
+
+  <!-- Shared filters -->
+  <section class="explorer-filters" aria-labelledby="filter-heading">
+
+    <div class="explorer-section-heading">
+      <h2 id="filter-heading">Filter the records</h2>
+      <button type="button" id="reset-filters" class="explorer-reset">
+        Reset filters
+      </button>
+    </div>
+
+    <div class="filter-grid">
+
+      <div class="filter-control">
+        <label for="filter-start-date">From</label>
+        <input type="date" id="filter-start-date">
+      </div>
+
+      <div class="filter-control">
+        <label for="filter-end-date">To</label>
+        <input type="date" id="filter-end-date">
+      </div>
+
+      <div class="filter-control">
+        <label for="filter-species">Species</label>
+        <select id="filter-species">
+          <option value="">All species</option>
+        </select>
+      </div>
+
+      <div class="filter-control">
+        <label for="filter-group">Species group</label>
+        <select id="filter-group">
+          <option value="">All groups</option>
+        </select>
+      </div>
+
+      <div class="filter-control">
+        <label for="filter-source">Data source</label>
+        <select id="filter-source">
+          <option value="">All sources</option>
+          <option value="diary">Butterfly Diaries</option>
+        </select>
+      </div>
+
+    </div>
+
+    <p class="filter-note" id="filter-summary" aria-live="polite">
+      Loading records...
+    </p>
+
+  </section>
+
+  <!-- Headline statistics -->
+  <section class="explorer-statistics" aria-labelledby="statistics-heading">
+
+    <h2 id="statistics-heading">At a glance</h2>
+
+    <div class="statistics-grid">
+
+      <div class="statistic-card">
+        <span class="statistic-label">Species recorded</span>
+        <strong class="statistic-value" id="stat-species">—</strong>
+      </div>
+
+      <div class="statistic-card">
+        <span class="statistic-label">Species records</span>
+        <strong class="statistic-value" id="stat-records">—</strong>
+      </div>
+
+      <div class="statistic-card">
+        <span class="statistic-label">Individuals counted</span>
+        <strong class="statistic-value" id="stat-individuals">—</strong>
+      </div>
+
+      <div class="statistic-card">
+        <span class="statistic-label">Sites visited</span>
+        <strong class="statistic-value" id="stat-sites">—</strong>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Analysis selector -->
+  <section class="explorer-analysis" aria-labelledby="analysis-heading">
+
+    <div class="explorer-section-heading">
+      <div>
+        <h2 id="analysis-heading">Explore the records</h2>
+        <p>
+          Choose an analysis to investigate different aspects of the data.
+        </p>
+      </div>
+    </div>
+
+    <div class="analysis-selector">
+      <label for="analysis-select">Analysis</label>
+      <select id="analysis-select">
+        <option value="overview">Overview</option>
+        <option value="annual">Annual patterns</option>
+        <option value="species">Species rankings</option>
+        <option value="phenology">Seasonal patterns</option>
+        <option value="sites">Sites and locations</option>
+      </select>
+    </div>
+
+    <!-- Analysis description -->
+    <div class="analysis-introduction" id="analysis-introduction">
+      <h3 id="analysis-title">Overview</h3>
+      <p id="analysis-description">
+        An overview of the records included in your current selection.
+      </p>
+    </div>
+
+    <!-- Main visualisation -->
+    <div class="explorer-chart-container" id="explorer-chart-container">
+
+      <div id="explorer-loading" class="explorer-message">
+        Loading your data...
+      </div>
+
+      <div id="explorer-error" class="explorer-message" hidden>
+        There was a problem loading the data.
+      </div>
+
+      <div id="explorer-chart" aria-label="Data visualisation">
+        <!-- Interactive charts will be inserted here -->
+      </div>
+
+    </div>
+
+    <!-- Additional analysis information -->
+    <div class="analysis-details" id="analysis-details">
+      <!-- Contextual information and drill-down links will appear here -->
+    </div>
+
+  </section>
+
+</div>
+
+<script src="{{ '/assets/js/data-explorer.js' | relative_url }}" defer></script>
