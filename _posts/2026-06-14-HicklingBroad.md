@@ -39,7 +39,7 @@ sites:
     coverage: partial
     species:
       - Silver-studded blue
-      - Meadow Brown
+      - Meadow brown
     species_counts:
       Silver-studded blue:
         count: 20

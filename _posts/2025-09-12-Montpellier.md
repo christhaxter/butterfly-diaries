@@ -34,6 +34,7 @@ sites:
       - Small white
     species_counts:
       Swallowtail: 1
+      Clouded yellow: 1
       Western bath white: 1
       Long-tailed blue: 1
       Southern small white: 1
