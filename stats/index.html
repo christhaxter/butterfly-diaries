@@ -181,8 +181,20 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
             <label for="seasonal-end">End</label>
             <input type="date" id="seasonal-end">
           </div>
-
         </div>
+        
+        <div class="seasonal-control">
+          <label for="seasonal-measure">Measure</label>
+          <select id="seasonal-measure">
+            <option value="records">Site-species records</option>
+            <option value="individuals">Individuals counted</option>
+            <option value="sites">Distinct sites</option>
+          </select>
+          <p class="control-help">
+            Choose what is measured on the vertical axis.
+          </p>
+        </div>
+      
         <p class="control-help">
           The same month and day window will be applied to each selected year.
         </p>

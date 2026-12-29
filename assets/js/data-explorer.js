@@ -43,6 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const seasonalYearsSelect = document.getElementById("seasonal-years");
   const seasonalStartInput = document.getElementById("seasonal-start");
   const seasonalEndInput = document.getElementById("seasonal-end");
+  const seasonalMeasureSelect = document.getElementById("seasonal-measure");
   
   // ----------------------------------------------------------
   // Analysis descriptions
@@ -402,332 +403,820 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function drawSpeciesRanking(filteredSites) {
 
-  chartContainer.replaceChildren();
-  detailsContainer.replaceChildren();
-
-  const rankings = calculateSpeciesRankings(filteredSites);
-
-  const measures = {
-    records: {
-      label: "Site-species records",
-      axis: "Number of site-species records",
-      value: item => item.records
-    },
-    individuals: {
-      label: "Individuals counted",
-      axis: "Number of individuals",
-      value: item => item.individuals
-    },
-    sites: {
-      label: "Number of sites",
-      axis: "Number of distinct sites",
-      value: item => item.sites
-    }
-  };
-
-  const measure = measures[rankingMeasure];
-
-  // Measure selector
-  const controls = document.createElement("div");
-  controls.className = "ranking-controls";
-  controls.style.marginBottom = "1.5rem";
-
-  const label = document.createElement("label");
-  label.htmlFor = "ranking-measure";
-  label.textContent = "Rank species by ";
-  label.style.fontWeight = "600";
-
-  const select = document.createElement("select");
-  select.id = "ranking-measure";
-  select.style.marginLeft = "0.4rem";
-  select.style.padding = "0.45rem 0.6rem";
-  select.style.maxWidth = "100%";
-
-  Object.entries(measures).forEach(function ([value, option]) {
-    const choice = document.createElement("option");
-    choice.value = value;
-    choice.textContent = option.label;
-    choice.selected = value === rankingMeasure;
-    select.appendChild(choice);
-  });
-
-  select.addEventListener("change", function () {
-    rankingMeasure = select.value;
-    drawSpeciesRanking(filteredSites);
-  });
-
-  label.appendChild(select);
-  controls.appendChild(label);
-  chartContainer.appendChild(controls);
-
-  // Sort species
-  const sorted = rankings
-    .filter(item => measure.value(item) > 0)
-    .sort(function (a, b) {
-      const difference = measure.value(b) - measure.value(a);
-      return difference !== 0
-        ? difference
-        : a.name.localeCompare(b.name, "en-GB");
+    chartContainer.replaceChildren();
+    detailsContainer.replaceChildren();
+  
+    const rankings = calculateSpeciesRankings(filteredSites);
+  
+    const measures = {
+      records: {
+        label: "Site-species records",
+        axis: "Number of site-species records",
+        value: item => item.records
+      },
+      individuals: {
+        label: "Individuals counted",
+        axis: "Number of individuals",
+        value: item => item.individuals
+      },
+      sites: {
+        label: "Number of sites",
+        axis: "Number of distinct sites",
+        value: item => item.sites
+      }
+    };
+  
+    const measure = measures[rankingMeasure];
+  
+    // Measure selector
+    const controls = document.createElement("div");
+    controls.className = "ranking-controls";
+    controls.style.marginBottom = "1.5rem";
+  
+    const label = document.createElement("label");
+    label.htmlFor = "ranking-measure";
+    label.textContent = "Rank species by ";
+    label.style.fontWeight = "600";
+  
+    const select = document.createElement("select");
+    select.id = "ranking-measure";
+    select.style.marginLeft = "0.4rem";
+    select.style.padding = "0.45rem 0.6rem";
+    select.style.maxWidth = "100%";
+  
+    Object.entries(measures).forEach(function ([value, option]) {
+      const choice = document.createElement("option");
+      choice.value = value;
+      choice.textContent = option.label;
+      choice.selected = value === rankingMeasure;
+      select.appendChild(choice);
     });
-
-  if (sorted.length === 0) {
-    const message = document.createElement("p");
-    message.className = "explorer-message";
-    message.textContent =
-      "There are no records available for this ranking with the current filters.";
-    chartContainer.appendChild(message);
-    return;
-  }
-
-  // --------------------------------------------------------
-  // Responsive dimensions
-  // --------------------------------------------------------
-
-  const availableWidth = chartContainer.clientWidth || 900;
-
-  // Preserve original desktop dimensions.
-  // Adapt chart dimensions on smaller screens.
-  const mobile = availableWidth < 700;
-
-  const chartWidth = mobile
-    ? availableWidth
-    : 900;
-
-  const leftMargin = mobile
-    ? Math.min(availableWidth * 0.40, 190)
-    : 245;
-
-  const rightMargin = mobile ? 38 : 85;
-
-  const topMargin = 25;
-  const bottomMargin = 55;
-  const rowHeight = mobile ? 32 : 34;
-
-  const chartHeight =
-    topMargin + sorted.length * rowHeight + bottomMargin;
-
-  const plotWidth = chartWidth - leftMargin - rightMargin;
-
-  const maximum = Math.max(
-    ...sorted.map(item => measure.value(item))
-  );
-
-  const axisMaximum = Math.ceil(maximum * 1.08) || 1;
-
-  // --------------------------------------------------------
-  // SVG chart
-  // --------------------------------------------------------
-
-  const svg = createSvgElement("svg", {
-    viewBox: `0 0 ${chartWidth} ${chartHeight}`,
-    width: "100%",
-    role: "img",
-    "aria-label": "Species ranked by " + measure.label.toLowerCase()
-  });
-
-  svg.style.display = "block";
-  svg.style.width = "100%";
-  svg.style.height = "auto";
-
-  // Grid lines and axis labels.
-  const tickCount = 4;
-
-  for (let i = 0; i <= tickCount; i++) {
-
-    const value = axisMaximum * i / tickCount;
-    const x = leftMargin + plotWidth * i / tickCount;
-
-    svg.appendChild(createSvgElement("line", {
-      x1: x,
-      y1: topMargin - 8,
-      x2: x,
-      y2: chartHeight - bottomMargin + 5,
-      stroke: "#deded8",
-      "stroke-width": 1
-    }));
-
-    svg.appendChild(createSvgElement("text", {
-      x: x,
-      y: chartHeight - bottomMargin + 25,
-      fill: "#666b65",
-      "font-size": mobile ? 10 : 12,
-      "text-anchor": "middle"
-    }, formatNumber(Math.round(value))));
-
-  }
-
-  // Species rows.
-  sorted.forEach(function (item, index) {
-
-    const y = topMargin + index * rowHeight;
-    const value = measure.value(item);
-    const barWidth = (value / axisMaximum) * plotWidth;
-
-    // Species name remains alongside the bar.
-    svg.appendChild(createSvgElement("text", {
-      x: leftMargin - 9,
-      y: y + (mobile ? 18 : 19),
-      fill: "#343b35",
-      "font-size": mobile ? 10 : 13,
-      "text-anchor": "end"
-    }, item.name));
-
-    // Bars.
-    if (rankingMeasure === "individuals") {
-
-      const exactWidth =
-        (item.exactIndividuals / axisMaximum) * plotWidth;
-
-      const estimatedWidth =
-        (item.estimatedIndividuals / axisMaximum) * plotWidth;
-
-      if (exactWidth > 0) {
+  
+    select.addEventListener("change", function () {
+      rankingMeasure = select.value;
+      drawSpeciesRanking(filteredSites);
+    });
+  
+    label.appendChild(select);
+    controls.appendChild(label);
+    chartContainer.appendChild(controls);
+  
+    // Sort species
+    const sorted = rankings
+      .filter(item => measure.value(item) > 0)
+      .sort(function (a, b) {
+        const difference = measure.value(b) - measure.value(a);
+        return difference !== 0
+          ? difference
+          : a.name.localeCompare(b.name, "en-GB");
+      });
+  
+    if (sorted.length === 0) {
+      const message = document.createElement("p");
+      message.className = "explorer-message";
+      message.textContent =
+        "There are no records available for this ranking with the current filters.";
+      chartContainer.appendChild(message);
+      return;
+    }
+  
+    // --------------------------------------------------------
+    // Responsive dimensions
+    // --------------------------------------------------------
+  
+    const availableWidth = chartContainer.clientWidth || 900;
+  
+    // Preserve original desktop dimensions.
+    // Adapt chart dimensions on smaller screens.
+    const mobile = availableWidth < 700;
+  
+    const chartWidth = mobile
+      ? availableWidth
+      : 900;
+  
+    const leftMargin = mobile
+      ? Math.min(availableWidth * 0.40, 190)
+      : 245;
+  
+    const rightMargin = mobile ? 38 : 85;
+  
+    const topMargin = 25;
+    const bottomMargin = 55;
+    const rowHeight = mobile ? 32 : 34;
+  
+    const chartHeight =
+      topMargin + sorted.length * rowHeight + bottomMargin;
+  
+    const plotWidth = chartWidth - leftMargin - rightMargin;
+  
+    const maximum = Math.max(
+      ...sorted.map(item => measure.value(item))
+    );
+  
+    const axisMaximum = Math.ceil(maximum * 1.08) || 1;
+  
+    // --------------------------------------------------------
+    // SVG chart
+    // --------------------------------------------------------
+  
+    const svg = createSvgElement("svg", {
+      viewBox: `0 0 ${chartWidth} ${chartHeight}`,
+      width: "100%",
+      role: "img",
+      "aria-label": "Species ranked by " + measure.label.toLowerCase()
+    });
+  
+    svg.style.display = "block";
+    svg.style.width = "100%";
+    svg.style.height = "auto";
+  
+    // Grid lines and axis labels.
+    const tickCount = 4;
+  
+    for (let i = 0; i <= tickCount; i++) {
+  
+      const value = axisMaximum * i / tickCount;
+      const x = leftMargin + plotWidth * i / tickCount;
+  
+      svg.appendChild(createSvgElement("line", {
+        x1: x,
+        y1: topMargin - 8,
+        x2: x,
+        y2: chartHeight - bottomMargin + 5,
+        stroke: "#deded8",
+        "stroke-width": 1
+      }));
+  
+      svg.appendChild(createSvgElement("text", {
+        x: x,
+        y: chartHeight - bottomMargin + 25,
+        fill: "#666b65",
+        "font-size": mobile ? 10 : 12,
+        "text-anchor": "middle"
+      }, formatNumber(Math.round(value))));
+  
+    }
+  
+    // Species rows.
+    sorted.forEach(function (item, index) {
+  
+      const y = topMargin + index * rowHeight;
+      const value = measure.value(item);
+      const barWidth = (value / axisMaximum) * plotWidth;
+  
+      // Species name remains alongside the bar.
+      svg.appendChild(createSvgElement("text", {
+        x: leftMargin - 9,
+        y: y + (mobile ? 18 : 19),
+        fill: "#343b35",
+        "font-size": mobile ? 10 : 13,
+        "text-anchor": "end"
+      }, item.name));
+  
+      // Bars.
+      if (rankingMeasure === "individuals") {
+  
+        const exactWidth =
+          (item.exactIndividuals / axisMaximum) * plotWidth;
+  
+        const estimatedWidth =
+          (item.estimatedIndividuals / axisMaximum) * plotWidth;
+  
+        if (exactWidth > 0) {
+          svg.appendChild(createSvgElement("rect", {
+            x: leftMargin,
+            y: y + 6,
+            width: exactWidth,
+            height: mobile ? 15 : 17,
+            rx: 2,
+            fill: "#718b78"
+          }));
+        }
+  
+        if (estimatedWidth > 0) {
+          svg.appendChild(createSvgElement("rect", {
+            x: leftMargin + exactWidth,
+            y: y + 6,
+            width: estimatedWidth,
+            height: mobile ? 15 : 17,
+            rx: 2,
+            fill: "#b7a477"
+          }));
+        }
+  
+      } else {
+  
         svg.appendChild(createSvgElement("rect", {
           x: leftMargin,
           y: y + 6,
-          width: exactWidth,
+          width: barWidth,
           height: mobile ? 15 : 17,
           rx: 2,
           fill: "#718b78"
         }));
+  
       }
-
-      if (estimatedWidth > 0) {
-        svg.appendChild(createSvgElement("rect", {
-          x: leftMargin + exactWidth,
-          y: y + 6,
-          width: estimatedWidth,
-          height: mobile ? 15 : 17,
-          rx: 2,
-          fill: "#b7a477"
-        }));
-      }
-
+  
+      // Tooltip.
+      const tooltip = rankingMeasure === "individuals"
+        ? item.name + ": " + formatNumber(value) +
+          " individuals (" +
+          formatNumber(item.exactIndividuals) + " exact, " +
+          formatNumber(item.estimatedIndividuals) + " estimated)"
+        : item.name + ": " + formatNumber(value) +
+          " " + measure.label.toLowerCase();
+  
+      svg.appendChild(createSvgElement("title", {}, tooltip));
+  
+      // Value at the end of the bar.
+      svg.appendChild(createSvgElement("text", {
+        x: leftMargin + barWidth + 5,
+        y: y + (mobile ? 18 : 19),
+        fill: "#343b35",
+        "font-size": mobile ? 10 : 12,
+        "font-weight": 600
+      }, formatNumber(value)));
+  
+    });
+  
+    // Axis title.
+    svg.appendChild(createSvgElement("text", {
+      x: leftMargin + plotWidth / 2,
+      y: chartHeight - 8,
+      fill: "#555b55",
+      "font-size": mobile ? 10 : 12,
+      "text-anchor": "middle"
+    }, measure.axis));
+  
+    // No horizontal scrolling container or minimum SVG width.
+    chartContainer.appendChild(svg);
+  
+    // --------------------------------------------------------
+    // Supporting information
+    // --------------------------------------------------------
+  
+    const note = document.createElement("p");
+    note.style.marginTop = "1rem";
+    note.style.fontSize = "0.9rem";
+    note.style.color = "#626a62";
+  
+    if (rankingMeasure === "records") {
+      note.textContent =
+        "Ranked by the number of site entries in which each species was recorded. " +
+        "Repeated visits to the same site contribute separate records.";
+    } else if (rankingMeasure === "sites") {
+      note.textContent =
+        "Ranked by the number of distinct named sites at which each species was recorded. " +
+        "Repeated visits to the same site count once.";
     } else {
+      note.textContent =
+        "Totals include both exact and estimated counts where available. " +
+        "Species without a recorded count are excluded from this ranking.";
+    }
+  
+    detailsContainer.appendChild(note);
+  
+    if (rankingMeasure === "individuals") {
+  
+      const legend = document.createElement("div");
+      legend.style.display = "flex";
+      legend.style.flexWrap = "wrap";
+      legend.style.gap = "1.2rem";
+      legend.style.marginTop = "0.75rem";
+      legend.style.fontSize = "0.85rem";
+  
+      [
+        { colour: "#718b78", label: "Exact counts" },
+        { colour: "#b7a477", label: "Estimated counts" }
+      ].forEach(function (entry) {
+  
+        const item = document.createElement("span");
+        item.style.display = "inline-flex";
+        item.style.alignItems = "center";
+        item.style.gap = "0.4rem";
+  
+        const swatch = document.createElement("span");
+        swatch.style.display = "inline-block";
+        swatch.style.width = "13px";
+        swatch.style.height = "13px";
+        swatch.style.borderRadius = "2px";
+        swatch.style.background = entry.colour;
+  
+        item.appendChild(swatch);
+        item.appendChild(document.createTextNode(entry.label));
+        legend.appendChild(item);
+  
+      });
+  
+      detailsContainer.appendChild(legend);
+  
+      const countedRecords = sorted.reduce(
+        (sum, item) => sum + item.countedRecords,
+        0
+      );
+  
+      const coverage = document.createElement("p");
+      coverage.style.marginTop = "0.75rem";
+      coverage.style.fontSize = "0.85rem";
+      coverage.style.color = "#626a62";
+  
+      coverage.textContent =
+        formatNumber(countedRecords) +
+        " species records have a numerical count in the current selection.";
+  
+      detailsContainer.appendChild(coverage);
+  
+    }
+  
+  }
 
-      svg.appendChild(createSvgElement("rect", {
-        x: leftMargin,
-        y: y + 6,
-        width: barWidth,
-        height: mobile ? 15 : 17,
-        rx: 2,
-        fill: "#718b78"
+  // ----------------------------------------------------------
+  // Seasonal trends line chart
+  // ----------------------------------------------------------
+
+  function drawSeasonalTrends() {
+
+    chartContainer.replaceChildren();
+    detailsContainer.replaceChildren();
+
+    const selectedSpecies = Array.from(
+      seasonalSpeciesSelect.selectedOptions
+    ).map(option => option.value);
+
+    const selectedYears = Array.from(
+      seasonalYearsSelect.selectedOptions
+    ).map(option => option.value);
+
+    const measure = seasonalMeasureSelect.value;
+
+    if (selectedSpecies.length === 0 || selectedYears.length === 0) {
+      showSeasonalMessage(
+        "Select at least one species and one year to display the graph."
+      );
+      return;
+    }
+
+    // Interpret the date inputs as month/day, ignoring their year.
+    const startValue = seasonalStartInput.value;
+    const endValue = seasonalEndInput.value;
+
+    const startMonthDay = startValue
+      ? startValue.substring(5, 10)
+      : "01-01";
+
+    const endMonthDay = endValue
+      ? endValue.substring(5, 10)
+      : "12-31";
+
+    if (startMonthDay > endMonthDay) {
+      showSeasonalMessage(
+        "The seasonal window must start before it ends. " +
+        "Windows crossing the end of the calendar year are not supported yet."
+      );
+      return;
+    }
+
+    const startMonth = Number(startMonthDay.substring(0, 2));
+    const endMonth = Number(endMonthDay.substring(0, 2));
+
+    const months = [];
+
+    for (let month = startMonth; month <= endMonth; month++) {
+      months.push(month);
+    }
+
+    // Each species/year/month combination has its own totals.
+    const totals = new Map();
+
+    selectedSpecies.forEach(function (species) {
+      selectedYears.forEach(function (year) {
+        months.forEach(function (month) {
+
+          const key = [species, year, month].join("|");
+
+          totals.set(key, {
+            records: 0,
+            individuals: 0,
+            exactIndividuals: 0,
+            estimatedIndividuals: 0,
+            sites: new Set()
+          });
+
+        });
+      });
+    });
+
+    let estimatedCountPresent = false;
+    let numericalCountRecords = 0;
+
+    const globalStart = startDateInput.value;
+    const globalEnd = endDateInput.value;
+    const selectedSource = sourceSelect.value;
+
+    dataset.posts.forEach(function (post) {
+
+      if (selectedSource && selectedSource !== "diary") return;
+
+      (post.sites || []).forEach(function (site) {
+
+        const date = getSiteDate(site, post);
+
+        if (!date || date.length < 10) return;
+
+        const year = date.substring(0, 4);
+        const monthDay = date.substring(5, 10);
+        const month = Number(monthDay.substring(0, 2));
+
+        if (!selectedYears.includes(year)) return;
+        if (monthDay < startMonthDay || monthDay > endMonthDay) return;
+
+        // Retain the shared absolute date filters, if supplied.
+        if (globalStart && date < globalStart) return;
+        if (globalEnd && date > globalEnd) return;
+
+        (site.species || []).forEach(function (species) {
+
+          if (!selectedSpecies.includes(species.name)) return;
+
+          const key = [species.name, year, month].join("|");
+          const item = totals.get(key);
+
+          if (!item) return;
+
+          item.records++;
+          item.sites.add(site.name);
+
+          if (
+            typeof species.count === "number" &&
+            Number.isFinite(species.count)
+          ) {
+
+            numericalCountRecords++;
+
+            item.individuals += species.count;
+
+            if (species.estimated === true) {
+              item.estimatedIndividuals += species.count;
+              estimatedCountPresent = true;
+            } else {
+              item.exactIndividuals += species.count;
+            }
+
+          }
+
+        });
+
+      });
+
+    });
+
+    const measureDetails = {
+      records: {
+        label: "Site-species records",
+        axis: "Number of site-species records",
+        value: item => item.records
+      },
+      individuals: {
+        label: "Individuals counted",
+        axis: "Number of individuals counted",
+        value: item => item.individuals
+      },
+      sites: {
+        label: "Distinct sites",
+        axis: "Number of distinct sites",
+        value: item => item.sites.size
+      }
+    };
+
+    const selectedMeasure = measureDetails[measure];
+
+    // --------------------------------------------------------
+    // Chart dimensions
+    // --------------------------------------------------------
+
+    const availableWidth = chartContainer.clientWidth || 900;
+    const mobile = availableWidth < 700;
+
+    const chartWidth = mobile ? availableWidth : 900;
+    const chartHeight = 440;
+
+    const leftMargin = mobile ? 52 : 75;
+    const rightMargin = 25;
+    const topMargin = 35;
+    const bottomMargin = 65;
+
+    const plotWidth = chartWidth - leftMargin - rightMargin;
+    const plotHeight = chartHeight - topMargin - bottomMargin;
+
+    const xPosition = function (index) {
+      return months.length === 1
+        ? leftMargin + plotWidth / 2
+        : leftMargin + (index / (months.length - 1)) * plotWidth;
+    };
+
+    let maximum = 0;
+
+    totals.forEach(function (item) {
+      maximum = Math.max(maximum, selectedMeasure.value(item));
+    });
+
+    const axisMaximum = Math.max(1, Math.ceil(maximum * 1.1));
+
+    const yPosition = function (value) {
+      return topMargin + plotHeight -
+        (value / axisMaximum) * plotHeight;
+    };
+
+    // --------------------------------------------------------
+    // SVG
+    // --------------------------------------------------------
+
+    const svg = createSvgElement("svg", {
+      viewBox: `0 0 ${chartWidth} ${chartHeight}`,
+      width: "100%",
+      role: "img",
+      "aria-label":
+        "Seasonal trends showing " +
+        selectedMeasure.label.toLowerCase()
+    });
+
+    svg.style.display = "block";
+    svg.style.width = "100%";
+    svg.style.height = "auto";
+
+    // Horizontal grid lines and Y-axis labels.
+    const tickCount = 4;
+
+    for (let i = 0; i <= tickCount; i++) {
+
+      const value = axisMaximum * i / tickCount;
+      const y = yPosition(value);
+
+      svg.appendChild(createSvgElement("line", {
+        x1: leftMargin,
+        y1: y,
+        x2: chartWidth - rightMargin,
+        y2: y,
+        stroke: "#deded8",
+        "stroke-width": 1
       }));
+
+      svg.appendChild(createSvgElement("text", {
+        x: leftMargin - 9,
+        y: y + 4,
+        fill: "#666b65",
+        "font-size": mobile ? 10 : 12,
+        "text-anchor": "end"
+      }, formatNumber(Math.round(value))));
 
     }
 
-    // Tooltip.
-    const tooltip = rankingMeasure === "individuals"
-      ? item.name + ": " + formatNumber(value) +
-        " individuals (" +
-        formatNumber(item.exactIndividuals) + " exact, " +
-        formatNumber(item.estimatedIndividuals) + " estimated)"
-      : item.name + ": " + formatNumber(value) +
-        " " + measure.label.toLowerCase();
+    // Month labels.
+    months.forEach(function (month, index) {
 
-    svg.appendChild(createSvgElement("title", {}, tooltip));
+      const date = new Date(2024, month - 1, 1);
 
-    // Value at the end of the bar.
+      svg.appendChild(createSvgElement("text", {
+        x: xPosition(index),
+        y: chartHeight - bottomMargin + 25,
+        fill: "#555b55",
+        "font-size": mobile ? 9 : 12,
+        "text-anchor": "middle"
+      }, date.toLocaleDateString("en-GB", { month: "short" }));
+
+    });
+
+    // Axis title.
     svg.appendChild(createSvgElement("text", {
-      x: leftMargin + barWidth + 5,
-      y: y + (mobile ? 18 : 19),
-      fill: "#343b35",
+      x: chartWidth / 2,
+      y: chartHeight - 12,
+      fill: "#555b55",
       "font-size": mobile ? 10 : 12,
-      "font-weight": 600
-    }, formatNumber(value)));
+      "text-anchor": "middle"
+    }, "Month"));
+    
+    // Y-axis title.
+    svg.appendChild(createSvgElement("text", {
+      x: 16,
+      y: topMargin + plotHeight / 2,
+      fill: "#555b55",
+      "font-size": mobile ? 10 : 12,
+      "text-anchor": "middle",
+      transform:
+        `rotate(-90 16 ${topMargin + plotHeight / 2})`
+    }, selectedMeasure.axis));
 
-  });
+    // Species colours.
+    const speciesColours = [
+      "#527b65",
+      "#b17b43",
+      "#647fa3",
+      "#9a6b91",
+      "#8a8a45",
+      "#bd665e",
+      "#4d9290",
+      "#8872ad",
+      "#a17b59",
+      "#607b91"
+    ];
 
-  // Axis title.
-  svg.appendChild(createSvgElement("text", {
-    x: leftMargin + plotWidth / 2,
-    y: chartHeight - 8,
-    fill: "#555b55",
-    "font-size": mobile ? 10 : 12,
-    "text-anchor": "middle"
-  }, measure.axis));
+    // Year line styles.
+    const yearLineStyles = [
+      "",
+      "8 4",
+      "2 4",
+      "10 3 2 3",
+      "5 3"
+    ];
 
-  // No horizontal scrolling container or minimum SVG width.
-  chartContainer.appendChild(svg);
+    // Draw each species/year combination.
+    selectedSpecies.forEach(function (species, speciesIndex) {
 
-  // --------------------------------------------------------
-  // Supporting information
-  // --------------------------------------------------------
+      selectedYears.forEach(function (year, yearIndex) {
 
-  const note = document.createElement("p");
-  note.style.marginTop = "1rem";
-  note.style.fontSize = "0.9rem";
-  note.style.color = "#626a62";
+        const values = months.map(function (month) {
 
-  if (rankingMeasure === "records") {
-    note.textContent =
-      "Ranked by the number of site entries in which each species was recorded. " +
-      "Repeated visits to the same site contribute separate records.";
-  } else if (rankingMeasure === "sites") {
-    note.textContent =
-      "Ranked by the number of distinct named sites at which each species was recorded. " +
-      "Repeated visits to the same site count once.";
-  } else {
-    note.textContent =
-      "Totals include both exact and estimated counts where available. " +
-      "Species without a recorded count are excluded from this ranking.";
-  }
+          const key = [species, year, month].join("|");
+          return selectedMeasure.value(totals.get(key));
 
-  detailsContainer.appendChild(note);
+        });
 
-  if (rankingMeasure === "individuals") {
+        const points = values.map(function (value, index) {
+          return {
+            x: xPosition(index),
+            y: yPosition(value),
+            value: value
+          };
+        });
+
+        const pathData = points.map(function (point, index) {
+          return (index === 0 ? "M" : "L") +
+            point.x + " " + point.y;
+        }).join(" ");
+
+        const colour =
+          speciesColours[speciesIndex % speciesColours.length];
+
+        const dash =
+          yearLineStyles[yearIndex % yearLineStyles.length];
+
+        svg.appendChild(createSvgElement("path", {
+          d: pathData,
+          fill: "none",
+          stroke: colour,
+          "stroke-width": 2.5,
+          "stroke-dasharray": dash,
+          "stroke-linejoin": "round",
+          "stroke-linecap": "round"
+        }));
+
+        points.forEach(function (point, index) {
+
+          const circle = createSvgElement("circle", {
+            cx: point.x,
+            cy: point.y,
+            r: 3.5,
+            fill: colour,
+            stroke: "#ffffff",
+            "stroke-width": 1
+          });
+
+          circle.appendChild(createSvgElement(
+            "title",
+            {},
+            species + " | " + year + " | " +
+            new Date(2024, months[index] - 1, 1)
+              .toLocaleDateString("en-GB", { month: "long" }) +
+            ": " + formatNumber(point.value)
+          ));
+
+          svg.appendChild(circle);
+
+        });
+
+      });
+
+    });
+
+    chartContainer.appendChild(svg);
+
+    // --------------------------------------------------------
+    // Legend
+    // --------------------------------------------------------
 
     const legend = document.createElement("div");
+
     legend.style.display = "flex";
     legend.style.flexWrap = "wrap";
-    legend.style.gap = "1.2rem";
-    legend.style.marginTop = "0.75rem";
+    legend.style.gap = "0.6rem 1.2rem";
+    legend.style.marginTop = "1rem";
     legend.style.fontSize = "0.85rem";
 
-    [
-      { colour: "#718b78", label: "Exact counts" },
-      { colour: "#b7a477", label: "Estimated counts" }
-    ].forEach(function (entry) {
+    selectedSpecies.forEach(function (species, index) {
 
       const item = document.createElement("span");
-      item.style.display = "inline-flex";
-      item.style.alignItems = "center";
-      item.style.gap = "0.4rem";
 
       const swatch = document.createElement("span");
       swatch.style.display = "inline-block";
-      swatch.style.width = "13px";
-      swatch.style.height = "13px";
-      swatch.style.borderRadius = "2px";
-      swatch.style.background = entry.colour;
+      swatch.style.width = "12px";
+      swatch.style.height = "12px";
+      swatch.style.borderRadius = "50%";
+      swatch.style.background =
+        speciesColours[index % speciesColours.length];
+      swatch.style.marginRight = "0.4rem";
 
       item.appendChild(swatch);
-      item.appendChild(document.createTextNode(entry.label));
+      item.appendChild(document.createTextNode(species));
       legend.appendChild(item);
 
     });
 
     detailsContainer.appendChild(legend);
 
-    const countedRecords = sorted.reduce(
-      (sum, item) => sum + item.countedRecords,
-      0
-    );
+    const yearLegend = document.createElement("div");
 
-    const coverage = document.createElement("p");
-    coverage.style.marginTop = "0.75rem";
-    coverage.style.fontSize = "0.85rem";
-    coverage.style.color = "#626a62";
+    yearLegend.style.display = "flex";
+    yearLegend.style.flexWrap = "wrap";
+    yearLegend.style.gap = "0.6rem 1.2rem";
+    yearLegend.style.marginTop = "0.6rem";
+    yearLegend.style.fontSize = "0.85rem";
 
-    coverage.textContent =
-      formatNumber(countedRecords) +
-      " species records have a numerical count in the current selection.";
+    selectedYears.forEach(function (year, index) {
 
-    detailsContainer.appendChild(coverage);
+      const item = document.createElement("span");
+      item.style.display = "inline-flex";
+      item.style.alignItems = "center";
+      item.style.gap = "0.4rem";
+
+      const line = document.createElement("span");
+      line.style.display = "inline-block";
+      line.style.width = "25px";
+      line.style.borderTop = "2px " +
+        (yearLineStyles[index % yearLineStyles.length]
+          ? "dashed"
+          : "solid") +
+        " #555b55";
+
+      item.appendChild(line);
+      item.appendChild(document.createTextNode(year));
+      yearLegend.appendChild(item);
+
+    });
+
+    detailsContainer.appendChild(yearLegend);
+
+    // --------------------------------------------------------
+    // Methodological note
+    // --------------------------------------------------------
+
+    const note = document.createElement("p");
+
+    note.style.marginTop = "1rem";
+    note.style.fontSize = "0.85rem";
+    note.style.color = "#626a62";
+
+    if (measure === "records") {
+      note.textContent =
+        "Each record represents one species recorded at one site entry. " +
+        "Repeated visits to the same site contribute separate records.";
+    } else if (measure === "sites") {
+      note.textContent =
+        "Each monthly value is the number of distinct named sites at which " +
+        "the species was recorded during that month.";
+    } else {
+      note.textContent =
+        "Monthly totals include numerical counts where available. " +
+        "Records without a numerical count contribute no individuals.";
+    }
+
+    if (measure === "individuals" && estimatedCountPresent) {
+      note.textContent +=
+        " Estimated counts are included in the totals.";
+    }
+
+    detailsContainer.appendChild(note);
+
+    if (measure === "individuals") {
+      const coverage = document.createElement("p");
+      coverage.style.fontSize = "0.85rem";
+      coverage.style.color = "#626a62";
+      coverage.textContent =
+        formatNumber(numericalCountRecords) +
+        " species records had numerical counts in the selected data.";
+      detailsContainer.appendChild(coverage);
+    }
 
   }
 
-}
+  function showSeasonalMessage(messageText) {
+
+    const message = document.createElement("p");
+    message.className = "explorer-message";
+    message.textContent = messageText;
+
+    chartContainer.appendChild(message);
+
+  }
 
   // ----------------------------------------------------------
   // Update analysis information
@@ -750,18 +1239,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (selectedAnalysis === "phenology") {
-
-      chartContainer.replaceChildren();
-      detailsContainer.replaceChildren();
-
-      const message = document.createElement("p");
-      message.className = "explorer-message";
-      message.textContent =
-        "Select the species, years and seasonal window to explore.";
-
-      chartContainer.appendChild(message);
+      drawSeasonalTrends();
       return;
-
     }
     
     chartContainer.replaceChildren();
@@ -822,6 +1301,12 @@ document.addEventListener("DOMContentLoaded", function () {
   analysisSelect.addEventListener("change", refreshExplorer);
   resetButton.addEventListener("click", resetFilters);
 
+  seasonalSpeciesSelect.addEventListener("change", refreshExplorer);
+  seasonalYearsSelect.addEventListener("change", refreshExplorer);
+  seasonalStartInput.addEventListener("change", refreshExplorer);
+  seasonalEndInput.addEventListener("change", refreshExplorer);
+  seasonalMeasureSelect.addEventListener("change", refreshExplorer);
+  
   // ----------------------------------------------------------
   // Load the JSON dataset
   // ----------------------------------------------------------
