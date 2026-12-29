@@ -291,12 +291,12 @@
    ============================================================ */
 
 /* Desktop: keep filters permanently visible */
-.filter-disclosure > summary {
-  display: none;
+.filter-disclosure:not([open]) > .filter-disclosure-content {
+  display: block;
 }
 
-.filter-disclosure-content {
-  display: block;
+.filter-disclosure > summary {
+  display: none;
 }
 
 @media (max-width: 540px) {
