@@ -35,10 +35,3 @@ jobs:
 
       - name: Build Jekyll site
         uses: actions/jekyll-build-pages@v1
-
-      - name: Save built site
-        uses: actions/upload-artifact@v4
-        with:
-          name: butterfly-diaries-built-site
-          path: _site/
-          retention-days: 7
