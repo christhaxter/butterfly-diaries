@@ -287,21 +287,28 @@
 }
 
 /* ============================================================
-   Mobile filter disclosure
+   Filter disclosure
    ============================================================ */
 
-/* Desktop: keep filters permanently visible */
-.filter-disclosure:not([open]) > .filter-disclosure-content {
-  display: block;
+/* Desktop: always show filter controls */
+
+@media (min-width: 541px) {
+
+  .filter-disclosure > summary {
+    display: none !important;
+  }
+
+  .filter-disclosure > .filter-disclosure-content {
+    display: block !important;
+    visibility: visible !important;
+  }
+
 }
 
-.filter-disclosure > summary {
-  display: none;
-}
+/* Mobile: collapsible filter controls */
 
 @media (max-width: 540px) {
 
-  /* Mobile: make filters collapsible */
   .filter-disclosure > summary {
     display: flex;
     align-items: center;
@@ -334,13 +341,13 @@
     transform: rotate(225deg);
   }
 
-  .filter-disclosure-content {
-    display: none;
+  .filter-disclosure > .filter-disclosure-content {
+    display: none !important;
     padding-top: 1rem;
   }
 
-  .filter-disclosure[open] .filter-disclosure-content {
-    display: block;
+  .filter-disclosure[open] > .filter-disclosure-content {
+    display: block !important;
   }
 
   .filter-disclosure-content .explorer-section-heading {
@@ -353,4 +360,5 @@
     padding-top: 0.8rem;
     border-top: 1px solid var(--explorer-border);
   }
+
 }
