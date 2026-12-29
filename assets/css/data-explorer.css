@@ -1,0 +1,287 @@
+/* ============================================================
+   Butterfly Diaries - Data Explorer
+   ============================================================ */
+
+.data-explorer {
+  --explorer-sage: #829783;
+  --explorer-sage-dark: #526b57;
+  --explorer-sage-light: #edf2ed;
+  --explorer-border: #dfe5df;
+  --explorer-text: #333b34;
+  --explorer-muted: #707970;
+  --explorer-background: #ffffff;
+
+  color: var(--explorer-text);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 3rem;
+}
+
+.data-explorer *,
+.data-explorer *::before,
+.data-explorer *::after {
+  box-sizing: border-box;
+}
+
+.data-explorer h1,
+.data-explorer h2,
+.data-explorer h3 {
+  color: var(--explorer-text);
+}
+
+.explorer-header {
+  margin-bottom: 2.5rem;
+}
+
+.explorer-header h1 {
+  margin-bottom: 0.65rem;
+}
+
+.explorer-header p {
+  max-width: 780px;
+  color: var(--explorer-muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Section headings */
+
+.explorer-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.explorer-section-heading h2,
+.explorer-statistics h2 {
+  margin: 0;
+}
+
+.explorer-section-heading p {
+  margin: 0.4rem 0 0;
+  color: var(--explorer-muted);
+}
+
+/* Filters */
+
+.explorer-filters {
+  padding: 1.5rem;
+  background: var(--explorer-sage-light);
+  border: 1px solid var(--explorer-border);
+  border-radius: 10px;
+  margin-bottom: 2rem;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.filter-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.filter-control label,
+.analysis-selector label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--explorer-text);
+}
+
+.data-explorer input,
+.data-explorer select {
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #cbd5cb;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--explorer-text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.data-explorer input:focus,
+.data-explorer select:focus {
+  outline: 2px solid var(--explorer-sage);
+  outline-offset: 2px;
+}
+
+.filter-note {
+  margin: 1rem 0 0;
+  color: var(--explorer-muted);
+  font-size: 0.85rem;
+}
+
+.explorer-reset {
+  border: 1px solid var(--explorer-sage);
+  border-radius: 5px;
+  padding: 0.45rem 0.8rem;
+  background: transparent;
+  color: var(--explorer-sage-dark);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.explorer-reset:hover {
+  background: #ffffff;
+}
+
+/* Headline statistics */
+
+.explorer-statistics {
+  margin-bottom: 2.5rem;
+}
+
+.explorer-statistics h2 {
+  margin-bottom: 1.1rem;
+}
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.statistic-card {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--explorer-border);
+  border-radius: 9px;
+  background: var(--explorer-background);
+}
+
+.statistic-label {
+  display: block;
+  color: var(--explorer-muted);
+  font-size: 0.85rem;
+  margin-bottom: 0.55rem;
+}
+
+.statistic-value {
+  display: block;
+  color: var(--explorer-sage-dark);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Analysis area */
+
+.explorer-analysis {
+  margin-top: 2.5rem;
+}
+
+.analysis-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 360px;
+  margin: 1.5rem 0;
+}
+
+.analysis-introduction {
+  margin: 1.5rem 0;
+}
+
+.analysis-introduction h3 {
+  margin: 0 0 0.5rem;
+}
+
+.analysis-introduction p {
+  color: var(--explorer-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Chart container */
+
+.explorer-chart-container {
+  min-height: 380px;
+  padding: 1.5rem;
+  border: 1px solid var(--explorer-border);
+  border-radius: 9px;
+  background: #ffffff;
+  margin-top: 1.25rem;
+}
+
+#explorer-chart {
+  width: 100%;
+  min-width: 0;
+}
+
+#explorer-chart svg {
+  display: block;
+  max-width: 100%;
+}
+
+.explorer-message {
+  padding: 2rem 1rem;
+  color: var(--explorer-muted);
+  text-align: center;
+}
+
+.explorer-message[hidden] {
+  display: none;
+}
+
+.analysis-details {
+  margin-top: 1.5rem;
+  line-height: 1.65;
+}
+
+/* Responsive layouts */
+
+@media (max-width: 900px) {
+  .filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .data-explorer {
+    padding-bottom: 2rem;
+  }
+
+  .explorer-filters {
+    padding: 1rem;
+  }
+
+  .explorer-section-heading {
+    align-items: flex-start;
+  }
+
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .statistics-grid {
+    gap: 0.7rem;
+  }
+
+  .statistic-card {
+    padding: 1rem;
+  }
+
+  .statistic-value {
+    font-size: 1.55rem;
+  }
+
+  .explorer-chart-container {
+    padding: 0.75rem;
+    min-height: 300px;
+  }
+}

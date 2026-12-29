@@ -1,0 +1,2750 @@
+{
+  "schema_version": 1,
+  "posts": [
+    {
+      "title": "The answer is clearly: More leptiri!",
+      "date": "2023-09-18",
+      "url": "/butterfly-diaries/2023/09/18/Split/",
+      "file": "2023-09-25-Split.md",
+      "tags": ["Swallowtail", "Cardinal", "Wall brown", "Park šuma Marjan", "Šolta", "Šibenik & Amadria Park", "Krka National Park"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Park šuma Marjan",
+          "date": "2023-09-24",
+          "coverage": "partial",
+          "species": [
+            {
+              "name": "Wall brown",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": null
+        },
+        {
+          "name": "Šolta",
+          "date": "2023-09-25",
+          "coverage": "partial",
+          "species": [
+            {
+              "name": "Swallowtail",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Cardinal",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Hummingbird hawkmoth",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": null
+        },
+        {
+          "name": "Šibenik & Amadria Park",
+          "date": "2023-09-19",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Hummingbird hawkmoth",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": null
+        },
+        {
+          "name": "Krka National Park",
+          "date": "2023-09-20",
+          "coverage": "partial",
+          "species": [],
+          "effort": null
+        }
+      ]
+    },
+    {
+      "title": "A gray day in the east: Sands, Saxons and sunshine",
+      "date": "2025-08-22",
+      "url": "/butterfly-diaries/2025/08/22/Walberswick_SuttonHoo/",
+      "file": "2025-08-22-Walberswick_SuttonHoo.md",
+      "tags": ["Grayling", "Wall brown", "Field trips", "Walberswick", "Sutton Hoo"],
+      "effort": {
+        "start_time": "09:00",
+        "end_time": "15:30"
+      },
+      "sites": [
+        {
+          "name": "Walberswick",
+          "date": "2025-08-22",
+          "coverage": "partial",
+          "species": [
+            {
+              "name": "Common blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Grayling",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Wall brown",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 2,
+              "estimated": false
+            }
+          ],
+          "effort": null
+        },
+        {
+          "name": "Sutton Hoo",
+          "date": "2025-08-22",
+          "coverage": "partial",
+          "species": [
+            {
+              "name": "Brown argus",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Grayling",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Large white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Speckled wood",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Comma",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": null
+        }
+      ]
+    },
+    {
+      "title": "Keep calm and papillon",
+      "date": "2025-09-12",
+      "url": "/butterfly-diaries/2025/09/12/Montpellier/",
+      "file": "2025-09-12-Montpellier.md",
+      "tags": ["Swallowtail", "Western bath white", "Long-tailed blue", "Clouded yellow", "Southern small white", "Scamandre", "Pont des Tourradons"],
+      "effort": {
+        "start_time": "09:30",
+        "end_time": "12:30"
+      },
+      "sites": [
+        {
+          "name": "Étang du Scamandre",
+          "date": "2025-09-12",
+          "coverage": "partial",
+          "species": [
+            {
+              "name": "Small white",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": null
+        },
+        {
+          "name": "Pont des Tourradons",
+          "date": "2025-09-12",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Swallowtail",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Western bath white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Long-tailed blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Clouded yellow",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Southern small white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": null
+        }
+      ]
+    },
+    {
+      "title": "Two skippers, a Duke and a Blue",
+      "date": "2026-05-24",
+      "url": "/butterfly-diaries/2026/05/24/Totternhoe/",
+      "file": "2026-05-24-Totternhoe.md",
+      "tags": ["Duke of Burgundy", "Dingy Skipper", "Grizzled Skipper", "Small Blue", "Totternhoe", "Field trips"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Totternhoe",
+          "date": "2026-05-24",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Holly blue",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small blue",
+              "count": 8,
+              "estimated": false
+            },
+            {
+              "name": "Speckled wood",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Large skipper",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Dingy skipper",
+              "count": 7,
+              "estimated": false
+            },
+            {
+              "name": "Grizzled skipper",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Duke of Burgundy",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Orange tip",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Large white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Green-veined white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Brimstone",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Burnet companion",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "09:20",
+            "end_time": "11:00"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Out of the marsh and into the blue: Market Weston & Devil’s Dyke",
+      "date": "2026-06-05",
+      "url": "/butterfly-diaries/2026/06/05/MarketWeston/",
+      "file": "2026-06-05-MarketWeston.md",
+      "tags": ["Adonis blue", "Marbled white", "Market Weston", "Devil's Dyke", "Field trips"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Market Weston Fen",
+          "date": "2026-06-05",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Holly blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Burnet companion",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Cinnabar",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "11:45",
+            "end_time": "13:35"
+          }
+        },
+        {
+          "name": "Devil's Dyke",
+          "date": "2026-06-05",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 6,
+              "estimated": false
+            },
+            {
+              "name": "Brown argus",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Adonis blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Small skipper",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Marbled white",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Burnet companion",
+              "count": 2,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "14:45",
+            "end_time": "16:00"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Wood white wonder at Monkwood",
+      "date": "2026-06-08",
+      "url": "/butterfly-diaries/2026/06/08/Monkwood/",
+      "file": "2026-06-08-Monkwood.md",
+      "tags": ["Wood white", "Large skipper", "Field trips", "Monkwood"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Monkwood",
+          "date": "2026-06-08",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Holly blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Large skipper",
+              "count": 12,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Speckled wood",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Wood white",
+              "count": 8,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "12:50",
+            "end_time": "13:55"
+          }
+        }
+      ]
+    },
+    {
+      "title": "A tail to tell from Hickling Broad & Buxton Heath",
+      "date": "2026-06-14",
+      "url": "/butterfly-diaries/2026/06/14/HicklingBroad/",
+      "file": "2026-06-14-HicklingBroad.md",
+      "tags": ["Swallowtail", "Silver-studded blue", "Field trips", "Hickling Broad", "Buxton Heath"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Hickling Broad",
+          "date": "2026-06-14",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Meadow brown",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Swallowtail",
+              "count": 6,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Green-veined white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Six-spot burnet",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "10:30",
+            "end_time": "12:50"
+          }
+        },
+        {
+          "name": "Buxton Heath",
+          "date": "2026-06-14",
+          "coverage": "partial",
+          "species": [
+            {
+              "name": "Silver-studded blue",
+              "count": 20,
+              "estimated": true
+            },
+            {
+              "name": "Meadow brown",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "13:50",
+            "end_time": "14:25"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Betting on black at Fermyn Woods Country Park",
+      "date": "2026-06-15",
+      "url": "/butterfly-diaries/2026/06/15/FermynWoods/",
+      "file": "2026-06-15-FermynWoods.md",
+      "tags": ["Black hairstreak", "Marbled white", "Large skipper", "Field trips", "Fermyn Woods"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Fermyn Woods",
+          "date": "2026-06-15",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Large skipper",
+              "count": 7,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Ringlet",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Black hairstreak",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Comma",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Marbled white",
+              "count": 8,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "11:10",
+            "end_time": "16:00"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Heath-seeking at Hockley Wood",
+      "date": "2026-06-20",
+      "url": "/butterfly-diaries/2026/06/20/HockleyWoods/",
+      "file": "2026-06-20-HockleyWoods.md",
+      "tags": ["Heath fritillary", "Silver-washed fritillary", "White admiral", "Field trips", "Hockley Woods"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Hockley Woods",
+          "date": "2026-06-20",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Holly blue",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Ringlet",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 12,
+              "estimated": false
+            },
+            {
+              "name": "Large skipper",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Silver-washed fritillary",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Heath fritillary",
+              "count": 15,
+              "estimated": false
+            },
+            {
+              "name": "Speckled wood",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "White admiral",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Comma",
+              "count": 8,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Large white",
+              "count": 2,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "09:30",
+            "end_time": "11:15"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Seeing green on return to Devil’s Dyke",
+      "date": "2026-06-21",
+      "url": "/butterfly-diaries/2026/06/21/DevilsDyke/",
+      "file": "2026-06-21-DevilsDyke.md",
+      "tags": ["Dark green fritillary", "Marbled white", "Field trips", "Devil's Dyke"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Devil's Dyke",
+          "date": "2026-06-21",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 25,
+              "estimated": true
+            },
+            {
+              "name": "Ringlet",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small skipper",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Comma",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Dark green fritillary",
+              "count": 20,
+              "estimated": true
+            },
+            {
+              "name": "Small white",
+              "count": 20,
+              "estimated": true
+            },
+            {
+              "name": "Green-veined white",
+              "count": 5,
+              "estimated": true
+            },
+            {
+              "name": "Large white",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Marbled white",
+              "count": 75,
+              "estimated": true
+            },
+            {
+              "name": "Brimstone",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Common heath",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "10:00",
+            "end_time": "12:20"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Far-away fun at Foulshaw Moss and Myers Allotment",
+      "date": "2026-06-26",
+      "url": "/butterfly-diaries/2026/06/26/FoulshawMoss_MyersAllotment/",
+      "file": "2026-06-28-FoulshawMoss_MyersAllotment.md",
+      "tags": ["Large heath", "Northern brown argus", "Large skipper", "Field trips", "Foulshaw Moss", "Myers Allotment"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Foulshaw Moss",
+          "date": "2026-06-26",
+          "coverage": "partial",
+          "species": [
+            {
+              "name": "Speckled wood",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Large skipper",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Large heath",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Green-veined white",
+              "count": 2,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "13:55",
+            "end_time": "14:30"
+          }
+        },
+        {
+          "name": "Myers Allotment",
+          "date": "2026-06-28",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Meadow brown",
+              "count": 15,
+              "estimated": false
+            },
+            {
+              "name": "Ringlet",
+              "count": 12,
+              "estimated": false
+            },
+            {
+              "name": "Northern brown argus",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Small skipper",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Comma",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Speckled wood",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Green-veined white",
+              "count": 2,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "12:00",
+            "end_time": "13:15"
+          }
+        }
+      ]
+    },
+    {
+      "title": "A royal persuit at Fermyn Woods (part 2)",
+      "date": "2026-07-04",
+      "url": "/butterfly-diaries/2026/07/04/FermynWoods/",
+      "file": "2026-07-04-FermynWoods.md",
+      "tags": ["Large skipper", "Purple hairstreak", "Purple emperor", "White admiral", "Silver-washed fritillary", "Marbled white", "Field trips", "Fermyn Woods"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Fermyn Woods",
+          "date": "2026-07-04",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Holly blue",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 30,
+              "estimated": true
+            },
+            {
+              "name": "Gatekeeper",
+              "count": 25,
+              "estimated": true
+            },
+            {
+              "name": "Ringlet",
+              "count": 25,
+              "estimated": true
+            },
+            {
+              "name": "Large skipper",
+              "count": 20,
+              "estimated": true
+            },
+            {
+              "name": "Purple hairstreak",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Peacock",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Comma",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Purple emperor",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "White admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Silver-washed fritillary",
+              "count": 6,
+              "estimated": false
+            },
+            {
+              "name": "Speckled wood",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 10,
+              "estimated": true
+            },
+            {
+              "name": "Green-veined white",
+              "count": 10,
+              "estimated": true
+            },
+            {
+              "name": "Brimstone",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Marbled white",
+              "count": 5,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "08:45",
+            "end_time": "12:15"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Essex in Cambs at Ely Common Meadow, Roswell Pits",
+      "date": "2026-07-05",
+      "url": "/butterfly-diaries/2026/07/05/ElyWildspace/",
+      "file": "2026-07-05-ElyWildspace.md",
+      "tags": ["Essex skipper", "Marbled white", "Field trips", "Ely Common Meadow"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Ely Common Meadow",
+          "date": "2026-07-05",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Common blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 8,
+              "estimated": false
+            },
+            {
+              "name": "Gatekeeper",
+              "count": 15,
+              "estimated": false
+            },
+            {
+              "name": "Ringlet",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Essex skipper",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Peacock",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Large white",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Green-veined white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Marbled white",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Latticed heath",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "11:30",
+            "end_time": "12:25"
+          }
+        }
+      ]
+    },
+    {
+      "title": "It’s written in the Elms at Euston Drove and Green Lane",
+      "date": "2026-07-07",
+      "url": "/butterfly-diaries/2026/07/07/EustonDrove/",
+      "file": "2026-07-05-EustonDrove.md",
+      "tags": ["White-letter hairstreak", "Field trips", "Euston Drove", "Green Lane"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Euston Drove",
+          "date": "2026-07-07",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Holly blue",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Gatekeeper",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "White-letter hairstreak",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Peacock",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Comma",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Speckled wood",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small skipper",
+              "count": 2,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "12:25",
+            "end_time": "13:30"
+          }
+        },
+        {
+          "name": "Green Lane",
+          "date": "2026-07-08",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Holly blue",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Comma",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "White-letter hairstreak",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "12:25",
+            "end_time": "13:20"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hills of chalk at Devil’s Dyke",
+      "date": "2026-07-11",
+      "url": "/butterfly-diaries/2026/07/11/DevilsDyke/",
+      "file": "2026-07-11-DevilsDyke.md",
+      "tags": ["Chalk hill blue", "Marbled white", "Field trips", "Devil's Dyke", "Devil's Dyke (Burwell)"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Devil's Dyke (Burwell)",
+          "date": "2026-07-11",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Brown argus",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 6,
+              "estimated": false
+            },
+            {
+              "name": "Chalk hill blue",
+              "count": 50,
+              "estimated": true
+            },
+            {
+              "name": "Holly blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Essex skipper",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 40,
+              "estimated": true
+            },
+            {
+              "name": "Gatekeeper",
+              "count": 100,
+              "estimated": true
+            },
+            {
+              "name": "Ringlet",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 6,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 6,
+              "estimated": false
+            },
+            {
+              "name": "Peacock",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Marbled white",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 10,
+              "estimated": true
+            },
+            {
+              "name": "Large white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Brimstone",
+              "count": 4,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "09:40",
+            "end_time": "12:50"
+          }
+        },
+        {
+          "name": "Devil's Dyke",
+          "date": "2026-07-12",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Brown argus",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 6,
+              "estimated": false
+            },
+            {
+              "name": "Chalk hill blue",
+              "count": 150,
+              "estimated": true
+            },
+            {
+              "name": "Meadow brown",
+              "count": 25,
+              "estimated": true
+            },
+            {
+              "name": "Gatekeeper",
+              "count": 50,
+              "estimated": true
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Peacock",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Comma",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Marbled white",
+              "count": 15,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 15,
+              "estimated": true
+            },
+            {
+              "name": "Large white",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Green-veined white",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Brimstone",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Latticed heath",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "09:05",
+            "end_time": "11:30"
+          }
+        }
+      ]
+    },
+    {
+      "title": "An early chance for brown hairstreak at Beddington Farmlands",
+      "date": "2026-07-18",
+      "url": "/butterfly-diaries/2026/07/18/BeddingtonFarmlands/",
+      "file": "2026-07-18-BeddingtonFarmlands.md",
+      "tags": ["Brown hairstreak", "Clouded yellow", "Jersey tiger", "Field trips", "Beddington Farmlands"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Beddington Farmlands",
+          "date": "2026-07-18",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Brown argus",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Holly blue",
+              "count": 6,
+              "estimated": false
+            },
+            {
+              "name": "Brown hairstreak",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 25,
+              "estimated": true
+            },
+            {
+              "name": "Gatekeeper",
+              "count": 20,
+              "estimated": true
+            },
+            {
+              "name": "Speckled wood",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Peacock",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Comma",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 10,
+              "estimated": true
+            },
+            {
+              "name": "Large white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Green-veined white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Clouded yellow",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Jersey tiger",
+              "count": 3,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "10:45",
+            "end_time": "14:40"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Back with the blues at Devil's Dyke",
+      "date": "2026-07-27",
+      "url": "/butterfly-diaries/2026/07/27/DevilsDyke/",
+      "file": "2026-07-27-DevilsDyke.md",
+      "tags": ["Chalk hill blue", "Field trips", "Devil's Dyke"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Devil's Dyke",
+          "date": "2026-07-27",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Brown argus",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 7,
+              "estimated": false
+            },
+            {
+              "name": "Chalk hill blue",
+              "count": 150,
+              "estimated": true
+            },
+            {
+              "name": "Meadow brown",
+              "count": 8,
+              "estimated": false
+            },
+            {
+              "name": "Gatekeeper",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 8,
+              "estimated": false
+            },
+            {
+              "name": "Large white",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Common heath",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Hummingbird hawkmoth",
+              "count": 4,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "12:30",
+            "end_time": "14:20"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Silver spots and hairstreak hopes in Oxfordshire",
+      "date": "2026-07-28",
+      "url": "/butterfly-diaries/2026/07/28/AstonRowant_BernwoodMeadows/",
+      "file": "2026-07-28-AstonRowant_BernwoodMeadows.md",
+      "tags": ["Silver-spotted skipper", "Chalk hill blue", "Purple hairstreak", "Brown hairstreak", "Adonis blue", "Small copper", "Field trips", "Aston Rowant", "Bernwood Meadows"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Aston Rowant",
+          "date": "2026-07-28",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Brown argus",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 14,
+              "estimated": false
+            },
+            {
+              "name": "Chalk hill blue",
+              "count": 18,
+              "estimated": false
+            },
+            {
+              "name": "Holly blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 8,
+              "estimated": false
+            },
+            {
+              "name": "Gatekeeper",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Ringlet",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Silver-spotted skipper",
+              "count": 20,
+              "estimated": false
+            },
+            {
+              "name": "Speckled wood",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Purple hairstreak",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Silver-Y",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Six-spot burnet",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Buff-tip [caterpillar]",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "11:45",
+            "end_time": "13:05"
+          }
+        },
+        {
+          "name": "Bernwood Meadows",
+          "date": "2026-07-28",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Brown argus",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 15,
+              "estimated": false
+            },
+            {
+              "name": "Gatekeeper",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Small copper",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small tortoiseshell",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Comma",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Hummingbird hawkmoth",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "14:00",
+            "end_time": "16:40"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Another quest for brown hairstreak among the blackthorns of Surrey",
+      "date": "2026-07-30",
+      "url": "/butterfly-diaries/2026/07/30/BookhamCommon/",
+      "file": "2026-07-30-BookhamCommon.md",
+      "tags": ["Brown hairstreak", "Small copper", "Jersey tiger", "Field trips", "Bookham Commons"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Bookham Commons",
+          "date": "2026-07-30",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Holly blue",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 15,
+              "estimated": false
+            },
+            {
+              "name": "Gatekeeper",
+              "count": 20,
+              "estimated": false
+            },
+            {
+              "name": "Small copper",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Clouded yellow",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Jersey tiger",
+              "count": 2,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "09:45",
+            "end_time": "14:00"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Devil’s Dyke (the fifth): A search for a different shade of blue turned to copper",
+      "date": "2026-08-01",
+      "url": "/butterfly-diaries/2026/08/01/DevilsDyke/",
+      "file": "2026-08-01-DevilsDyke.md",
+      "tags": ["Small copper", "Chalk hill blue", "Field trips", "Devil's Dyke"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Devil's Dyke",
+          "date": "2026-08-01",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 6,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Holly blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Chalk hill blue",
+              "count": 70,
+              "estimated": true
+            },
+            {
+              "name": "Meadow brown",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Gatekeeper",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Small copper",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 8,
+              "estimated": false
+            },
+            {
+              "name": "Large white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Hummingbird hawkmoth",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "09:40",
+            "end_time": "11:25"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Third time's a charm in chasing blues at Devil's Dyke",
+      "date": "2026-08-09",
+      "url": "/butterfly-diaries/2026/08/09/DevilsDyke/",
+      "file": "2026-08-09-DevilsDyke.md",
+      "tags": ["Small copper", "Chalk hill blue", "Adonis blue", "Field trips", "Devil's Dyke"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Devil's Dyke",
+          "date": "2026-08-09",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 25,
+              "estimated": true
+            },
+            {
+              "name": "Brown argus",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 8,
+              "estimated": false
+            },
+            {
+              "name": "Chalk hill blue",
+              "count": 50,
+              "estimated": true
+            },
+            {
+              "name": "Adonis blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Gatekeeper",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small copper",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 15,
+              "estimated": false
+            },
+            {
+              "name": "Large white",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Hummingbird hawkmoth",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "09:45",
+            "end_time": "11:40"
+          }
+        }
+      ]
+    },
+    {
+      "title": "In search of royalty at Ringstead Downs",
+      "date": "2026-08-15",
+      "url": "/butterfly-diaries/2026/08/15/RingsteadDowns/",
+      "file": "2026-08-15-RingsteadDowns.md",
+      "tags": ["Clouded yellow", "Queen of Spain fritillary", "Ringstead Downs"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Ringstead Downs",
+          "date": "2026-08-15",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 15,
+              "estimated": false
+            },
+            {
+              "name": "Brown argus",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 20,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 25,
+              "estimated": false
+            },
+            {
+              "name": "Speckled wood",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Comma",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 50,
+              "estimated": true
+            },
+            {
+              "name": "Green-veined white",
+              "count": 5,
+              "estimated": true
+            },
+            {
+              "name": "Clouded yellow",
+              "count": 2,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "14:30",
+            "end_time": "17:00"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Another dance with the Devil in pursuit of blue",
+      "date": "2026-08-16",
+      "url": "/butterfly-diaries/2026/08/16/DevilsDyke/",
+      "file": "2026-08-16-DevilsDyke.md",
+      "tags": ["Small copper", "Chalk hill blue", "Adonis blue", "Clouded yellow", "Field trips", "Devil's Dyke"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Devil's Dyke",
+          "date": "2026-08-16",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 25,
+              "estimated": false
+            },
+            {
+              "name": "Brown argus",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 15,
+              "estimated": false
+            },
+            {
+              "name": "Chalk hill blue",
+              "count": 28,
+              "estimated": false
+            },
+            {
+              "name": "Adonis blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small copper",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Large white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Clouded yellow",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Hummingbird hawkmoth",
+              "count": 2,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "14:00",
+            "end_time": "17:00"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Back to my patch: Black Fen Way and Ely Common Meadow",
+      "date": "2026-08-23",
+      "url": "/butterfly-diaries/2026/08/23/BlackFenWay_ElyCommonMeadow/",
+      "file": "2026-08-23-BlackFenWay_ElyCommonMeadow.md",
+      "tags": ["Small copper", "Clouded yellow", "Field trips", "Black Fen Way", "Ely Common Meadow"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Black Fen Way",
+          "date": "2026-08-23",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Brown argus",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Green-veined white",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Meadow Brown",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Peacock",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Small copper",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Small heath",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 15,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "10:40",
+            "end_time": "12:30"
+          }
+        },
+        {
+          "name": "Ely Common Meadow",
+          "date": "2026-08-23",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Brown argus",
+              "count": 21,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 9,
+              "estimated": false
+            },
+            {
+              "name": "Meadow brown",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Peacock",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Small heath",
+              "count": 5,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 12,
+              "estimated": false
+            },
+            {
+              "name": "Small copper",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Clouded yellow",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Green-veined white",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Holly blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Large white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Speckled wood",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Hummingbird hawkmoth",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "12:30",
+            "end_time": "13:25"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Adonis aplenty at Devil’s Dyke",
+      "date": "2026-08-31",
+      "url": "/butterfly-diaries/2026/08/31/DevilsDyke/",
+      "file": "2026-08-31-DevilsDyke.md",
+      "tags": ["Small copper", "Adonis blue", "Field trips", "Devil's Dyke"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Devil's Dyke",
+          "date": "2026-08-31",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Brown argus",
+              "count": 15,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Adonis blue",
+              "count": 8,
+              "estimated": false
+            },
+            {
+              "name": "Small copper",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Peacock",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 10,
+              "estimated": true
+            },
+            {
+              "name": "Large white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Green-veined white",
+              "count": 1,
+              "estimated": true
+            }
+          ],
+          "effort": {
+            "start_time": "11:20",
+            "end_time": "13:20"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hopes for a royal flush: A jaunt to Walton-on-the-Naze",
+      "date": "2026-09-06",
+      "url": "/butterfly-diaries/2026/09/06/Walton-on-the-Naze/",
+      "file": "2026-09-06-Walton-on-the-Naze.md",
+      "tags": ["Small copper", "Clouded yellow", "Wall brown", "Field trips", "Walton-on-the-Naze"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Walton-on-the-Naze",
+          "date": "2026-09-06",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 8,
+              "estimated": false
+            },
+            {
+              "name": "Brown argus",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 7,
+              "estimated": false
+            },
+            {
+              "name": "Small copper",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 2,
+              "estimated": true
+            },
+            {
+              "name": "Peacock",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 8,
+              "estimated": true
+            },
+            {
+              "name": "Small white",
+              "count": 10,
+              "estimated": true
+            },
+            {
+              "name": "Large white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Clouded yellow",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Wall brown",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Speckled wood",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Hummingbird hawkmoth",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "11:00",
+            "end_time": "15:45"
+          }
+        }
+      ]
+    },
+    {
+      "title": "A Queen’s gambit: nobody expects the Spanish Inquisition in Essex",
+      "date": "2026-09-12",
+      "url": "/butterfly-diaries/2026/09/12/EastTilbury/",
+      "file": "2026-09-12-EastTilbury.md",
+      "tags": ["Queen of Spain fritillary", "Clouded yellow", "Wall brown", "Field trips", "East Tilbury"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "East Tilbury",
+          "date": "2026-09-12",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Brown argus",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Queen of Spain fritillary",
+              "count": 8,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Painted lady",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 10,
+              "estimated": true
+            },
+            {
+              "name": "Green-veined white",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Large white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Clouded yellow",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Wall brown",
+              "count": 7,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "10:50",
+            "end_time": "13:40"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Work-out at Welney and Lakenheath",
+      "date": "2026-09-18",
+      "url": "/butterfly-diaries/2026/09/18/Welney/",
+      "file": "2026-09-18-Welney.md",
+      "tags": ["Clouded yellow", "Wall brown", "Ruddy darter", "Field trips", "Welney", "Lakenheath"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "Welney",
+          "date": "2026-09-18",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small heath",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Common blue",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small copper",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Peacock",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Speckled wood",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 5,
+              "estimated": true
+            },
+            {
+              "name": "Green-veined white",
+              "count": 2,
+              "estimated": true
+            },
+            {
+              "name": "Clouded yellow",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Wall brown",
+              "count": 10,
+              "estimated": false
+            },
+            {
+              "name": "Vapourer moth",
+              "count": 2,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "09:10",
+            "end_time": "12:35"
+          }
+        },
+        {
+          "name": "Lakenheath",
+          "date": "2026-09-18",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Garden tiger moth",
+              "count": 1,
+              "estimated": true
+            }
+          ],
+          "effort": {
+            "start_time": "15:00",
+            "end_time": "16:25"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Getting closer to the mariposa: A late summer Spanish voyage in València",
+      "date": "2026-10-05",
+      "url": "/butterfly-diaries/2026/10/05/Valencia/",
+      "file": "2026-10-08-Valencia.md",
+      "tags": ["Lang’s short-tailed blue", "African grass blue", "Clouded yellow", "Western bath white", "Two-tailed pasha", "Cleopatra", "Swallowtail", "Field trips", "València Botanic Gardens", "Turia Gardens", "l'Albufera and Devesa"],
+      "effort": null,
+      "sites": [
+        {
+          "name": "València Botanic Gardens",
+          "date": "2026-10-06",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Small white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Red admiral",
+              "count": 2,
+              "estimated": true
+            }
+          ],
+          "effort": {
+            "start_time": "11:00",
+            "end_time": "12:00"
+          }
+        },
+        {
+          "name": "Turia Gardens",
+          "date": "2026-10-06",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Lang’s short-tailed blue",
+              "count": 10,
+              "estimated": true
+            },
+            {
+              "name": "African grass blue",
+              "count": 4,
+              "estimated": false
+            },
+            {
+              "name": "Small white",
+              "count": 1,
+              "estimated": true
+            },
+            {
+              "name": "Painted lady",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "15:00",
+            "end_time": "16:30"
+          }
+        },
+        {
+          "name": "l'Albufera and Devesa",
+          "date": "2026-10-07",
+          "coverage": "full",
+          "species": [
+            {
+              "name": "Lang’s short-tailed blue",
+              "count": 8,
+              "estimated": true
+            },
+            {
+              "name": "Large white",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Western bath white",
+              "count": 2,
+              "estimated": false
+            },
+            {
+              "name": "Swallowtail",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Cleopatra",
+              "count": 10,
+              "estimated": true
+            },
+            {
+              "name": "Brimstone/female cleopatra",
+              "count": 1,
+              "estimated": true
+            },
+            {
+              "name": "Clouded yellow",
+              "count": 3,
+              "estimated": false
+            },
+            {
+              "name": "Two-tailed pasha",
+              "count": 1,
+              "estimated": false
+            },
+            {
+              "name": "Tree grayling",
+              "count": 1,
+              "estimated": true
+            },
+            {
+              "name": "Beet webworm moth",
+              "count": 1,
+              "estimated": false
+            }
+          ],
+          "effort": {
+            "start_time": "10:40",
+            "end_time": "14:00"
+          }
+        }
+      ]
+    }
+  ]
+}
