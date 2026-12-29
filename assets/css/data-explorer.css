@@ -370,3 +370,147 @@
 
 }
 
+/* ============================================================
+   Seasonal trends controls
+   ============================================================ */
+
+.seasonal-controls {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  background: var(--explorer-sage-light);
+  border: 1px solid var(--explorer-border);
+  border-radius: 9px;
+}
+
+/* Desktop: settings always visible */
+
+.seasonal-controls > summary {
+  display: none;
+}
+
+.seasonal-control-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1.2fr 1fr;
+  gap: 1.25rem;
+}
+
+.seasonal-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.seasonal-control label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--explorer-text);
+}
+
+.seasonal-control select[multiple] {
+  height: 13rem;
+  min-height: 13rem;
+  padding: 0.4rem;
+}
+
+.seasonal-control select[multiple] option {
+  padding: 0.25rem 0.4rem;
+}
+
+.control-help {
+  margin: 0;
+  color: var(--explorer-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.seasonal-date-range {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.seasonal-date-range > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+/* Keep the controls visible on desktop even when details is closed */
+
+.seasonal-controls:not([open]) > .seasonal-control-grid {
+  display: grid;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .seasonal-control-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .seasonal-date-range {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile: collapsed settings panel */
+
+@media (max-width: 540px) {
+
+  .seasonal-controls {
+    padding: 1rem;
+  }
+
+  .seasonal-controls > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    list-style: none;
+    color: var(--explorer-sage-dark);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .seasonal-controls > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .seasonal-controls > summary::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid var(--explorer-sage-dark);
+    border-bottom: 2px solid var(--explorer-sage-dark);
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+    margin-right: 4px;
+  }
+
+  .seasonal-controls[open] > summary::after {
+    transform: rotate(225deg);
+  }
+
+  .seasonal-control-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding-top: 1.25rem;
+  }
+
+  .seasonal-control select[multiple] {
+    height: 12rem;
+    min-height: 12rem;
+  }
+
+  .seasonal-date-range {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Respect the existing JavaScript visibility control */
+
+.seasonal-controls[hidden] {
+  display: none !important;
+}
