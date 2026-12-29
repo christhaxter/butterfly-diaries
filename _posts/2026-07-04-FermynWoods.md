@@ -58,7 +58,7 @@ sites:
       Peacock: 5
       Comma: 5
       Purple emperor: 2
-      White admiral:
+      White admiral: 1
       Silver-washed fritillary: 6
       Speckled wood: 5
       Small white:

@@ -26,7 +26,7 @@ sites:
       Speckled wood: 1
       Large skipper: 2
       Large heath: 4
-      Green-veined white: 
+      Green-veined white: 2
     effort:
       start_time: "13:55"
       end_time: "14:30"
