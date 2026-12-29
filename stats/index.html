@@ -21,48 +21,60 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
   <!-- Shared filters -->
   <section class="explorer-filters" aria-labelledby="filter-heading">
 
-    <div class="explorer-section-heading">
-      <h2 id="filter-heading">Filter the records</h2>
-      <button type="button" id="reset-filters" class="explorer-reset">
-        Reset filters
-      </button>
-    </div>
+    <details class="filter-disclosure">
 
-    <div class="filter-grid">
+      <summary class="filter-disclosure-heading">
+        <span id="filter-heading">Filter the records</span>
+        <span class="filter-chevron" aria-hidden="true"></span>
+      </summary>
 
-      <div class="filter-control">
-        <label for="filter-start-date">From</label>
-        <input type="date" id="filter-start-date">
+      <div class="filter-disclosure-content">
+
+        <div class="explorer-section-heading">
+          <button type="button" id="reset-filters" class="explorer-reset">
+            Reset filters
+          </button>
+        </div>
+
+        <div class="filter-grid">
+
+          <div class="filter-control">
+            <label for="filter-start-date">From</label>
+            <input type="date" id="filter-start-date">
+          </div>
+
+          <div class="filter-control">
+            <label for="filter-end-date">To</label>
+            <input type="date" id="filter-end-date">
+          </div>
+
+          <div class="filter-control">
+            <label for="filter-species">Species</label>
+            <select id="filter-species">
+              <option value="">All species</option>
+            </select>
+          </div>
+
+          <div class="filter-control">
+            <label for="filter-group">Species group</label>
+            <select id="filter-group">
+              <option value="">All groups</option>
+            </select>
+          </div>
+
+          <div class="filter-control">
+            <label for="filter-source">Data source</label>
+            <select id="filter-source">
+              <option value="">All sources</option>
+              <option value="diary">Butterfly Diaries</option>
+            </select>
+          </div>
+
+        </div>
+
       </div>
 
-      <div class="filter-control">
-        <label for="filter-end-date">To</label>
-        <input type="date" id="filter-end-date">
-      </div>
-
-      <div class="filter-control">
-        <label for="filter-species">Species</label>
-        <select id="filter-species">
-          <option value="">All species</option>
-        </select>
-      </div>
-
-      <div class="filter-control">
-        <label for="filter-group">Species group</label>
-        <select id="filter-group">
-          <option value="">All groups</option>
-        </select>
-      </div>
-
-      <div class="filter-control">
-        <label for="filter-source">Data source</label>
-        <select id="filter-source">
-          <option value="">All sources</option>
-          <option value="diary">Butterfly Diaries</option>
-        </select>
-      </div>
-
-    </div>
+    </details>
 
     <p class="filter-note" id="filter-summary" aria-live="polite">
       Loading records...

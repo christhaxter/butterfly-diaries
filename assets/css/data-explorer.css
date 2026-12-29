@@ -285,3 +285,72 @@
     min-height: 300px;
   }
 }
+
+/* ============================================================
+   Mobile filter disclosure
+   ============================================================ */
+
+/* Desktop: keep filters permanently visible */
+.filter-disclosure > summary {
+  display: none;
+}
+
+.filter-disclosure-content {
+  display: block;
+}
+
+@media (max-width: 540px) {
+
+  /* Mobile: make filters collapsible */
+  .filter-disclosure > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    list-style: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--explorer-sage-dark);
+    padding: 0.2rem 0;
+  }
+
+  .filter-disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .filter-chevron {
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid var(--explorer-sage-dark);
+    border-bottom: 2px solid var(--explorer-sage-dark);
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+    margin-right: 4px;
+  }
+
+  .filter-disclosure[open] .filter-chevron {
+    transform: rotate(225deg);
+  }
+
+  .filter-disclosure-content {
+    display: none;
+    padding-top: 1rem;
+  }
+
+  .filter-disclosure[open] .filter-disclosure-content {
+    display: block;
+  }
+
+  .filter-disclosure-content .explorer-section-heading {
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+  }
+
+  .filter-note {
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--explorer-border);
+  }
+}
