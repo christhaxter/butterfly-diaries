@@ -582,10 +582,12 @@
     height: 12rem;
     min-height: 12rem;
   }
-  
-  .filter-year-control .control-help,
-  .filter-species-control .control-help {
-    display: none;
+}
+
+@media (max-width: 540px) {
+  .filter-year-control p.control-help,
+  .filter-species-control p.control-help {
+    display: none !important;
   }
 }
 
