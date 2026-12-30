@@ -40,12 +40,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const detailsContainer = document.getElementById("analysis-details");
 
   const seasonalControls = document.getElementById("seasonal-controls");
-  const seasonalSpeciesSelect = document.getElementById("seasonal-species");
-  const seasonalYearsSelect = document.getElementById("seasonal-years");
-  const seasonalStartInput = document.getElementById("seasonal-start");
-  const seasonalEndInput = document.getElementById("seasonal-end");
   const seasonalMeasureSelect = document.getElementById("seasonal-measure");
-  
+    
   // ----------------------------------------------------------
   // Analysis descriptions
   // ----------------------------------------------------------
@@ -72,7 +68,7 @@ document.addEventListener("DOMContentLoaded", function () {
     phenology: {
       title: "Seasonal trends",
       description:
-        "Compare the seasonal recording patterns of selected species across different years."
+        "Compare the seasonal recording patterns of selected species across different years, using observation dates."
     },
 
     sites: {
@@ -189,45 +185,6 @@ document.addEventListener("DOMContentLoaded", function () {
     groupSelect.appendChild(groupOption);
   }
 
-  // ----------------------------------------------------------
-  // Populate Seasonal trends controls
-  // ----------------------------------------------------------
-
-  function populateSeasonalControls() {
-
-    const speciesNames = getAllSpecies(dataset.posts);
-
-    speciesNames.forEach(function (name) {
-      const option = document.createElement("option");
-      option.value = name;
-      option.textContent = name;
-      seasonalSpeciesSelect.appendChild(option);
-    });
-
-    const years = new Set();
-
-    dataset.posts.forEach(function (post) {
-      (post.sites || []).forEach(function (site) {
-        const date = getSiteDate(site, post);
-
-        if (date) {
-          years.add(date.substring(0, 4));
-        }
-      });
-    });
-
-    Array.from(years)
-      .sort()
-      .forEach(function (year) {
-        const option = document.createElement("option");
-        option.value = year;
-        option.textContent = year;
-        option.selected = true;
-        seasonalYearsSelect.appendChild(option);
-      });
-
-  }
-  
   // ----------------------------------------------------------
   // Apply shared filters
   // ----------------------------------------------------------
@@ -784,142 +741,133 @@ document.addEventListener("DOMContentLoaded", function () {
   // Seasonal trends line chart
   // ----------------------------------------------------------
 
-  function drawSeasonalTrends() {
+  function drawSeasonalTrends(filteredSites) {
 
     chartContainer.replaceChildren();
     detailsContainer.replaceChildren();
-
-    const selectedSpecies = Array.from(
-      seasonalSpeciesSelect.selectedOptions
-    ).map(option => option.value);
-
-    const selectedYears = Array.from(
-      seasonalYearsSelect.selectedOptions
-    ).map(option => option.value);
-
+  
     const measure = seasonalMeasureSelect.value;
-
-    if (selectedSpecies.length === 0 || selectedYears.length === 0) {
+  
+    // The user must choose species using the shared filter.
+    const selectedSpecies = Array.from(
+      speciesSelect.selectedOptions
+    ).map(option => option.value);
+  
+    if (selectedSpecies.length === 0) {
       showSeasonalMessage(
-        "Select at least one species and one year to display the graph."
+        "Select one or more species using the shared Species filter to display seasonal trends."
       );
       return;
     }
-
-    // Interpret the date inputs as month/day, ignoring their year.
-    const startValue = seasonalStartInput.value;
-    const endValue = seasonalEndInput.value;
-
-    const startMonthDay = startValue
-      ? startValue.substring(5, 10)
-      : "01-01";
-
-    const endMonthDay = endValue
-      ? endValue.substring(5, 10)
-      : "12-31";
-
-    if (startMonthDay > endMonthDay) {
-      showSeasonalMessage(
-        "The seasonal window must start before it ends. " +
-        "Windows crossing the end of the calendar year are not supported yet."
-      );
-      return;
-    }
-
-    const startMonth = Number(startMonthDay.substring(0, 2));
-    const endMonth = Number(endMonthDay.substring(0, 2));
-
-    const months = [];
-
-    for (let month = startMonth; month <= endMonth; month++) {
-      months.push(month);
-    }
-
-    // Each species/year/month combination has its own totals.
-    const totals = new Map();
-
-    selectedSpecies.forEach(function (species) {
-      selectedYears.forEach(function (year) {
-        months.forEach(function (month) {
-
-          const key = [species, year, month].join("|");
-
-          totals.set(key, {
-            records: 0,
-            individuals: 0,
-            exactIndividuals: 0,
-            estimatedIndividuals: 0,
-            sites: new Set()
-          });
-
-        });
+  
+    // Get the species and years represented in the shared
+    // filtered dataset.
+    const availableSpecies = new Set();
+    const availableYears = new Set();
+  
+    filteredSites.forEach(function (entry) {
+  
+      if (!entry.date || entry.date.length < 10) return;
+  
+      availableYears.add(entry.date.substring(0, 4));
+  
+      entry.species.forEach(function (species) {
+        availableSpecies.add(species.name);
       });
+  
     });
-
+  
+    const plottedSpecies = selectedSpecies.filter(function (species) {
+      return availableSpecies.has(species);
+    });
+  
+    const selectedYears = Array.from(availableYears).sort();
+  
+    if (plottedSpecies.length === 0 || selectedYears.length === 0) {
+      showSeasonalMessage(
+        "There are no records for the selected species and filters."
+      );
+      return;
+    }
+  
+    // --------------------------------------------------------
+    // Aggregate observations by actual observation date.
+    // --------------------------------------------------------
+  
+    const totals = new Map();
+  
     let estimatedCountPresent = false;
     let numericalCountRecords = 0;
-
-    const globalStart = startDateInput.value;
-    const globalEnd = endDateInput.value;
-    const selectedSource = sourceSelect.value;
-
-    dataset.posts.forEach(function (post) {
-
-      if (selectedSource && selectedSource !== "diary") return;
-
-      (post.sites || []).forEach(function (site) {
-
-        const date = getSiteDate(site, post);
-
-        if (!date || date.length < 10) return;
-
-        const year = date.substring(0, 4);
-        const monthDay = date.substring(5, 10);
-        const month = Number(monthDay.substring(0, 2));
-
-        if (!selectedYears.includes(year)) return;
-        if (monthDay < startMonthDay || monthDay > endMonthDay) return;
-
-        // Retain the shared absolute date filters, if supplied.
-        if (globalStart && date < globalStart) return;
-        if (globalEnd && date > globalEnd) return;
-
-        (site.species || []).forEach(function (species) {
-
-          if (!selectedSpecies.includes(species.name)) return;
-
-          const key = [species.name, year, month].join("|");
-          const item = totals.get(key);
-
-          if (!item) return;
-
-          item.records++;
-          item.sites.add(site.name);
-
-          if (
-            typeof species.count === "number" &&
-            Number.isFinite(species.count)
-          ) {
-
-            numericalCountRecords++;
-
-            item.individuals += species.count;
-
-            if (species.estimated === true) {
-              item.estimatedIndividuals += species.count;
-              estimatedCountPresent = true;
-            } else {
-              item.exactIndividuals += species.count;
-            }
-
+  
+    filteredSites.forEach(function (entry) {
+  
+      const date = entry.date;
+  
+      if (!date || date.length < 10) return;
+  
+      const year = date.substring(0, 4);
+  
+      // Use month/day for the seasonal X position so that
+      // different years can be compared on the same axis.
+      const month = Number(date.substring(5, 7));
+      const day = Number(date.substring(8, 10));
+  
+      if (
+        !Number.isInteger(month) ||
+        !Number.isInteger(day) ||
+        month < 1 ||
+        month > 12 ||
+        day < 1 ||
+        day > 31
+      ) return;
+  
+      const seasonalDate = date.substring(5, 10);
+  
+      entry.species.forEach(function (species) {
+  
+        if (!plottedSpecies.includes(species.name)) return;
+  
+        const key = [
+          species.name,
+          year,
+          seasonalDate
+        ].join("|");
+  
+        if (!totals.has(key)) {
+          totals.set(key, {
+            species: species.name,
+            year: year,
+            month: month,
+            day: day,
+            records: 0,
+            individuals: 0,
+            sites: new Set()
+          });
+        }
+  
+        const item = totals.get(key);
+  
+        item.records++;
+        item.sites.add(entry.site.name);
+  
+        if (
+          typeof species.count === "number" &&
+          Number.isFinite(species.count)
+        ) {
+  
+          numericalCountRecords++;
+          item.individuals += species.count;
+  
+          if (species.estimated === true) {
+            estimatedCountPresent = true;
           }
-
-        });
-
+  
+        }
+  
       });
-
+  
     });
-
+  
     const measureDetails = {
       records: {
         label: "Site-species records",
@@ -937,71 +885,92 @@ document.addEventListener("DOMContentLoaded", function () {
         value: item => item.sites.size
       }
     };
-
+  
     const selectedMeasure = measureDetails[measure];
-
+  
+    const observations = Array.from(totals.values());
+  
+    if (observations.length === 0) {
+      showSeasonalMessage(
+        "There are no dated observations for the selected species and filters."
+      );
+      return;
+    }
+  
+    // --------------------------------------------------------
+    // Convert month/day into a consistent seasonal X position.
+    // A non-leap reference year keeps dates aligned across years.
+    // --------------------------------------------------------
+  
+    observations.forEach(function (item) {
+  
+      item.dayOfYear =
+        (Date.UTC(2025, item.month - 1, item.day) -
+         Date.UTC(2025, 0, 1)) / 86400000;
+  
+      item.value = selectedMeasure.value(item);
+  
+    });
+  
     // --------------------------------------------------------
     // Chart dimensions
     // --------------------------------------------------------
-
+  
     const availableWidth = chartContainer.clientWidth || 900;
     const mobile = availableWidth < 700;
-
+  
     const chartWidth = mobile ? availableWidth : 900;
     const chartHeight = 440;
-
+  
     const leftMargin = mobile ? 52 : 75;
     const rightMargin = 25;
     const topMargin = 35;
     const bottomMargin = 65;
-
+  
     const plotWidth = chartWidth - leftMargin - rightMargin;
     const plotHeight = chartHeight - topMargin - bottomMargin;
-
-    const xPosition = function (index) {
-      return months.length === 1
-        ? leftMargin + plotWidth / 2
-        : leftMargin + (index / (months.length - 1)) * plotWidth;
+  
+    const xPosition = function (dayOfYear) {
+      return leftMargin + (dayOfYear / 364) * plotWidth;
     };
-
-    let maximum = 0;
-
-    totals.forEach(function (item) {
-      maximum = Math.max(maximum, selectedMeasure.value(item));
-    });
-
+  
+    const maximum = Math.max(
+      ...observations.map(item => item.value)
+    );
+  
     const axisMaximum = Math.max(1, Math.ceil(maximum * 1.1));
-
+  
     const yPosition = function (value) {
       return topMargin + plotHeight -
         (value / axisMaximum) * plotHeight;
     };
-
+  
     // --------------------------------------------------------
     // SVG
     // --------------------------------------------------------
-
+  
     const svg = createSvgElement("svg", {
       viewBox: `0 0 ${chartWidth} ${chartHeight}`,
       width: "100%",
       role: "img",
       "aria-label":
         "Seasonal trends showing " +
-        selectedMeasure.label.toLowerCase()
+        selectedMeasure.label.toLowerCase() +
+        " on actual observation dates"
     });
-
+  
     svg.style.display = "block";
     svg.style.width = "100%";
     svg.style.height = "auto";
-
+  
     // Horizontal grid lines and Y-axis labels.
     const tickCount = 4;
-
+  
     for (let i = 0; i <= tickCount; i++) {
-
+  
       const value = axisMaximum * i / tickCount;
       const y = yPosition(value);
-
+  
       svg.appendChild(createSvgElement("line", {
         x1: leftMargin,
         y1: y,
@@ -1010,7 +979,7 @@ document.addEventListener("DOMContentLoaded", function () {
         stroke: "#deded8",
         "stroke-width": 1
       }));
-
+  
       svg.appendChild(createSvgElement("text", {
         x: leftMargin - 9,
         y: y + 4,
@@ -1018,34 +987,47 @@ document.addEventListener("DOMContentLoaded", function () {
         "font-size": mobile ? 10 : 12,
         "text-anchor": "end"
       }, formatNumber(Math.round(value))));
-
+  
     }
-
-    // Month labels.
-    months.forEach(function (month, index) {
-
-      const date = new Date(2024, month - 1, 1);
-
+  
+    // Month labels and vertical reference lines.
+    for (let month = 1; month <= 12; month++) {
+  
+      const dayOfYear =
+        (Date.UTC(2025, month - 1, 1) -
+         Date.UTC(2025, 0, 1)) / 86400000;
+  
+      const x = xPosition(dayOfYear);
+  
+      svg.appendChild(createSvgElement("line", {
+        x1: x,
+        y1: topMargin,
+        x2: x,
+        y2: topMargin + plotHeight,
+        stroke: "#eeeeea",
+        "stroke-width": 1
+      }));
+  
       svg.appendChild(createSvgElement("text", {
-        x: xPosition(index),
+        x: x,
         y: chartHeight - bottomMargin + 25,
         fill: "#555b55",
         "font-size": mobile ? 9 : 12,
         "text-anchor": "middle"
-      }, date.toLocaleDateString("en-GB", { month: "short" })));
-
-    });
-
-    // Axis title.
+      }, new Date(2025, month - 1, 1)
+        .toLocaleDateString("en-GB", { month: "short" })));
+  
+    }
+  
+    // Axis titles.
     svg.appendChild(createSvgElement("text", {
       x: chartWidth / 2,
       y: chartHeight - 12,
       fill: "#555b55",
       "font-size": mobile ? 10 : 12,
       "text-anchor": "middle"
-    }, "Month"));
-    
-    // Y-axis title.
+    }, "Date"));
+  
     svg.appendChild(createSvgElement("text", {
       x: 16,
       y: topMargin + plotHeight / 2,
@@ -1055,8 +1037,11 @@ document.addEventListener("DOMContentLoaded", function () {
       transform:
         `rotate(-90 16 ${topMargin + plotHeight / 2})`
     }, selectedMeasure.axis));
-
-    // Species colours.
+  
+    // --------------------------------------------------------
+    // Species colours and year line styles
+    // --------------------------------------------------------
+  
     const speciesColours = [
       "#527b65",
       "#b17b43",
@@ -1069,8 +1054,7 @@ document.addEventListener("DOMContentLoaded", function () {
       "#a17b59",
       "#607b91"
     ];
-
-    // Year line styles.
+  
     const yearLineStyles = [
       "",
       "8 4",
@@ -1078,94 +1062,98 @@ document.addEventListener("DOMContentLoaded", function () {
       "10 3 2 3",
       "5 3"
     ];
-
-    // Draw each species/year combination.
-    selectedSpecies.forEach(function (species, speciesIndex) {
-
+  
+    // --------------------------------------------------------
+    // Draw each species/year series.
+    // Lines join actual observation dates; circles mark
+    // the dates on which records were made.
+    // --------------------------------------------------------
+  
+    plottedSpecies.forEach(function (species, speciesIndex) {
+  
       selectedYears.forEach(function (year, yearIndex) {
-
-        const values = months.map(function (month) {
-
-          const key = [species, year, month].join("|");
-          return selectedMeasure.value(totals.get(key));
-
-        });
-
-        const points = values.map(function (value, index) {
-          return {
-            x: xPosition(index),
-            y: yPosition(value),
-            value: value
-          };
-        });
-
-        const pathData = points.map(function (point, index) {
-          return (index === 0 ? "M" : "L") +
-            point.x + " " + point.y;
-        }).join(" ");
-
+  
+        const series = observations
+          .filter(function (item) {
+            return item.species === species && item.year === year;
+          })
+          .sort(function (a, b) {
+            return a.dayOfYear - b.dayOfYear;
+          });
+  
+        if (series.length === 0) return;
+  
         const colour =
           speciesColours[speciesIndex % speciesColours.length];
-
+  
         const dash =
           yearLineStyles[yearIndex % yearLineStyles.length];
-
-        svg.appendChild(createSvgElement("path", {
-          d: pathData,
-          fill: "none",
-          stroke: colour,
-          "stroke-width": 2.5,
-          "stroke-dasharray": dash,
-          "stroke-linejoin": "round",
-          "stroke-linecap": "round"
-        }));
-
-        points.forEach(function (point, index) {
-
+  
+        if (series.length > 1) {
+  
+          const pathData = series.map(function (item, index) {
+            return (index === 0 ? "M" : "L") +
+              xPosition(item.dayOfYear) + " " +
+              yPosition(item.value);
+          }).join(" ");
+  
+          svg.appendChild(createSvgElement("path", {
+            d: pathData,
+            fill: "none",
+            stroke: colour,
+            "stroke-width": 2,
+            "stroke-dasharray": dash,
+            "stroke-linejoin": "round",
+            "stroke-linecap": "round"
+          }));
+  
+        }
+  
+        series.forEach(function (item) {
+  
           const circle = createSvgElement("circle", {
-            cx: point.x,
-            cy: point.y,
-            r: 3.5,
+            cx: xPosition(item.dayOfYear),
+            cy: yPosition(item.value),
+            r: 4,
             fill: colour,
             stroke: "#ffffff",
             "stroke-width": 1
           });
-
+  
           circle.appendChild(createSvgElement(
             "title",
             {},
             species + " | " + year + " | " +
-            new Date(2024, months[index] - 1, 1)
-              .toLocaleDateString("en-GB", { month: "long" }) +
-            ": " + formatNumber(point.value)
+            item.day + "/" + String(item.month).padStart(2, "0") +
+            ": " + formatNumber(item.value)
           ));
-
+  
           svg.appendChild(circle);
-
+  
         });
-
+  
       });
-
+  
     });
-
+  
     chartContainer.appendChild(svg);
-
+  
     // --------------------------------------------------------
-    // Legend
+    // Legends
     // --------------------------------------------------------
-
+  
     const legend = document.createElement("div");
-
+  
     legend.style.display = "flex";
     legend.style.flexWrap = "wrap";
     legend.style.gap = "0.6rem 1.2rem";
     legend.style.marginTop = "1rem";
     legend.style.fontSize = "0.85rem";
-
-    selectedSpecies.forEach(function (species, index) {
-
+  
+    plottedSpecies.forEach(function (species, index) {
+  
       const item = document.createElement("span");
-
+  
       const swatch = document.createElement("span");
       swatch.style.display = "inline-block";
       swatch.style.width = "12px";
@@ -1174,30 +1162,30 @@ document.addEventListener("DOMContentLoaded", function () {
       swatch.style.background =
         speciesColours[index % speciesColours.length];
       swatch.style.marginRight = "0.4rem";
-
+  
       item.appendChild(swatch);
       item.appendChild(document.createTextNode(species));
       legend.appendChild(item);
-
+  
     });
-
+  
     detailsContainer.appendChild(legend);
-
+  
     const yearLegend = document.createElement("div");
-
+  
     yearLegend.style.display = "flex";
     yearLegend.style.flexWrap = "wrap";
     yearLegend.style.gap = "0.6rem 1.2rem";
     yearLegend.style.marginTop = "0.6rem";
     yearLegend.style.fontSize = "0.85rem";
-
+  
     selectedYears.forEach(function (year, index) {
-
+  
       const item = document.createElement("span");
       item.style.display = "inline-flex";
       item.style.alignItems = "center";
       item.style.gap = "0.4rem";
-
+  
       const line = document.createElement("span");
       line.style.display = "inline-block";
       line.style.width = "25px";
@@ -1206,56 +1194,61 @@ document.addEventListener("DOMContentLoaded", function () {
           ? "dashed"
           : "solid") +
         " #555b55";
-
+  
       item.appendChild(line);
       item.appendChild(document.createTextNode(year));
       yearLegend.appendChild(item);
-
+  
     });
-
+  
     detailsContainer.appendChild(yearLegend);
-
+  
     // --------------------------------------------------------
     // Methodological note
     // --------------------------------------------------------
-
+  
     const note = document.createElement("p");
-
+  
     note.style.marginTop = "1rem";
     note.style.fontSize = "0.85rem";
     note.style.color = "#626a62";
-
+  
     if (measure === "records") {
       note.textContent =
-        "Each record represents one species recorded at one site entry. " +
-        "Repeated visits to the same site contribute separate records.";
+        "Each point represents the number of site-species records " +
+        "on an actual observation date. Multiple records on the same " +
+        "date are combined.";
     } else if (measure === "sites") {
       note.textContent =
-        "Each monthly value is the number of distinct named sites at which " +
-        "the species was recorded during that month.";
+        "Each point represents the number of distinct named sites " +
+        "at which the species was recorded on that date.";
     } else {
       note.textContent =
-        "Monthly totals include numerical counts where available. " +
-        "Records without a numerical count contribute no individuals.";
+        "Each point represents the total numerical count recorded " +
+        "on that date. Records without a numerical count contribute " +
+        "no individuals.";
+      if (estimatedCountPresent) {
+        note.textContent +=
+          " Estimated counts are included in the totals.";
+      }
     }
-
-    if (measure === "individuals" && estimatedCountPresent) {
-      note.textContent +=
-        " Estimated counts are included in the totals.";
-    }
-
+  
     detailsContainer.appendChild(note);
-
+  
     if (measure === "individuals") {
+  
       const coverage = document.createElement("p");
       coverage.style.fontSize = "0.85rem";
       coverage.style.color = "#626a62";
+  
       coverage.textContent =
         formatNumber(numericalCountRecords) +
         " species records had numerical counts in the selected data.";
+  
       detailsContainer.appendChild(coverage);
+  
     }
-
+  
   }
 
   function showSeasonalMessage(messageText) {
@@ -1289,7 +1282,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (selectedAnalysis === "phenology") {
-      drawSeasonalTrends();
+      drawSeasonalTrends(filteredSites);
       return;
     }
     
@@ -1360,11 +1353,7 @@ document.addEventListener("DOMContentLoaded", function () {
   analysisSelect.addEventListener("change", refreshExplorer);
   resetButton.addEventListener("click", resetFilters);
   
-  // Seasonal controls (temporarily retained during integration).
-  seasonalSpeciesSelect.addEventListener("change", refreshExplorer);
-  seasonalYearsSelect.addEventListener("change", refreshExplorer);
-  seasonalStartInput.addEventListener("change", refreshExplorer);
-  seasonalEndInput.addEventListener("change", refreshExplorer);
+  // Seasonal measure selector.
   seasonalMeasureSelect.addEventListener("change", refreshExplorer);
   
   // ----------------------------------------------------------
@@ -1388,7 +1377,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       populateFilters();
-      populateSeasonalControls();
 
       loadingMessage.hidden = true;
       errorMessage.hidden = true;
