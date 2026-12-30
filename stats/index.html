@@ -100,7 +100,7 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
         <div class="explorer-section-heading">
           <h2 class="filter-desktop-heading">Filter the records</h2>
           <button type="button" id="reset-filters" class="explorer-reset">
-            Clear all filters
+            Reset all filters
           </button>
         </div>
 
@@ -123,11 +123,14 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
       
         <!-- Species -->
         <div class="filter-control filter-multiselect">
-          <label for="filter-species">Species</label>
-          <select id="filter-species" multiple>
-          </select>
+          <span class="filter-label">Species</span>
+          <div id="filter-species"
+               class="species-checkbox-list"
+               role="group"
+               aria-label="Select species">
+          </div>
           <p class="control-help">
-            Select one or more species. Leave blank for all species.
+            Tick one or more species. Leave all unchecked for all species.
           </p>
         </div>
       
@@ -178,7 +181,6 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
             <option value="monthly" selected>Monthly</option>
             <option value="weekly">Weekly</option>
             <option value="daily">Daily</option>
-            <option value="actual">Actual dates</option>
           </select>
           <p class="control-help">
             Choose how observations are grouped along the time axis.

@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const startDateInput = document.getElementById("filter-start-date");
   const endDateInput = document.getElementById("filter-end-date");
-  const speciesSelect = document.getElementById("filter-species");
+  const speciesContainer = document.getElementById("filter-species");
   const yearSelect = document.getElementById("filter-year");
   const groupSelect = document.getElementById("filter-group");
   const sourceSelect = document.getElementById("filter-source");
@@ -141,14 +141,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function populateFilters() {
   
-    // Populate the shared Species selector.
+    // Populate the shared Species checkbox list.
     const speciesNames = getAllSpecies(dataset.posts);
-  
-    speciesNames.forEach(function (name) {
-      const option = document.createElement("option");
-      option.value = name;
-      option.textContent = name;
-      speciesSelect.appendChild(option);
+    
+    speciesNames.forEach(function (name, index) {
+      const wrapper = document.createElement("label");
+      wrapper.className = "species-checkbox-option";
+    
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.name = "filter-species";
+      checkbox.value = name;
+      checkbox.id = "filter-species-" + index;
+    
+      const text = document.createElement("span");
+      text.textContent = name;
+    
+      wrapper.appendChild(checkbox);
+      wrapper.appendChild(text);
+      speciesContainer.appendChild(wrapper);
     });
   
     // Populate the shared Year selector.
@@ -196,9 +207,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const endDate = endDateInput.value;
   
     const selectedSpecies = Array.from(
-      speciesSelect.selectedOptions
-    ).map(function (option) {
-      return option.value;
+      speciesContainer.querySelectorAll("input[type='checkbox']:checked")
+    ).map(function (checkbox) {
+      return checkbox.value;
     });
   
     const selectedYears = Array.from(
@@ -751,8 +762,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const resolution = seasonalResolutionSelect.value;
   
     const selectedSpecies = Array.from(
-      speciesSelect.selectedOptions
-    ).map(option => option.value);
+      speciesContainer.querySelectorAll("input[type='checkbox']:checked")
+    ).map(checkbox => checkbox.value);
   
     if (selectedSpecies.length === 0) {
       showSeasonalMessage(
@@ -915,8 +926,8 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     // Default to the complete calendar year.
-    // An individually blank boundary defaults to the
-    // beginning or end of the calendar year respectively.
+    // Each blank boundary independently defaults to
+    // the beginning or end of the calendar year.
     let axisStart = requestedStart !== null
       ? requestedStart
       : 0;
@@ -925,40 +936,11 @@ document.addEventListener("DOMContentLoaded", function () {
       ? requestedEnd
       : daysInYear - 1;
 
-    // Handle seasonal windows crossing December/January.
+    // Handle a date range crossing December/January.
     if (axisEnd < axisStart) {
       axisEnd += daysInYear;
     }
 
-    if (axisEnd < axisStart) {
-      showSeasonalMessage(
-        "The selected date range could not be displayed."
-      );
-      return;
-    }
-  
-    // If only one boundary was supplied, make sure the
-    // available observations fall within the displayed window.
-    if (requestedStart !== null && requestedEnd === null) {
-  
-      if (maximumObservedDay < axisStart) {
-        axisEnd = maximumObservedDay + daysInYear;
-      } else {
-        axisEnd = Math.max(axisStart, maximumObservedDay);
-      }
-  
-    }
-  
-    if (requestedStart === null && requestedEnd !== null) {
-  
-      if (minimumObservedDay > axisEnd) {
-        axisStart = minimumObservedDay - daysInYear;
-      } else {
-        axisStart = Math.min(axisStart, axisEnd);
-      }
-  
-    }
-  
     if (axisEnd < axisStart) {
       showSeasonalMessage(
         "The selected date range could not be displayed."
@@ -1064,70 +1046,28 @@ document.addEventListener("DOMContentLoaded", function () {
         const points = [];
   
         // ----------------------------------------------------
-        // ACTUAL DATES
-        // One combined point per actual observation date.
-        // No artificial dates or zero-filled gaps.
+        // DAILY
+        // One point per calendar day, including zeroes.
         // ----------------------------------------------------
   
-        if (resolution === "actual") {
-
-          // Retain actual observation dates, but insert zeroes
-          // for every intervening calendar date.
-          for (
-            let day = unwrappedStart;
-            day <= unwrappedEnd;
-            day++
-          ) {
-
+        else if (resolution === "daily") {
+          for (let day = unwrappedStart; day <= unwrappedEnd; day++) {
             const item = dailyValues.get(day);
-
+        
             const calendarDate = new Date(
-              Date.UTC(2024, 0, 1) +
-              day * 86400000
+              Date.UTC(2024, 0, 1) + day * 86400000
             );
-
+        
             points.push({
               plotDay: day,
-              value: item
-                ? selectedMeasure.value(item)
-                : 0,
+              value: item ? selectedMeasure.value(item) : 0,
               label: calendarDate.toLocaleDateString("en-GB", {
                 day: "numeric",
                 month: "short"
               }),
               actual: Boolean(item)
             });
-
           }
-
-        }
-  
-        // ----------------------------------------------------
-        // DAILY
-        // One point per calendar day, including zeroes.
-        // ----------------------------------------------------
-  
-        else if (resolution === "daily") {
-  
-          for (
-            let day = unwrappedStart;
-            day <= unwrappedEnd;
-            day++
-          ) {
-  
-            const item = dailyValues.get(day);
-  
-            points.push({
-              plotDay: day,
-              value: item
-                ? selectedMeasure.value(item)
-                : 0,
-              label: "Day " + (day - unwrappedStart + 1),
-              actual: Boolean(item)
-            });
-  
-          }
-  
         }
   
         // ----------------------------------------------------
@@ -1532,7 +1472,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // Avoid hundreds of zero-value markers in daily view.
         // The zero values remain part of the continuous line.
         if (
-          (resolution === "daily" || resolution === "actual") &&
+          resolution === "daily" &&
           !point.actual
         ) return;
   
@@ -1637,8 +1577,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const resolutionLabels = {
       monthly: "monthly",
       weekly: "weekly",
-      daily: "daily",
-      actual: "calendar"
+      daily: "daily"
     };
   
     const note = document.createElement("p");
@@ -1675,10 +1614,8 @@ document.addEventListener("DOMContentLoaded", function () {
   
     }
   
-    if (resolution !== "actual") {
-      note.textContent +=
-        " Dates or periods without records are represented by zero.";
-    }
+    note.textContent +=
+      " Dates or periods without records are represented by zero.";
   
     note.textContent +=
       " Zero means no records in the dataset, not confirmed absence.";
@@ -1773,34 +1710,30 @@ document.addEventListener("DOMContentLoaded", function () {
   // ----------------------------------------------------------
 
   function resetFilters() {
-
-    // Clear shared date filters.
     startDateInput.value = "";
     endDateInput.value = "";
-
-    // Clear species selections.
-    Array.from(speciesSelect.options).forEach(function (option) {
-      option.selected = false;
+  
+    speciesContainer.querySelectorAll("input[type='checkbox']").forEach(function (checkbox) {
+      checkbox.checked = false;
     });
-
-    // Clear year selections.
+  
     Array.from(yearSelect.options).forEach(function (option) {
       option.selected = false;
     });
-
-    // Reset data source and species group.
+  
     sourceSelect.value = "";
     groupSelect.value = "";
-
-    // Restore seasonal chart defaults.
+  
+    // Reset the seasonal chart controls.
     seasonalMeasureSelect.value = "records";
     seasonalResolutionSelect.value = "monthly";
-
-    // Restore species-ranking default.
-    rankingMeasure = "records";
-
+  
+    // Reset the species ranking measure.
+    if (rankingMeasure) {
+      rankingMeasure.value = "records";
+    }
+  
     refreshExplorer();
-
   }
 
   // ----------------------------------------------------------
@@ -1809,7 +1742,7 @@ document.addEventListener("DOMContentLoaded", function () {
   
   startDateInput.addEventListener("change", refreshExplorer);
   endDateInput.addEventListener("change", refreshExplorer);
-  speciesSelect.addEventListener("change", refreshExplorer);
+  speciesContainer.addEventListener("change", refreshExplorer);
   yearSelect.addEventListener("change", refreshExplorer);
   sourceSelect.addEventListener("change", refreshExplorer);
   analysisSelect.addEventListener("change", refreshExplorer);
