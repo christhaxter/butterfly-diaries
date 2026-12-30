@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const startDateInput = document.getElementById("filter-start-date");
   const endDateInput = document.getElementById("filter-end-date");
   const speciesContainer = document.getElementById("filter-species");
-  const yearSelect = document.getElementById("filter-year");
+  const yearContainer = document.getElementById("filter-year");
   const groupSelect = document.getElementById("filter-group");
   const sourceSelect = document.getElementById("filter-source");
   const resetButton = document.getElementById("reset-filters");
@@ -164,29 +164,44 @@ document.addEventListener("DOMContentLoaded", function () {
   
     updateSpeciesDropdownLabel();
   
-    // Populate the shared Year selector.
+    // Populate the shared Year checkbox list.
     const years = new Set();
-  
+    
     dataset.posts.forEach(function (post) {
       (post.sites || []).forEach(function (site) {
-  
+    
         const date = getSiteDate(site, post);
-  
+    
         if (date && date.length >= 4) {
           years.add(date.substring(0, 4));
         }
-  
+    
       });
     });
-  
+    
     Array.from(years)
       .sort()
-      .forEach(function (year) {
-        const option = document.createElement("option");
-        option.value = year;
-        option.textContent = year;
-        yearSelect.appendChild(option);
+      .forEach(function (year, index) {
+    
+        const wrapper = document.createElement("label");
+        wrapper.className = "species-checkbox-option";
+    
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.name = "filter-year";
+        checkbox.value = year;
+        checkbox.id = "filter-year-" + index;
+    
+        const text = document.createElement("span");
+        text.textContent = year;
+    
+        wrapper.appendChild(checkbox);
+        wrapper.appendChild(text);
+        yearContainer.appendChild(wrapper);
+    
       });
+    
+    updateYearDropdownLabel();
   
     // Species-group classification will be added separately.
     groupSelect.disabled = true;
@@ -215,9 +230,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   
     const selectedYears = Array.from(
-      yearSelect.selectedOptions
-    ).map(function (option) {
-      return option.value;
+      yearContainer.querySelectorAll("input[type='checkbox']:checked")
+    ).map(function (checkbox) {
+      return checkbox.value;
     });
   
     const selectedSource = sourceSelect.value;
@@ -1720,9 +1735,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     updateSpeciesDropdownLabel();
   
-    Array.from(yearSelect.options).forEach(function (option) {
-      option.selected = false;
+    yearContainer.querySelectorAll("input[type='checkbox']").forEach(function (checkbox) {
+      checkbox.checked = false;
     });
+    
+    updateYearDropdownLabel();
   
     sourceSelect.value = "";
     groupSelect.value = "";
@@ -1759,6 +1776,26 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  function updateYearDropdownLabel() {
+  
+    const label = document.getElementById("year-dropdown-label");
+  
+    if (!label) return;
+  
+    const selected = yearContainer.querySelectorAll(
+      "input[type='checkbox']:checked"
+    ).length;
+  
+    if (selected === 0) {
+      label.textContent = "All years";
+    } else if (selected === 1) {
+      label.textContent = "1 year selected";
+    } else {
+      label.textContent = selected + " years selected";
+    }
+  
+  }
+  
   // ----------------------------------------------------------
   // Event listeners
   // ----------------------------------------------------------
@@ -1769,7 +1806,10 @@ document.addEventListener("DOMContentLoaded", function () {
     updateSpeciesDropdownLabel();
     refreshExplorer();
   });
-  yearSelect.addEventListener("change", refreshExplorer);
+  yearContainer.addEventListener("change", function () {
+    updateYearDropdownLabel();
+    refreshExplorer();
+  });
   sourceSelect.addEventListener("change", refreshExplorer);
   analysisSelect.addEventListener("change", refreshExplorer);
   resetButton.addEventListener("click", resetFilters);
@@ -1778,10 +1818,12 @@ document.addEventListener("DOMContentLoaded", function () {
   seasonalMeasureSelect.addEventListener("change", refreshExplorer);
   seasonalResolutionSelect.addEventListener("change", refreshExplorer);
   
-  // Close the species dropdown when clicking outside it.
-  const speciesDropdown = document.querySelector(".species-dropdown");
-
+  // Close both dropdowns when clicking outside them.
+  const speciesDropdown = document.querySelector(".species-dropdown:not(.year-dropdown)");
+  const yearDropdown = document.querySelector(".year-dropdown");
+  
   document.addEventListener("click", function (event) {
+  
     if (
       speciesDropdown &&
       speciesDropdown.open &&
@@ -1789,6 +1831,15 @@ document.addEventListener("DOMContentLoaded", function () {
     ) {
       speciesDropdown.open = false;
     }
+  
+    if (
+      yearDropdown &&
+      yearDropdown.open &&
+      !yearDropdown.contains(event.target)
+    ) {
+      yearDropdown.open = false;
+    }
+  
   });
   
   // ----------------------------------------------------------

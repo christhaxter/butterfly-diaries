@@ -142,11 +142,22 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
       
         <!-- Year -->
         <div class="filter-control filter-multiselect filter-year-control">
-          <label for="filter-year">Year</label>
-          <select id="filter-year" multiple>
-          </select>
+          <span class="filter-label">Year</span>
+        
+          <details class="species-dropdown year-dropdown">
+            <summary>
+              <span id="year-dropdown-label">All years</span>
+            </summary>
+        
+            <div id="filter-year"
+                 class="species-checkbox-list"
+                 role="group"
+                 aria-label="Select years">
+            </div>
+          </details>
+        
           <p class="control-help">
-            Select one or more years. Leave blank for all years.
+            Tick one or more years. Leave all unchecked for all years.
           </p>
         </div>
       
