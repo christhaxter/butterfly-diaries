@@ -41,6 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const seasonalControls = document.getElementById("seasonal-controls");
   const seasonalMeasureSelect = document.getElementById("seasonal-measure");
+  const seasonalResolutionSelect = document.getElementById("seasonal-resolution");
     
   // ----------------------------------------------------------
   // Analysis descriptions
@@ -747,8 +748,8 @@ document.addEventListener("DOMContentLoaded", function () {
     detailsContainer.replaceChildren();
   
     const measure = seasonalMeasureSelect.value;
+    const resolution = seasonalResolutionSelect.value;
   
-    // The user must choose species using the shared filter.
     const selectedSpecies = Array.from(
       speciesSelect.selectedOptions
     ).map(option => option.value);
@@ -756,36 +757,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (selectedSpecies.length === 0) {
       showSeasonalMessage(
         "Select one or more species using the shared Species filter to display seasonal trends."
-      );
-      return;
-    }
-  
-    // Get the species and years represented in the shared
-    // filtered dataset.
-    const availableSpecies = new Set();
-    const availableYears = new Set();
-  
-    filteredSites.forEach(function (entry) {
-  
-      if (!entry.date || entry.date.length < 10) return;
-  
-      availableYears.add(entry.date.substring(0, 4));
-  
-      entry.species.forEach(function (species) {
-        availableSpecies.add(species.name);
-      });
-  
-    });
-  
-    const plottedSpecies = selectedSpecies.filter(function (species) {
-      return availableSpecies.has(species);
-    });
-  
-    const selectedYears = Array.from(availableYears).sort();
-  
-    if (plottedSpecies.length === 0 || selectedYears.length === 0) {
-      showSeasonalMessage(
-        "There are no records for the selected species and filters."
       );
       return;
     }
@@ -799,6 +770,8 @@ document.addEventListener("DOMContentLoaded", function () {
     let estimatedCountPresent = false;
     let numericalCountRecords = 0;
   
+    const availableSpecies = new Set();
+  
     filteredSites.forEach(function (entry) {
   
       const date = entry.date;
@@ -806,7 +779,6 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!date || date.length < 10) return;
   
       const year = date.substring(0, 4);
-  
       const month = Number(date.substring(5, 7));
       const day = Number(date.substring(8, 10));
   
@@ -816,14 +788,16 @@ document.addEventListener("DOMContentLoaded", function () {
         month < 1 ||
         month > 12 ||
         day < 1 ||
-        day > 31
+        day > new Date(Date.UTC(2024, month, 0)).getUTCDate()
       ) return;
   
       const seasonalDate = date.substring(5, 10);
   
       entry.species.forEach(function (species) {
   
-        if (!plottedSpecies.includes(species.name)) return;
+        if (!selectedSpecies.includes(species.name)) return;
+  
+        availableSpecies.add(species.name);
   
         const key = [
           species.name,
@@ -866,6 +840,138 @@ document.addEventListener("DOMContentLoaded", function () {
   
     });
   
+    const plottedSpecies = selectedSpecies.filter(function (species) {
+      return availableSpecies.has(species);
+    });
+  
+    const observations = Array.from(totals.values());
+  
+    if (observations.length === 0) {
+      showSeasonalMessage(
+        "There are no dated observations for the selected species and filters."
+      );
+      return;
+    }
+  
+    const selectedYears = Array.from(
+      new Set(observations.map(item => item.year))
+    ).sort();
+  
+    // --------------------------------------------------------
+    // Seasonal calendar and date-axis boundaries.
+    //
+    // A leap-year reference calendar accommodates 29 February.
+    // Dates are aligned by month/day to compare different years.
+    // --------------------------------------------------------
+  
+    const referenceYear = 2024;
+    const daysInYear = 366;
+  
+    observations.forEach(function (item) {
+  
+      item.dayOfYear =
+        (Date.UTC(referenceYear, item.month - 1, item.day) -
+         Date.UTC(referenceYear, 0, 1)) / 86400000;
+  
+    });
+  
+    const minimumObservedDay = Math.min(
+      ...observations.map(item => item.dayOfYear)
+    );
+  
+    const maximumObservedDay = Math.max(
+      ...observations.map(item => item.dayOfYear)
+    );
+  
+    function dateToSeasonalDay(dateString) {
+  
+      if (!dateString || dateString.length < 10) return null;
+  
+      const month = Number(dateString.substring(5, 7));
+      const day = Number(dateString.substring(8, 10));
+  
+      if (
+        !Number.isInteger(month) ||
+        !Number.isInteger(day) ||
+        month < 1 ||
+        month > 12 ||
+        day < 1 ||
+        day > new Date(Date.UTC(referenceYear, month, 0)).getUTCDate()
+      ) return null;
+  
+      return (
+        Date.UTC(referenceYear, month - 1, day) -
+        Date.UTC(referenceYear, 0, 1)
+      ) / 86400000;
+  
+    }
+  
+    const requestedStart = dateToSeasonalDay(
+      startDateInput.value
+    );
+  
+    const requestedEnd = dateToSeasonalDay(
+      endDateInput.value
+    );
+  
+    let axisStart = requestedStart !== null
+      ? requestedStart
+      : minimumObservedDay;
+  
+    let axisEnd = requestedEnd !== null
+      ? requestedEnd
+      : maximumObservedDay;
+  
+    // Handle seasonal windows that cross December/January.
+    if (axisEnd < axisStart) {
+      axisEnd += daysInYear;
+    }
+  
+    // If only one boundary was supplied, make sure the
+    // available observations fall within the displayed window.
+    if (requestedStart !== null && requestedEnd === null) {
+  
+      if (maximumObservedDay < axisStart) {
+        axisEnd = maximumObservedDay + daysInYear;
+      } else {
+        axisEnd = Math.max(axisStart, maximumObservedDay);
+      }
+  
+    }
+  
+    if (requestedStart === null && requestedEnd !== null) {
+  
+      if (minimumObservedDay > axisEnd) {
+        axisStart = minimumObservedDay - daysInYear;
+      } else {
+        axisStart = Math.min(axisStart, axisEnd);
+      }
+  
+    }
+  
+    if (axisEnd < axisStart) {
+      showSeasonalMessage(
+        "The selected date range could not be displayed."
+      );
+      return;
+    }
+  
+    function unwrapDay(day) {
+      return day < axisStart ? day + daysInYear : day;
+    }
+  
+    const unwrappedStart = axisStart;
+    const unwrappedEnd = axisEnd;
+  
+    const xDayRange = Math.max(
+      1,
+      unwrappedEnd - unwrappedStart
+    );
+  
+    // --------------------------------------------------------
+    // Measures
+    // --------------------------------------------------------
+  
     const measureDetails = {
       records: {
         label: "Site-species records",
@@ -886,30 +992,6 @@ document.addEventListener("DOMContentLoaded", function () {
   
     const selectedMeasure = measureDetails[measure];
   
-    const observations = Array.from(totals.values());
-  
-    if (observations.length === 0) {
-      showSeasonalMessage(
-        "There are no dated observations for the selected species and filters."
-      );
-      return;
-    }
-  
-    // --------------------------------------------------------
-    // Convert month/day into a consistent seasonal X position.
-    // Use leap year 2024 to accommodate 29 February.
-    // --------------------------------------------------------
-  
-    observations.forEach(function (item) {
-  
-      item.dayOfYear =
-        (Date.UTC(2024, item.month - 1, item.day) -
-         Date.UTC(2024, 0, 1)) / 86400000;
-  
-      item.value = selectedMeasure.value(item);
-  
-    });
-  
     // --------------------------------------------------------
     // Chart dimensions
     // --------------------------------------------------------
@@ -928,12 +1010,307 @@ document.addEventListener("DOMContentLoaded", function () {
     const plotWidth = chartWidth - leftMargin - rightMargin;
     const plotHeight = chartHeight - topMargin - bottomMargin;
   
-    const xPosition = function (dayOfYear) {
-      return leftMargin + (dayOfYear / 365) * plotWidth;
+    const xPosition = function (day) {
+      return leftMargin +
+        ((day - unwrappedStart) / xDayRange) * plotWidth;
     };
   
+    // --------------------------------------------------------
+    // Build each species/year series at the selected resolution.
+    // --------------------------------------------------------
+  
+    const plottedSeries = [];
+  
+    plottedSpecies.forEach(function (species) {
+  
+      selectedYears.forEach(function (year) {
+  
+        const actualSeries = observations
+          .filter(function (item) {
+            return item.species === species && item.year === year;
+          })
+          .map(function (item) {
+            return {
+              ...item,
+              plotDay: unwrapDay(item.dayOfYear)
+            };
+          })
+          .filter(function (item) {
+            return item.plotDay >= unwrappedStart &&
+              item.plotDay <= unwrappedEnd;
+          })
+          .sort(function (a, b) {
+            return a.plotDay - b.plotDay;
+          });
+  
+        if (actualSeries.length === 0) return;
+  
+        const dailyValues = new Map();
+  
+        actualSeries.forEach(function (item) {
+          dailyValues.set(item.plotDay, item);
+        });
+  
+        const points = [];
+  
+        // ----------------------------------------------------
+        // ACTUAL DATES
+        // One combined point per actual observation date.
+        // No artificial dates or zero-filled gaps.
+        // ----------------------------------------------------
+  
+        if (resolution === "actual") {
+  
+          actualSeries.forEach(function (item) {
+  
+            points.push({
+              plotDay: item.plotDay,
+              value: selectedMeasure.value(item),
+              label:
+                item.day + "/" +
+                String(item.month).padStart(2, "0"),
+              actual: true
+            });
+  
+          });
+  
+        }
+  
+        // ----------------------------------------------------
+        // DAILY
+        // One point per calendar day, including zeroes.
+        // ----------------------------------------------------
+  
+        else if (resolution === "daily") {
+  
+          for (
+            let day = unwrappedStart;
+            day <= unwrappedEnd;
+            day++
+          ) {
+  
+            const item = dailyValues.get(day);
+  
+            points.push({
+              plotDay: day,
+              value: item
+                ? selectedMeasure.value(item)
+                : 0,
+              label: "Day " + (day - unwrappedStart + 1),
+              actual: Boolean(item)
+            });
+  
+          }
+  
+        }
+  
+        // ----------------------------------------------------
+        // WEEKLY
+        // Seven-day periods, Monday to Sunday.
+        // Weeks are aligned consistently across years.
+        // ----------------------------------------------------
+  
+        else if (resolution === "weekly") {
+  
+          const weeklyTotals = new Map();
+  
+          actualSeries.forEach(function (item) {
+  
+            const weekStart = Math.floor(item.plotDay / 7) * 7;
+  
+            if (!weeklyTotals.has(weekStart)) {
+              weeklyTotals.set(weekStart, {
+                records: 0,
+                individuals: 0,
+                sites: new Set()
+              });
+            }
+  
+            const bucket = weeklyTotals.get(weekStart);
+  
+            bucket.records += item.records;
+            bucket.individuals += item.individuals;
+  
+            item.sites.forEach(function (site) {
+              bucket.sites.add(site);
+            });
+  
+          });
+  
+          const firstWeek =
+            Math.floor(unwrappedStart / 7) * 7;
+  
+          for (
+            let weekStart = firstWeek;
+            weekStart <= unwrappedEnd;
+            weekStart += 7
+          ) {
+  
+            const bucket = weeklyTotals.get(weekStart) || {
+              records: 0,
+              individuals: 0,
+              sites: new Set()
+            };
+  
+            const periodStart = Math.max(
+              weekStart,
+              unwrappedStart
+            );
+  
+            const periodEnd = Math.min(
+              weekStart + 6,
+              unwrappedEnd
+            );
+  
+            points.push({
+              plotDay: (periodStart + periodEnd) / 2,
+              value: selectedMeasure.value(bucket),
+              label: "Week beginning " +
+                new Date(
+                  Date.UTC(2024, 0, 1) +
+                  weekStart * 86400000
+                ).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "short"
+                }),
+              actual: weeklyTotals.has(weekStart)
+            });
+  
+          }
+  
+        }
+  
+        // ----------------------------------------------------
+        // MONTHLY
+        // One point per calendar month.
+        // Distinct sites are counted uniquely within each month.
+        // ----------------------------------------------------
+  
+        else if (resolution === "monthly") {
+  
+          const monthlyTotals = new Map();
+  
+          actualSeries.forEach(function (item) {
+  
+            let monthStart =
+              (Date.UTC(2024, item.month - 1, 1) -
+               Date.UTC(2024, 0, 1)) / 86400000;
+  
+            if (monthStart < axisStart) {
+              monthStart += daysInYear;
+            }
+  
+            if (!monthlyTotals.has(monthStart)) {
+              monthlyTotals.set(monthStart, {
+                records: 0,
+                individuals: 0,
+                sites: new Set()
+              });
+            }
+  
+            const bucket = monthlyTotals.get(monthStart);
+  
+            bucket.records += item.records;
+            bucket.individuals += item.individuals;
+  
+            item.sites.forEach(function (site) {
+              bucket.sites.add(site);
+            });
+  
+          });
+  
+          const startMonth = new Date(
+            Date.UTC(2024, 0, 1) +
+            unwrappedStart * 86400000
+          ).getUTCMonth();
+  
+          for (let offset = 0; offset < 13; offset++) {
+  
+            const monthDate = new Date(
+              Date.UTC(2024, startMonth + offset, 1)
+            );
+  
+            let monthStart =
+              (monthDate.getTime() -
+               Date.UTC(2024, 0, 1)) / 86400000;
+  
+            if (monthStart < axisStart) {
+              monthStart += daysInYear;
+            }
+  
+            if (monthStart > unwrappedEnd) break;
+  
+            const nextMonthDate = new Date(
+              Date.UTC(
+                monthDate.getUTCFullYear(),
+                monthDate.getUTCMonth() + 1,
+                1
+              )
+            );
+  
+            let nextMonthStart =
+              (nextMonthDate.getTime() -
+               Date.UTC(2024, 0, 1)) / 86400000;
+  
+            if (nextMonthStart < axisStart) {
+              nextMonthStart += daysInYear;
+            }
+  
+            const periodStart = Math.max(
+              monthStart,
+              unwrappedStart
+            );
+  
+            const periodEnd = Math.min(
+              nextMonthStart - 1,
+              unwrappedEnd
+            );
+  
+            const bucket = monthlyTotals.get(monthStart) || {
+              records: 0,
+              individuals: 0,
+              sites: new Set()
+            };
+  
+            points.push({
+              plotDay: (periodStart + periodEnd) / 2,
+              value: selectedMeasure.value(bucket),
+              label: monthDate.toLocaleDateString("en-GB", {
+                month: "long"
+              }),
+              actual: monthlyTotals.has(monthStart)
+            });
+  
+          }
+  
+        }
+  
+        plottedSeries.push({
+          species: species,
+          year: year,
+          points: points
+        });
+  
+      });
+  
+    });
+  
+    if (plottedSeries.length === 0) {
+      showSeasonalMessage(
+        "There are no observations within the selected date range."
+      );
+      return;
+    }
+  
+    // --------------------------------------------------------
+    // Y-axis scaling
+    // --------------------------------------------------------
+  
     const maximum = Math.max(
-      ...observations.map(item => item.value)
+      0,
+      ...plottedSeries.flatMap(series =>
+        series.points.map(point => point.value)
+      )
     );
   
     const axisMaximum = Math.max(1, Math.ceil(maximum * 1.1));
@@ -952,9 +1329,8 @@ document.addEventListener("DOMContentLoaded", function () {
       width: "100%",
       role: "img",
       "aria-label":
-        "Seasonal trends showing " +
-        selectedMeasure.label.toLowerCase() +
-        " on actual observation dates"
+        selectedMeasure.label + " by " + resolution +
+        " across the selected seasonal date range"
     });
   
     svg.style.display = "block";
@@ -988,14 +1364,38 @@ document.addEventListener("DOMContentLoaded", function () {
   
     }
   
+    // --------------------------------------------------------
     // Month labels and vertical reference lines.
-    for (let month = 1; month <= 12; month++) {
+    // Only months intersecting the selected date range appear.
+    // --------------------------------------------------------
   
-      const dayOfYear =
-        (Date.UTC(2024, month - 1, 1) -
+    const startCalendarDate = new Date(
+      Date.UTC(2024, 0, 1) +
+      unwrappedStart * 86400000
+    );
+  
+    for (let offset = 0; offset < 13; offset++) {
+  
+      const monthDate = new Date(
+        Date.UTC(
+          startCalendarDate.getUTCFullYear(),
+          startCalendarDate.getUTCMonth() + offset,
+          1
+        )
+      );
+  
+      let monthStart =
+        (monthDate.getTime() -
          Date.UTC(2024, 0, 1)) / 86400000;
   
-      const x = xPosition(dayOfYear);
+      if (monthStart < axisStart) {
+        monthStart += daysInYear;
+      }
+  
+      if (monthStart > unwrappedEnd) break;
+  
+      const tickDay = Math.max(monthStart, unwrappedStart);
+      const x = xPosition(tickDay);
   
       svg.appendChild(createSvgElement("line", {
         x1: x,
@@ -1011,9 +1411,10 @@ document.addEventListener("DOMContentLoaded", function () {
         y: chartHeight - bottomMargin + 25,
         fill: "#555b55",
         "font-size": mobile ? 9 : 12,
-        "text-anchor": "middle"
-      }, new Date(2024, month - 1, 1)
-        .toLocaleDateString("en-GB", { month: "short" })));
+        "text-anchor": "start"
+      }, monthDate.toLocaleDateString("en-GB", {
+        month: "short"
+      })));
   
     }
   
@@ -1062,60 +1463,30 @@ document.addEventListener("DOMContentLoaded", function () {
     ];
   
     // --------------------------------------------------------
-    // Draw each species/year series.
-    // Lines use a complete daily sequence, including zeroes.
-    // Circles mark dates on which actual records were made.
+    // Draw lines and points.
     // --------------------------------------------------------
   
-    plottedSpecies.forEach(function (species, speciesIndex) {
+    plottedSeries.forEach(function (series) {
   
-      selectedYears.forEach(function (year, yearIndex) {
+      const speciesIndex = plottedSpecies.indexOf(series.species);
+      const yearIndex = selectedYears.indexOf(series.year);
   
-        // Get actual observations for this species/year.
-        const actualSeries = observations
-          .filter(function (item) {
-            return item.species === species && item.year === year;
-          })
-          .sort(function (a, b) {
-            return a.dayOfYear - b.dayOfYear;
-          });
+      const colour =
+        speciesColours[speciesIndex % speciesColours.length];
   
-        // Only draw combinations with at least one actual record.
-        if (actualSeries.length === 0) return;
+      const dash =
+        yearLineStyles[yearIndex % yearLineStyles.length];
   
-        const colour =
-          speciesColours[speciesIndex % speciesColours.length];
+      const points = series.points;
   
-        const dash =
-          yearLineStyles[yearIndex % yearLineStyles.length];
+      if (points.length > 1) {
   
-        // Store observed values by calendar day.
-        const dailyValues = new Map();
+        const pathData = points.map(function (point, index) {
   
-        actualSeries.forEach(function (item) {
-          dailyValues.set(item.dayOfYear, item.value);
-        });
-  
-        // Create a continuous daily series.
-        // Days without records are explicitly assigned zero.
-        const dailySeries = [];
-  
-        for (let day = 0; day <= 365; day++) {
-  
-          dailySeries.push({
-            dayOfYear: day,
-            value: dailyValues.has(day)
-              ? dailyValues.get(day)
-              : 0
-          });
-  
-        }
-  
-        // Draw the continuous line, including zero values.
-        const pathData = dailySeries.map(function (item, index) {
           return (index === 0 ? "M" : "L") +
-            xPosition(item.dayOfYear) + " " +
-            yPosition(item.value);
+            xPosition(point.plotDay) + " " +
+            yPosition(point.value);
+  
         }).join(" ");
   
         svg.appendChild(createSvgElement("path", {
@@ -1128,29 +1499,35 @@ document.addEventListener("DOMContentLoaded", function () {
           "stroke-linecap": "round"
         }));
   
-        // Draw circles only for actual observation dates.
-        actualSeries.forEach(function (item) {
+      }
   
-          const circle = createSvgElement("circle", {
-            cx: xPosition(item.dayOfYear),
-            cy: yPosition(item.value),
-            r: 4,
-            fill: colour,
-            stroke: "#ffffff",
-            "stroke-width": 1
-          });
+      points.forEach(function (point) {
   
-          circle.appendChild(createSvgElement(
-            "title",
-            {},
-            species + " | " + year + " | " +
-            item.day + "/" + String(item.month).padStart(2, "0") +
-            ": " + formatNumber(item.value)
-          ));
+        // Avoid hundreds of zero-value markers in daily view.
+        // The zero values remain part of the continuous line.
+        if (
+          resolution === "daily" &&
+          !point.actual
+        ) return;
   
-          svg.appendChild(circle);
-  
+        const circle = createSvgElement("circle", {
+          cx: xPosition(point.plotDay),
+          cy: yPosition(point.value),
+          r: 4,
+          fill: colour,
+          stroke: "#ffffff",
+          "stroke-width": 1
         });
+  
+        circle.appendChild(createSvgElement(
+          "title",
+          {},
+          series.species + " | " + series.year +
+          " | " + point.label +
+          ": " + formatNumber(point.value)
+        ));
+  
+        svg.appendChild(circle);
   
       });
   
@@ -1159,7 +1536,7 @@ document.addEventListener("DOMContentLoaded", function () {
     chartContainer.appendChild(svg);
   
     // --------------------------------------------------------
-    // Legends
+    // Species legend
     // --------------------------------------------------------
   
     const legend = document.createElement("div");
@@ -1190,6 +1567,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   
     detailsContainer.appendChild(legend);
+  
+    // --------------------------------------------------------
+    // Year legend
+    // --------------------------------------------------------
   
     const yearLegend = document.createElement("div");
   
@@ -1224,8 +1605,15 @@ document.addEventListener("DOMContentLoaded", function () {
     detailsContainer.appendChild(yearLegend);
   
     // --------------------------------------------------------
-    // Methodological note
+    // Methodological notes
     // --------------------------------------------------------
+  
+    const resolutionLabels = {
+      monthly: "monthly",
+      weekly: "weekly",
+      daily: "daily",
+      actual: "actual observation dates"
+    };
   
     const note = document.createElement("p");
   
@@ -1234,35 +1622,47 @@ document.addEventListener("DOMContentLoaded", function () {
     note.style.color = "#626a62";
   
     if (measure === "records") {
+  
       note.textContent =
-        "Each point represents the number of site-species records " +
-        "on an actual observation date. Multiple records on the same " +
-        "date are combined. Lines include zeroes for dates without " +
-        "records in the dataset; zero does not necessarily indicate absence.";
-    } else if (measure === "sites") {
+        "Values represent " + selectedMeasure.label.toLowerCase() +
+        " aggregated by " + resolutionLabels[resolution] +
+        ". Multiple records within a period are combined.";
+  
+    } else if (measure === "individuals") {
+  
       note.textContent =
-        "Each point represents the number of distinct named sites " +
-        "at which the species was recorded on that date. Lines include " +
-        "zeroes for dates without records in the dataset; zero does not " +
-        "necessarily indicate absence.";
-    } else {
-      note.textContent =
-        "Each point represents the total numerical count recorded " +
-        "on that date. Records without a numerical count contribute " +
-        "no individuals. Lines include zeroes for dates without records " +
-        "in the dataset; zero does not necessarily indicate absence.";
+        "Values represent the sum of numerical individual counts " +
+        "by " + resolutionLabels[resolution] +
+        ". Records without numerical counts contribute no individuals.";
   
       if (estimatedCountPresent) {
         note.textContent +=
           " Estimated counts are included in the totals.";
       }
+  
+    } else {
+  
+      note.textContent =
+        "Values represent the number of unique named sites recorded " +
+        "within each " + resolutionLabels[resolution] +
+        " period. A site is counted only once within each period.";
+  
     }
+  
+    if (resolution !== "actual") {
+      note.textContent +=
+        " Periods without records are represented by zero.";
+    }
+  
+    note.textContent +=
+      " Zero means no records in the dataset, not confirmed absence.";
   
     detailsContainer.appendChild(note);
   
     if (measure === "individuals") {
   
       const coverage = document.createElement("p");
+  
       coverage.style.fontSize = "0.85rem";
       coverage.style.color = "#626a62";
   
@@ -1275,6 +1675,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   
   }
+
 
   function showSeasonalMessage(messageText) {
 
@@ -1380,6 +1781,7 @@ document.addEventListener("DOMContentLoaded", function () {
   
   // Seasonal measure selector.
   seasonalMeasureSelect.addEventListener("change", refreshExplorer);
+  seasonalResolutionSelect.addEventListener("change", refreshExplorer);
   
   // ----------------------------------------------------------
   // Load the JSON dataset

@@ -170,8 +170,20 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
 
     <!-- Seasonal trends controls -->
     <div class="seasonal-controls" id="seasonal-controls" hidden>
-    
       <div class="seasonal-control-grid">
+    
+        <div class="seasonal-control">
+          <label for="seasonal-resolution">Temporal resolution</label>
+          <select id="seasonal-resolution">
+            <option value="monthly" selected>Monthly</option>
+            <option value="weekly">Weekly</option>
+            <option value="daily">Daily</option>
+            <option value="actual">Actual dates</option>
+          </select>
+          <p class="control-help">
+            Choose how observations are grouped along the time axis.
+          </p>
+        </div>
     
         <div class="seasonal-control">
           <label for="seasonal-measure">Measure</label>
@@ -186,7 +198,6 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
         </div>
     
       </div>
-    
     </div>
 
     <!-- Main visualisation -->
