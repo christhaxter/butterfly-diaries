@@ -9,6 +9,7 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
 <div class="data-explorer" id="data-explorer"
      data-source-url="{{ '/assets/data/butterfly-diaries-data.json' | relative_url }}">
 
+  <!-- Page introduction -->
   <header class="explorer-header">
     <h1>Explore the data</h1>
     <p>
@@ -18,74 +19,7 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
     </p>
   </header>
 
-  
-  <!-- Shared filters -->
-  <section class="explorer-filters" id="explorer-filters"
-           aria-labelledby="filter-heading">
-
-    <button type="button"
-            class="filter-toggle"
-            id="toggle-filters"
-            aria-expanded="false"
-            aria-controls="filter-controls">
-      <span id="filter-heading">Filter the records</span>
-      <span class="filter-chevron" aria-hidden="true"></span>
-    </button>
-
-    <div class="filter-disclosure-content" id="filter-controls">
-
-      <div class="explorer-section-heading">
-        <h2 class="filter-desktop-heading">Filter the records</h2>
-        <button type="button" id="reset-filters" class="explorer-reset">
-          Reset filters
-        </button>
-      </div>
-
-      <div class="filter-grid">
-
-        <div class="filter-control">
-          <label for="filter-start-date">From</label>
-          <input type="date" id="filter-start-date">
-        </div>
-
-        <div class="filter-control">
-          <label for="filter-end-date">To</label>
-          <input type="date" id="filter-end-date">
-        </div>
-
-        <div class="filter-control">
-          <label for="filter-species">Species</label>
-          <select id="filter-species">
-            <option value="">All species</option>
-          </select>
-        </div>
-
-        <div class="filter-control">
-          <label for="filter-group">Species group</label>
-          <select id="filter-group">
-            <option value="">All groups</option>
-          </select>
-        </div>
-
-        <div class="filter-control">
-          <label for="filter-source">Data source</label>
-          <select id="filter-source">
-            <option value="">All sources</option>
-            <option value="diary">Butterfly Diaries</option>
-          </select>
-        </div>
-
-      </div>
-
-    </div>
-
-    <p class="filter-note" id="filter-summary" aria-live="polite">
-      Loading records...
-    </p>
-
-  </section>
-
-  <!-- Headline statistics -->
+  <!-- Headline statistics: separate from the interactive dashboard -->
   <section class="explorer-statistics" aria-labelledby="statistics-heading">
 
     <h2 id="statistics-heading">At a glance</h2>
@@ -116,7 +50,7 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
 
   </section>
 
-  <!-- Analysis selector -->
+  <!-- Interactive analysis dashboard -->
   <section class="explorer-analysis" aria-labelledby="analysis-heading">
 
     <div class="explorer-section-heading">
@@ -128,6 +62,7 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
       </div>
     </div>
 
+    <!-- Analysis selector -->
     <div class="analysis-selector">
       <label for="analysis-select">Analysis</label>
       <select id="analysis-select">
@@ -146,6 +81,72 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
         An overview of the records included in your current selection.
       </p>
     </div>
+
+    <!-- Shared filters -->
+    <section class="explorer-filters" id="explorer-filters"
+             aria-labelledby="filter-heading">
+
+      <button type="button"
+              class="filter-toggle"
+              id="toggle-filters"
+              aria-expanded="false"
+              aria-controls="filter-controls">
+        <span id="filter-heading">Filter the records</span>
+        <span class="filter-chevron" aria-hidden="true"></span>
+      </button>
+
+      <div class="filter-disclosure-content" id="filter-controls">
+
+        <div class="explorer-section-heading">
+          <h2 class="filter-desktop-heading">Filter the records</h2>
+          <button type="button" id="reset-filters" class="explorer-reset">
+            Reset filters
+          </button>
+        </div>
+
+        <div class="filter-grid">
+
+          <div class="filter-control">
+            <label for="filter-start-date">From</label>
+            <input type="date" id="filter-start-date">
+          </div>
+
+          <div class="filter-control">
+            <label for="filter-end-date">To</label>
+            <input type="date" id="filter-end-date">
+          </div>
+
+          <div class="filter-control">
+            <label for="filter-species">Species</label>
+            <select id="filter-species">
+              <option value="">All species</option>
+            </select>
+          </div>
+
+          <div class="filter-control">
+            <label for="filter-group">Species group</label>
+            <select id="filter-group">
+              <option value="">All groups</option>
+            </select>
+          </div>
+
+          <div class="filter-control">
+            <label for="filter-source">Data source</label>
+            <select id="filter-source">
+              <option value="">All sources</option>
+              <option value="diary">Butterfly Diaries</option>
+            </select>
+          </div>
+
+        </div>
+
+      </div>
+
+      <p class="filter-note" id="filter-summary" aria-live="polite">
+        Loading records...
+      </p>
+
+    </section>
 
     <!-- Seasonal trends controls -->
     <div class="seasonal-controls" id="seasonal-controls" hidden>
@@ -205,7 +206,7 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
       </div>
 
     </div>
-    
+
     <!-- Main visualisation -->
     <div class="explorer-chart-container" id="explorer-chart-container">
 
@@ -247,4 +248,3 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 </script>
-
