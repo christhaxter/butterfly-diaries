@@ -742,7 +742,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // ----------------------------------------------------------
 
   function drawSeasonalTrends(filteredSites) {
-
+  
     chartContainer.replaceChildren();
     detailsContainer.replaceChildren();
   
@@ -807,8 +807,6 @@ document.addEventListener("DOMContentLoaded", function () {
   
       const year = date.substring(0, 4);
   
-      // Use month/day for the seasonal X position so that
-      // different years can be compared on the same axis.
       const month = Number(date.substring(5, 7));
       const day = Number(date.substring(8, 10));
   
@@ -899,14 +897,14 @@ document.addEventListener("DOMContentLoaded", function () {
   
     // --------------------------------------------------------
     // Convert month/day into a consistent seasonal X position.
-    // A non-leap reference year keeps dates aligned across years.
+    // Use leap year 2024 to accommodate 29 February.
     // --------------------------------------------------------
   
     observations.forEach(function (item) {
   
       item.dayOfYear =
-        (Date.UTC(2025, item.month - 1, item.day) -
-         Date.UTC(2025, 0, 1)) / 86400000;
+        (Date.UTC(2024, item.month - 1, item.day) -
+         Date.UTC(2024, 0, 1)) / 86400000;
   
       item.value = selectedMeasure.value(item);
   
@@ -931,7 +929,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const plotHeight = chartHeight - topMargin - bottomMargin;
   
     const xPosition = function (dayOfYear) {
-      return leftMargin + (dayOfYear / 364) * plotWidth;
+      return leftMargin + (dayOfYear / 365) * plotWidth;
     };
   
     const maximum = Math.max(
@@ -994,8 +992,8 @@ document.addEventListener("DOMContentLoaded", function () {
     for (let month = 1; month <= 12; month++) {
   
       const dayOfYear =
-        (Date.UTC(2025, month - 1, 1) -
-         Date.UTC(2025, 0, 1)) / 86400000;
+        (Date.UTC(2024, month - 1, 1) -
+         Date.UTC(2024, 0, 1)) / 86400000;
   
       const x = xPosition(dayOfYear);
   
@@ -1014,7 +1012,7 @@ document.addEventListener("DOMContentLoaded", function () {
         fill: "#555b55",
         "font-size": mobile ? 9 : 12,
         "text-anchor": "middle"
-      }, new Date(2025, month - 1, 1)
+      }, new Date(2024, month - 1, 1)
         .toLocaleDateString("en-GB", { month: "short" })));
   
     }
@@ -1065,15 +1063,16 @@ document.addEventListener("DOMContentLoaded", function () {
   
     // --------------------------------------------------------
     // Draw each species/year series.
-    // Lines join actual observation dates; circles mark
-    // the dates on which records were made.
+    // Lines use a complete daily sequence, including zeroes.
+    // Circles mark dates on which actual records were made.
     // --------------------------------------------------------
   
     plottedSpecies.forEach(function (species, speciesIndex) {
   
       selectedYears.forEach(function (year, yearIndex) {
   
-        const series = observations
+        // Get actual observations for this species/year.
+        const actualSeries = observations
           .filter(function (item) {
             return item.species === species && item.year === year;
           })
@@ -1081,7 +1080,8 @@ document.addEventListener("DOMContentLoaded", function () {
             return a.dayOfYear - b.dayOfYear;
           });
   
-        if (series.length === 0) return;
+        // Only draw combinations with at least one actual record.
+        if (actualSeries.length === 0) return;
   
         const colour =
           speciesColours[speciesIndex % speciesColours.length];
@@ -1089,27 +1089,47 @@ document.addEventListener("DOMContentLoaded", function () {
         const dash =
           yearLineStyles[yearIndex % yearLineStyles.length];
   
-        if (series.length > 1) {
+        // Store observed values by calendar day.
+        const dailyValues = new Map();
   
-          const pathData = series.map(function (item, index) {
-            return (index === 0 ? "M" : "L") +
-              xPosition(item.dayOfYear) + " " +
-              yPosition(item.value);
-          }).join(" ");
+        actualSeries.forEach(function (item) {
+          dailyValues.set(item.dayOfYear, item.value);
+        });
   
-          svg.appendChild(createSvgElement("path", {
-            d: pathData,
-            fill: "none",
-            stroke: colour,
-            "stroke-width": 2,
-            "stroke-dasharray": dash,
-            "stroke-linejoin": "round",
-            "stroke-linecap": "round"
-          }));
+        // Create a continuous daily series.
+        // Days without records are explicitly assigned zero.
+        const dailySeries = [];
+  
+        for (let day = 0; day <= 365; day++) {
+  
+          dailySeries.push({
+            dayOfYear: day,
+            value: dailyValues.has(day)
+              ? dailyValues.get(day)
+              : 0
+          });
   
         }
   
-        series.forEach(function (item) {
+        // Draw the continuous line, including zero values.
+        const pathData = dailySeries.map(function (item, index) {
+          return (index === 0 ? "M" : "L") +
+            xPosition(item.dayOfYear) + " " +
+            yPosition(item.value);
+        }).join(" ");
+  
+        svg.appendChild(createSvgElement("path", {
+          d: pathData,
+          fill: "none",
+          stroke: colour,
+          "stroke-width": 2,
+          "stroke-dasharray": dash,
+          "stroke-linejoin": "round",
+          "stroke-linecap": "round"
+        }));
+  
+        // Draw circles only for actual observation dates.
+        actualSeries.forEach(function (item) {
   
           const circle = createSvgElement("circle", {
             cx: xPosition(item.dayOfYear),
@@ -1217,16 +1237,21 @@ document.addEventListener("DOMContentLoaded", function () {
       note.textContent =
         "Each point represents the number of site-species records " +
         "on an actual observation date. Multiple records on the same " +
-        "date are combined.";
+        "date are combined. Lines include zeroes for dates without " +
+        "records in the dataset; zero does not necessarily indicate absence.";
     } else if (measure === "sites") {
       note.textContent =
         "Each point represents the number of distinct named sites " +
-        "at which the species was recorded on that date.";
+        "at which the species was recorded on that date. Lines include " +
+        "zeroes for dates without records in the dataset; zero does not " +
+        "necessarily indicate absence.";
     } else {
       note.textContent =
         "Each point represents the total numerical count recorded " +
         "on that date. Records without a numerical count contribute " +
-        "no individuals.";
+        "no individuals. Lines include zeroes for dates without records " +
+        "in the dataset; zero does not necessarily indicate absence.";
+  
       if (estimatedCountPresent) {
         note.textContent +=
           " Estimated counts are included in the totals.";
