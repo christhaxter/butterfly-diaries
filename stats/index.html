@@ -105,51 +105,60 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
         </div>
 
         <div class="filter-grid">
-
+      
+        <!-- Dates: stacked in the first column -->
+        <div class="filter-control filter-date-column">
+      
           <div class="filter-control">
             <label for="filter-start-date">From</label>
             <input type="date" id="filter-start-date">
           </div>
-
+      
           <div class="filter-control">
             <label for="filter-end-date">To</label>
             <input type="date" id="filter-end-date">
           </div>
-
-          <div class="filter-control filter-multiselect">
-            <label for="filter-species">Species</label>
-            <select id="filter-species" multiple>
-            </select>
-            <p class="control-help">
-              Select one or more species. Leave blank for all species.
-            </p>
-          </div>
-
-          <div class="filter-control filter-multiselect">
-            <label for="filter-year">Year</label>
-            <select id="filter-year" multiple>
-            </select>
-            <p class="control-help">
-              Select one or more years. Leave blank for all years.
-            </p>
-          </div>
-
-          <div class="filter-control">
-            <label for="filter-group">Species group</label>
-            <select id="filter-group">
-              <option value="">All groups</option>
-            </select>
-          </div>
-
-          <div class="filter-control">
-            <label for="filter-source">Data source</label>
-            <select id="filter-source">
-              <option value="">All sources</option>
-              <option value="diary">Butterfly Diaries</option>
-            </select>
-          </div>
-
+      
         </div>
+      
+        <!-- Species -->
+        <div class="filter-control filter-multiselect">
+          <label for="filter-species">Species</label>
+          <select id="filter-species" multiple>
+          </select>
+          <p class="control-help">
+            Select one or more species. Leave blank for all species.
+          </p>
+        </div>
+      
+        <!-- Year -->
+        <div class="filter-control filter-multiselect">
+          <label for="filter-year">Year</label>
+          <select id="filter-year" multiple>
+          </select>
+          <p class="control-help">
+            Select one or more years. Leave blank for all years.
+          </p>
+        </div>
+      
+        <!-- Data source -->
+        <div class="filter-control">
+          <label for="filter-source">Data source</label>
+          <select id="filter-source">
+            <option value="">All sources</option>
+            <option value="diary">Butterfly Diaries</option>
+          </select>
+        </div>
+      
+        <!-- Retained for compatibility with existing JavaScript -->
+        <div hidden>
+          <label for="filter-group">Species group</label>
+          <select id="filter-group">
+            <option value="">All groups</option>
+          </select>
+        </div>
+      
+      </div>        
 
       </div>
 
