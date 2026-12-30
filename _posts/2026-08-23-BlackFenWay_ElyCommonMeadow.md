@@ -18,7 +18,7 @@ sites:
       - Brown argus
       - Common blue
       - Green-veined white
-      - Meadow Brown
+      - Meadow brown
       - Painted lady
       - Peacock
       - Red admiral
@@ -29,7 +29,7 @@ sites:
       Brown argus: 1
       Common blue: 1
       Green-veined white: 2
-      Meadow Brown: 1
+      Meadow brown: 1
       Painted lady: 1
       Peacock: 2
       Red admiral: 3
