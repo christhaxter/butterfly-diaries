@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const startDateInput = document.getElementById("filter-start-date");
   const endDateInput = document.getElementById("filter-end-date");
   const speciesSelect = document.getElementById("filter-species");
+  const yearSelect = document.getElementById("filter-year");
   const groupSelect = document.getElementById("filter-group");
   const sourceSelect = document.getElementById("filter-source");
   const resetButton = document.getElementById("reset-filters");
@@ -142,21 +143,46 @@ document.addEventListener("DOMContentLoaded", function () {
   // ----------------------------------------------------------
 
   function populateFilters() {
-
+  
+    // Populate the shared Species selector.
     const speciesNames = getAllSpecies(dataset.posts);
-
+  
     speciesNames.forEach(function (name) {
       const option = document.createElement("option");
       option.value = name;
       option.textContent = name;
       speciesSelect.appendChild(option);
     });
-
+  
+    // Populate the shared Year selector.
+    const years = new Set();
+  
+    dataset.posts.forEach(function (post) {
+      (post.sites || []).forEach(function (site) {
+  
+        const date = getSiteDate(site, post);
+  
+        if (date && date.length >= 4) {
+          years.add(date.substring(0, 4));
+        }
+  
+      });
+    });
+  
+    Array.from(years)
+      .sort()
+      .forEach(function (year) {
+        const option = document.createElement("option");
+        option.value = year;
+        option.textContent = year;
+        yearSelect.appendChild(option);
+      });
+  
     // Species-group classification will be added separately.
     groupSelect.disabled = true;
     groupSelect.title =
       "Species-group classification will be added in a later stage.";
-
+  
     const groupOption = document.createElement("option");
     groupOption.value = "";
     groupOption.textContent = "Classification coming soon";
@@ -207,47 +233,71 @@ document.addEventListener("DOMContentLoaded", function () {
   // ----------------------------------------------------------
 
   function getFilteredSites() {
-
+  
     const startDate = startDateInput.value;
     const endDate = endDateInput.value;
-    const selectedSpecies = speciesSelect.value;
+  
+    const selectedSpecies = Array.from(
+      speciesSelect.selectedOptions
+    ).map(function (option) {
+      return option.value;
+    });
+  
+    const selectedYears = Array.from(
+      yearSelect.selectedOptions
+    ).map(function (option) {
+      return option.value;
+    });
+  
     const selectedSource = sourceSelect.value;
-
+  
     const filteredSites = [];
-
+  
     dataset.posts.forEach(function (post) {
-
+  
       // All current records come from the diary.
       if (selectedSource && selectedSource !== "diary") return;
-
+  
       (post.sites || []).forEach(function (site) {
-
+  
         const siteDate = getSiteDate(site, post);
-
+  
+        // Date range.
         if (startDate && (!siteDate || siteDate < startDate)) return;
         if (endDate && (!siteDate || siteDate > endDate)) return;
-
+  
+        // Year selection.
+        if (selectedYears.length > 0) {
+  
+          if (!siteDate || siteDate.length < 4) return;
+  
+          const year = siteDate.substring(0, 4);
+  
+          if (!selectedYears.includes(year)) return;
+        }
+  
+        // Species selection.
         let species = site.species || [];
-
-        if (selectedSpecies) {
+  
+        if (selectedSpecies.length > 0) {
           species = species.filter(function (item) {
-            return item.name === selectedSpecies;
+            return selectedSpecies.includes(item.name);
           });
         }
-
-        if (selectedSpecies && species.length === 0) return;
-
+  
+        if (selectedSpecies.length > 0 && species.length === 0) return;
+  
         filteredSites.push({
           post: post,
           site: site,
           date: siteDate,
           species: species
         });
-
+  
       });
-
+  
     });
-
+  
     return filteredSites;
   }
 
@@ -1279,28 +1329,38 @@ document.addEventListener("DOMContentLoaded", function () {
   // ----------------------------------------------------------
 
   function resetFilters() {
-
+  
     startDateInput.value = "";
     endDateInput.value = "";
-    speciesSelect.value = "";
+  
+    Array.from(speciesSelect.options).forEach(function (option) {
+      option.selected = false;
+    });
+  
+    Array.from(yearSelect.options).forEach(function (option) {
+      option.selected = false;
+    });
+  
     sourceSelect.value = "";
     groupSelect.value = "";
-
+  
     refreshExplorer();
-
+  
   }
 
   // ----------------------------------------------------------
   // Event listeners
   // ----------------------------------------------------------
-
+  
   startDateInput.addEventListener("change", refreshExplorer);
   endDateInput.addEventListener("change", refreshExplorer);
   speciesSelect.addEventListener("change", refreshExplorer);
+  yearSelect.addEventListener("change", refreshExplorer);
   sourceSelect.addEventListener("change", refreshExplorer);
   analysisSelect.addEventListener("change", refreshExplorer);
   resetButton.addEventListener("click", resetFilters);
-
+  
+  // Seasonal controls (temporarily retained during integration).
   seasonalSpeciesSelect.addEventListener("change", refreshExplorer);
   seasonalYearsSelect.addEventListener("change", refreshExplorer);
   seasonalStartInput.addEventListener("change", refreshExplorer);
