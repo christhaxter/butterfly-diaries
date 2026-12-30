@@ -909,22 +909,32 @@ document.addEventListener("DOMContentLoaded", function () {
     const requestedStart = dateToSeasonalDay(
       startDateInput.value
     );
-  
+
     const requestedEnd = dateToSeasonalDay(
       endDateInput.value
     );
-  
+
+    // Default to the complete calendar year.
+    // An individually blank boundary defaults to the
+    // beginning or end of the calendar year respectively.
     let axisStart = requestedStart !== null
       ? requestedStart
-      : minimumObservedDay;
-  
+      : 0;
+
     let axisEnd = requestedEnd !== null
       ? requestedEnd
-      : maximumObservedDay;
-  
-    // Handle seasonal windows that cross December/January.
+      : daysInYear - 1;
+
+    // Handle seasonal windows crossing December/January.
     if (axisEnd < axisStart) {
       axisEnd += daysInYear;
+    }
+
+    if (axisEnd < axisStart) {
+      showSeasonalMessage(
+        "The selected date range could not be displayed."
+      );
+      return;
     }
   
     // If only one boundary was supplied, make sure the
@@ -1060,20 +1070,36 @@ document.addEventListener("DOMContentLoaded", function () {
         // ----------------------------------------------------
   
         if (resolution === "actual") {
-  
-          actualSeries.forEach(function (item) {
-  
+
+          // Retain actual observation dates, but insert zeroes
+          // for every intervening calendar date.
+          for (
+            let day = unwrappedStart;
+            day <= unwrappedEnd;
+            day++
+          ) {
+
+            const item = dailyValues.get(day);
+
+            const calendarDate = new Date(
+              Date.UTC(2024, 0, 1) +
+              day * 86400000
+            );
+
             points.push({
-              plotDay: item.plotDay,
-              value: selectedMeasure.value(item),
-              label:
-                item.day + "/" +
-                String(item.month).padStart(2, "0"),
-              actual: true
+              plotDay: day,
+              value: item
+                ? selectedMeasure.value(item)
+                : 0,
+              label: calendarDate.toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "short"
+              }),
+              actual: Boolean(item)
             });
-  
-          });
-  
+
+          }
+
         }
   
         // ----------------------------------------------------
@@ -1506,7 +1532,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // Avoid hundreds of zero-value markers in daily view.
         // The zero values remain part of the continuous line.
         if (
-          resolution === "daily" &&
+          (resolution === "daily" || resolution === "actual") &&
           !point.actual
         ) return;
   
@@ -1612,7 +1638,7 @@ document.addEventListener("DOMContentLoaded", function () {
       monthly: "monthly",
       weekly: "weekly",
       daily: "daily",
-      actual: "actual observation dates"
+      actual: "calendar"
     };
   
     const note = document.createElement("p");
@@ -1651,7 +1677,7 @@ document.addEventListener("DOMContentLoaded", function () {
   
     if (resolution !== "actual") {
       note.textContent +=
-        " Periods without records are represented by zero.";
+        " Dates or periods without records are represented by zero.";
     }
   
     note.textContent +=
@@ -1675,7 +1701,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   
   }
-
 
   function showSeasonalMessage(messageText) {
 
@@ -1748,23 +1773,34 @@ document.addEventListener("DOMContentLoaded", function () {
   // ----------------------------------------------------------
 
   function resetFilters() {
-  
+
+    // Clear shared date filters.
     startDateInput.value = "";
     endDateInput.value = "";
-  
+
+    // Clear species selections.
     Array.from(speciesSelect.options).forEach(function (option) {
       option.selected = false;
     });
-  
+
+    // Clear year selections.
     Array.from(yearSelect.options).forEach(function (option) {
       option.selected = false;
     });
-  
+
+    // Reset data source and species group.
     sourceSelect.value = "";
     groupSelect.value = "";
-  
+
+    // Restore seasonal chart defaults.
+    seasonalMeasureSelect.value = "records";
+    seasonalResolutionSelect.value = "monthly";
+
+    // Restore species-ranking default.
+    rankingMeasure = "records";
+
     refreshExplorer();
-  
+
   }
 
   // ----------------------------------------------------------
