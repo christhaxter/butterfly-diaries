@@ -582,6 +582,11 @@
     height: 12rem;
     min-height: 12rem;
   }
+  
+  .filter-year-control .control-help,
+  .filter-species-control .control-help {
+    display: none;
+  }
 }
 
 /* ============================================================
