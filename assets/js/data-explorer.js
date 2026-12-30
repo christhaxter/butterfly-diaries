@@ -1050,7 +1050,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // One point per calendar day, including zeroes.
         // ----------------------------------------------------
   
-        else if (resolution === "daily") {
+        if (resolution === "daily") {
           for (let day = unwrappedStart; day <= unwrappedEnd; day++) {
             const item = dailyValues.get(day);
         
@@ -1729,9 +1729,7 @@ document.addEventListener("DOMContentLoaded", function () {
     seasonalResolutionSelect.value = "monthly";
   
     // Reset the species ranking measure.
-    if (rankingMeasure) {
-      rankingMeasure.value = "records";
-    }
+    rankingMeasure = "records";
   
     refreshExplorer();
   }
