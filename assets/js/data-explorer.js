@@ -994,7 +994,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const mobile = availableWidth < 700;
   
     const chartWidth = mobile ? availableWidth : 900;
-    const chartHeight = 440;
+    const chartHeight = mobile ? 340 : 440;
   
     const leftMargin = mobile ? 52 : 75;
     const rightMargin = 25;
@@ -1776,6 +1776,19 @@ document.addEventListener("DOMContentLoaded", function () {
   // Seasonal measure selector.
   seasonalMeasureSelect.addEventListener("change", refreshExplorer);
   seasonalResolutionSelect.addEventListener("change", refreshExplorer);
+  
+  // Close the species dropdown when clicking outside it.
+  const speciesDropdown = document.querySelector(".species-dropdown");
+
+  document.addEventListener("click", function (event) {
+    if (
+      speciesDropdown &&
+      speciesDropdown.open &&
+      !speciesDropdown.contains(event.target)
+    ) {
+      speciesDropdown.open = false;
+    }
+  });
   
   // ----------------------------------------------------------
   // Load the JSON dataset
