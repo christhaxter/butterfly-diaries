@@ -101,6 +101,12 @@
   color: var(--explorer-text);
 }
 
+.filter-control .filter-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--explorer-text);
+}
+
 .data-explorer input,
 .data-explorer select {
   width: 100%;
@@ -399,6 +405,21 @@
   .explorer-chart-container {
     padding: 0.75rem;
     min-height: 300px;
+  }
+  
+  .filter-date-column {
+    align-self: start;
+    gap: 1rem;
+  }
+
+  .filter-date-column > .filter-control {
+    width: 100%;
+    gap: 0.4rem;
+  }
+
+  .filter-year-control,
+  .filter-source-control {
+    align-self: start;
   }
 }
 
