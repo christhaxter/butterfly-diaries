@@ -692,6 +692,10 @@
       0 0 0 100vmax rgba(0, 0, 0, 0.35);
   }
   
+}
+
+@media (max-width: 540px) {
+  
   .species-dropdown[open] .species-checkbox-list {
     background: #f0f0f0;
     border: 1px solid #b8b8b8;
@@ -710,5 +714,4 @@
   .species-checkbox-option input[type="checkbox"] {
     accent-color: #666;
   }
-
 }
