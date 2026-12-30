@@ -359,7 +359,29 @@
   }
 
   .filter-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "dates year"
+      "dates source"
+      "species species";
+    column-gap: 0.8rem;
+    row-gap: 1rem;
+  }
+  
+  .filter-date-column {
+    grid-area: dates;
+  }
+  
+  .filter-year-control {
+    grid-area: year;
+  }
+  
+  .filter-source-control {
+    grid-area: source;
+  }
+  
+  .filter-species-control {
+    grid-area: species;
   }
 
   .statistics-grid {
@@ -552,8 +574,8 @@
   }
 
   .seasonal-control-grid {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
   }
 
   .seasonal-control select[multiple] {
