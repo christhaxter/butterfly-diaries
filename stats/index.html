@@ -179,30 +179,45 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
 
     <!-- Seasonal trends controls -->
     <div class="seasonal-controls" id="seasonal-controls" hidden>
-      <div class="seasonal-control-grid">
     
-        <div class="seasonal-control">
-          <label for="seasonal-resolution">Temporal resolution</label>
-          <select id="seasonal-resolution">
-            <option value="monthly" selected>Monthly</option>
-            <option value="weekly">Weekly</option>
-            <option value="daily">Daily</option>
-          </select>
-          <p class="control-help">
-            Choose how observations are grouped along the time axis.
-          </p>
-        </div>
+      <button type="button"
+              class="seasonal-toggle"
+              id="toggle-seasonal-controls"
+              aria-expanded="false"
+              aria-controls="seasonal-disclosure-content">
+        <span>Seasonal trends settings</span>
+        <span class="seasonal-chevron" aria-hidden="true"></span>
+      </button>
     
-        <div class="seasonal-control">
-          <label for="seasonal-measure">Measure</label>
-          <select id="seasonal-measure">
-            <option value="records">Site-species records</option>
-            <option value="individuals">Individuals counted</option>
-            <option value="sites">Distinct sites</option>
-          </select>
-          <p class="control-help">
-            Choose what is measured on the vertical axis.
-          </p>
+      <div class="seasonal-disclosure-content"
+           id="seasonal-disclosure-content">
+    
+        <div class="seasonal-control-grid">
+    
+          <div class="seasonal-control">
+            <label for="seasonal-resolution">Temporal resolution</label>
+            <select id="seasonal-resolution">
+              <option value="monthly" selected>Monthly</option>
+              <option value="weekly">Weekly</option>
+              <option value="daily">Daily</option>
+            </select>
+            <p class="control-help">
+              Choose how observations are grouped along the time axis.
+            </p>
+          </div>
+    
+          <div class="seasonal-control">
+            <label for="seasonal-measure">Measure</label>
+            <select id="seasonal-measure">
+              <option value="records">Site-species records</option>
+              <option value="individuals">Individuals counted</option>
+              <option value="sites">Distinct sites</option>
+            </select>
+            <p class="control-help">
+              Choose what is measured on the vertical axis.
+            </p>
+          </div>
+    
         </div>
     
       </div>
@@ -237,15 +252,29 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
 <script src="{{ '/assets/js/data-explorer.js' | relative_url }}" defer></script>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const filters = document.getElementById("explorer-filters");
-  const toggle = document.getElementById("toggle-filters");
-
-  if (!filters || !toggle) return;
-
-  toggle.addEventListener("click", function () {
-    const isOpen = filters.classList.toggle("filters-open");
-    toggle.setAttribute("aria-expanded", String(isOpen));
+  document.addEventListener("DOMContentLoaded", function () {
+  
+    // Existing mobile filter toggle
+    const filters = document.getElementById("explorer-filters");
+    const toggle = document.getElementById("toggle-filters");
+  
+    if (filters && toggle) {
+      toggle.addEventListener("click", function () {
+        const isOpen = filters.classList.toggle("filters-open");
+        toggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+  
+    // Seasonal trends controls toggle
+    const seasonalControls = document.getElementById("seasonal-controls");
+    const seasonalToggle = document.getElementById("toggle-seasonal-controls");
+  
+    if (seasonalControls && seasonalToggle) {
+      seasonalToggle.addEventListener("click", function () {
+        const isOpen = seasonalControls.classList.toggle("seasonal-open");
+        seasonalToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+  
   });
-});
 </script>

@@ -1718,6 +1718,7 @@ document.addEventListener("DOMContentLoaded", function () {
     speciesContainer.querySelectorAll("input[type='checkbox']").forEach(function (checkbox) {
       checkbox.checked = false;
     });
+    updateSpeciesDropdownLabel();
   
     Array.from(yearSelect.options).forEach(function (option) {
       option.selected = false;

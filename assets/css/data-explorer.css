@@ -562,3 +562,64 @@
   }
 }
 
+/* ============================================================
+   Responsive Seasonal trends controls
+   ============================================================ */
+
+/* Desktop: always expanded */
+
+.seasonal-toggle {
+  display: none;
+}
+
+.seasonal-disclosure-content {
+  display: block;
+}
+
+/* Mobile: collapsible */
+
+@media (max-width: 540px) {
+
+  .seasonal-toggle {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--explorer-sage-dark);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .seasonal-chevron {
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid var(--explorer-sage-dark);
+    border-bottom: 2px solid var(--explorer-sage-dark);
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+    margin-right: 4px;
+  }
+
+  .seasonal-toggle[aria-expanded="true"] .seasonal-chevron {
+    transform: rotate(225deg);
+  }
+
+  .seasonal-disclosure-content {
+    display: none;
+    padding-top: 1rem;
+  }
+
+  .seasonal-controls.seasonal-open .seasonal-disclosure-content {
+    display: block;
+  }
+
+}
+
