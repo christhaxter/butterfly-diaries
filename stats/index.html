@@ -124,11 +124,17 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
         <!-- Species -->
         <div class="filter-control filter-multiselect">
           <span class="filter-label">Species</span>
-          <div id="filter-species"
-               class="species-checkbox-list"
-               role="group"
-               aria-label="Select species">
-          </div>
+          <details class="species-dropdown">
+            <summary>
+              <span id="species-dropdown-label">All species</span>
+            </summary>
+          
+            <div id="filter-species"
+                 class="species-checkbox-list"
+                 role="group"
+                 aria-label="Select species">
+            </div>
+          </details>
           <p class="control-help">
             Tick one or more species. Leave all unchecked for all species.
           </p>

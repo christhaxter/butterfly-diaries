@@ -162,6 +162,8 @@ document.addEventListener("DOMContentLoaded", function () {
       speciesContainer.appendChild(wrapper);
     });
   
+    updateSpeciesDropdownLabel();
+  
     // Populate the shared Year selector.
     const years = new Set();
   
@@ -1735,12 +1737,37 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // ----------------------------------------------------------
+  // Update dropdown labels
+  // ----------------------------------------------------------
+
+  function updateSpeciesDropdownLabel() {
+    const label = document.getElementById("species-dropdown-label");
+  
+    if (!label) return;
+  
+    const selected = speciesContainer.querySelectorAll(
+      "input[type='checkbox']:checked"
+    ).length;
+  
+    if (selected === 0) {
+      label.textContent = "All species";
+    } else if (selected === 1) {
+      label.textContent = "1 species selected";
+    } else {
+      label.textContent = selected + " species selected";
+    }
+  }
+
+  // ----------------------------------------------------------
   // Event listeners
   // ----------------------------------------------------------
   
   startDateInput.addEventListener("change", refreshExplorer);
   endDateInput.addEventListener("change", refreshExplorer);
-  speciesContainer.addEventListener("change", refreshExplorer);
+  speciesContainer.addEventListener("change", function () {
+    updateSpeciesDropdownLabel();
+    refreshExplorer();
+  });
   yearSelect.addEventListener("change", refreshExplorer);
   sourceSelect.addEventListener("change", refreshExplorer);
   analysisSelect.addEventListener("change", refreshExplorer);

@@ -142,6 +142,93 @@
   background: #ffffff;
 }
 
+/* Species checkbox dropdown */
+
+.species-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.species-dropdown summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 43px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #cbd5cb;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--explorer-text);
+  font-size: 0.9rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.species-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.species-dropdown summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--explorer-sage-dark);
+  border-bottom: 2px solid var(--explorer-sage-dark);
+  transform: rotate(45deg);
+  margin: -4px 3px 0 0;
+  flex-shrink: 0;
+}
+
+.species-dropdown[open] summary::after {
+  transform: rotate(225deg);
+  margin-top: 4px;
+}
+
+.species-checkbox-list {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  flex-direction: column;
+  max-height: 11.5rem;
+  overflow-y: auto;
+  padding: 0.35rem;
+  border: 1px solid #cbd5cb;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.species-dropdown[open] .species-checkbox-list {
+  display: flex;
+}
+
+.species-checkbox-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.8rem;
+  padding: 0.2rem 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.species-checkbox-option input[type="checkbox"] {
+  width: 14px;
+  min-width: 14px;
+  min-height: 14px;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--explorer-sage-dark);
+}
+
+.species-checkbox-option span {
+  line-height: 1.3;
+}
 /* Headline statistics */
 
 .explorer-statistics {
