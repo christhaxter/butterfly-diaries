@@ -343,6 +343,12 @@ document.addEventListener("DOMContentLoaded", function () {
   
     const selectedSource = sourceSelect.value;
   
+    // New classification filters.
+    const selectedCategory = categorySelect.value;
+    const selectedGeography = geographySelect.value;
+    const selectedFamily = familySelect.value;
+    const selectedSubfamily = subfamilySelect.value;
+  
     const filteredSites = [];
   
     dataset.posts.forEach(function (post) {
@@ -377,7 +383,73 @@ document.addEventListener("DOMContentLoaded", function () {
           });
         }
   
-        if (selectedSpecies.length > 0 && species.length === 0) return;
+        // Classification and personal sightings filters.
+        species = species.filter(function (item) {
+  
+          const classification = speciesClassification.get(
+            normaliseSpeciesName(item.name)
+          );
+  
+          // Keep all species when no classification filter is selected.
+          if (
+            selectedCategory === "all" &&
+            selectedGeography === "all" &&
+            selectedFamily === "all" &&
+            selectedSubfamily === "all"
+          ) {
+            return true;
+          }
+  
+          // A classification entry is required for the new filters.
+          if (!classification) return false;
+  
+          // Species category.
+          if (selectedCategory === "uk") {
+            if (
+              classification.category !== "butterfly" ||
+              classification.uk_status !== "UK"
+            ) return false;
+          }
+  
+          if (selectedCategory === "non-uk") {
+            if (
+              classification.category !== "butterfly" ||
+              classification.uk_status !== "non-UK"
+            ) return false;
+          }
+  
+          if (selectedCategory === "moths") {
+            if (classification.category !== "moth") return false;
+          }
+  
+          // Personal sightings.
+          if (
+            selectedGeography === "uk" &&
+            classification.seen_uk !== "yes"
+          ) return false;
+  
+          if (
+            selectedGeography === "overseas" &&
+            classification.seen_non_uk !== "yes"
+          ) return false;
+  
+          // Family.
+          if (
+            selectedFamily !== "all" &&
+            classification.family !== selectedFamily
+          ) return false;
+  
+          // Sub-family.
+          if (
+            selectedSubfamily !== "all" &&
+            classification.sub_family !== selectedSubfamily
+          ) return false;
+  
+          return true;
+        });
+  
+        // Exclude sites with no species remaining after filtering.
+        if (species.length === 0) return;
   
         filteredSites.push({
           post: post,
