@@ -42,7 +42,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const seasonalControls = document.getElementById("seasonal-controls");
   const seasonalMeasureSelect = document.getElementById("seasonal-measure");
   const seasonalResolutionSelect = document.getElementById("seasonal-resolution");
-    
+  
+  const statSpeciesBreakdown = document.getElementById("stat-species-breakdown");
+  
   // ----------------------------------------------------------
   // Analysis descriptions
   // ----------------------------------------------------------
@@ -84,7 +86,8 @@ document.addEventListener("DOMContentLoaded", function () {
   // ----------------------------------------------------------
 
   let dataset = null;
-
+  let speciesClassification = new Map();
+  
   let rankingMeasure = "records";
 
   const svgNS = "http://www.w3.org/2000/svg";
@@ -120,6 +123,48 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Prioritise UK species //
+  
+  function normaliseSpeciesName(name) {
+    return String(name)
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u2010\u2011\u2012\u2013\u2014]/g, "-")
+      .trim()
+      .toLocaleLowerCase("en-GB");
+  }
+
+  function getSpeciesGroup(speciesName) {
+
+    const classification = speciesClassification.get(
+      normaliseSpeciesName(speciesName)
+    );
+
+    if (!classification) {
+      return "other";
+    }
+
+    if (classification.category === "moth") {
+      return "moths";
+    }
+
+    if (
+      classification.category === "butterfly" &&
+      classification.seen_uk === "yes"
+    ) {
+      return "uk";
+    }
+
+    if (
+      classification.category === "butterfly" &&
+      classification.seen_uk === "no" &&
+      classification.seen_non_uk === "yes"
+    ) {
+      return "non-uk";
+    }
+
+    return "other";
+  }
+  
   function createSvgElement(name, attributes, textContent) {
 
     const element = document.createElementNS(svgNS, name);
@@ -319,11 +364,35 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+    const speciesBreakdown = {
+      uk: 0,
+      nonUk: 0,
+      moths: 0,
+      other: 0
+    };
+
+    speciesNames.forEach(function (name) {
+
+      const group = getSpeciesGroup(name);
+
+      if (group === "uk") {
+        speciesBreakdown.uk++;
+      } else if (group === "non-uk") {
+        speciesBreakdown.nonUk++;
+      } else if (group === "moths") {
+        speciesBreakdown.moths++;
+      } else {
+        speciesBreakdown.other++;
+      }
+
+    });
+
     return {
       species: speciesNames.size,
       records: speciesRecords,
       individuals: individuals,
-      sites: siteNames.size
+      sites: siteNames.size,
+      speciesBreakdown: speciesBreakdown
     };
   }
 
@@ -334,14 +403,46 @@ document.addEventListener("DOMContentLoaded", function () {
   function updateStatistics(filteredSites) {
 
     const stats = calculateStatistics(filteredSites);
+    const breakdown = stats.speciesBreakdown;
 
-    statSpecies.textContent = formatNumber(stats.species);
+    statSpecies.textContent =
+      formatNumber(stats.species) +
+      " (" +
+      formatNumber(breakdown.uk) +
+      "*)";
+
     statRecords.textContent = formatNumber(stats.records);
     statIndividuals.textContent = formatNumber(stats.individuals);
     statSites.textContent = formatNumber(stats.sites);
 
-  }
+    statSpeciesBreakdown.replaceChildren();
 
+    [
+      {
+        label: "UK butterflies",
+        value: breakdown.uk
+      },
+      {
+        label: "Non-UK butterflies",
+        value: breakdown.nonUk
+      },
+      {
+        label: "Moths",
+        value: breakdown.moths
+      }
+    ].forEach(function (item) {
+
+      const listItem = document.createElement("li");
+
+      listItem.textContent =
+        item.label + ": " + formatNumber(item.value);
+
+      statSpeciesBreakdown.appendChild(listItem);
+
+    });
+
+  }
+  
   // ----------------------------------------------------------
   // Update filter summary
   // ----------------------------------------------------------
@@ -1861,7 +1962,37 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!Array.isArray(dataset.posts)) {
         throw new Error("The dataset does not contain a valid posts array.");
       }
-
+      
+      if (!Array.isArray(dataset.species_catalogue)) {
+        throw new Error("The dataset does not contain a valid species catalogue.");
+      }
+      
+      // Build a lookup using normalised species names.
+      speciesClassification = new Map();
+      
+      dataset.species_catalogue.forEach(function (species) {
+      
+        speciesClassification.set(
+          normaliseSpeciesName(species.species_name),
+          species
+        );
+      
+      });
+      
+      // Check that every observed species has a classification.
+      const observedSpecies = getAllSpecies(dataset.posts);
+      
+      const unclassifiedSpecies = observedSpecies.filter(function (name) {
+        return !speciesClassification.has(normaliseSpeciesName(name));
+      });
+      
+      if (unclassifiedSpecies.length > 0) {
+        console.warn(
+          "Species missing from the classification catalogue:",
+          unclassifiedSpecies
+        );
+      }
+      
       populateFilters();
 
       loadingMessage.hidden = true;

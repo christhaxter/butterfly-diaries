@@ -715,3 +715,33 @@
     accent-color: #666;
   }
 }
+
+/* Species breakdown within At a glance */
+
+.statistic-footnote {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--explorer-muted);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.species-breakdown {
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--explorer-border);
+  font-size: 0.8rem;
+}
+
+.species-breakdown summary {
+  color: var(--explorer-sage-dark);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.species-breakdown ul {
+  margin: 0.6rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--explorer-muted);
+  line-height: 1.7;
+}
