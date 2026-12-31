@@ -23,6 +23,7 @@ sites:
       - Red admiral
       - Large skipper
       - Dingy skipper
+      - Green hairstreak
       - Grizzled skipper
       - Duke of Burgundy
       - Orange tip
@@ -38,6 +39,7 @@ sites:
       Red admiral: 1
       Large skipper: 1
       Dingy skipper: 7
+      Green hairstreak: 1
       Grizzled skipper: 1
       Duke of Burgundy: 1
       Orange tip: 1

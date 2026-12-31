@@ -770,6 +770,17 @@
       "seen_non_uk": "no",
       "family": "Pieridae",
       "sub_family": "Dismorphiinae"
+    },
+    {
+      "no": 83,
+      "species_name": "Green hairstreak",
+      "scientific_name": "Callophrys rubi",
+      "category": "butterfly",
+      "uk_status": "UK",
+      "seen_uk": "yes",
+      "seen_non_uk": "no",
+      "family": "Lycaenidae",
+      "sub_family": "Theclinae"
     }
   ],
   "posts": [
@@ -1048,6 +1059,11 @@
             {
               "name": "Dingy skipper",
               "count": 7,
+              "estimated": false
+            },
+            {
+              "name": "Green hairstreak",
+              "count": 1,
               "estimated": false
             },
             {
