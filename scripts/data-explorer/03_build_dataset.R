@@ -252,12 +252,201 @@ posts <- lapply(post_data, function(post) {
   )
 })
 
+
+# ------------------------------------------------------------
+# Read and validate species classification catalogue
+# ------------------------------------------------------------
+
+classification_file <- file.path(
+  script_dir,
+  "species-classification.csv"
+)
+
+if (!file.exists(classification_file)) {
+  stop(
+    "Species classification file not found: ",
+    classification_file
+  )
+}
+
+species_classification <- read.csv(
+  classification_file,
+  stringsAsFactors = FALSE,
+  check.names = FALSE,
+  na.strings = ""
+)
+
+# Required columns
+required_columns <- c(
+  "no",
+  "species_name",
+  "scientific_name",
+  "category",
+  "uk_status",
+  "seen_uk",
+  "seen_non_uk",
+  "family",
+  "sub_family"
+)
+
+missing_columns <- setdiff(
+  required_columns,
+  names(species_classification)
+)
+
+if (length(missing_columns) > 0) {
+  stop(
+    "Missing columns in species-classification.csv: ",
+    paste(missing_columns, collapse = ", ")
+  )
+}
+
+# Remove accidental whitespace from text fields
+text_columns <- setdiff(
+  required_columns,
+  "no"
+)
+
+for (column in text_columns) {
+  species_classification[[column]] <- trimws(
+    species_classification[[column]]
+  )
+}
+
+# Check for missing values
+for (column in required_columns) {
+  if (any(
+    is.na(species_classification[[column]]) |
+    species_classification[[column]] == ""
+  )) {
+    stop(
+      "Missing values found in species-classification.csv column: ",
+      column
+    )
+  }
+}
+
+# Check for duplicate species names
+if (anyDuplicated(species_classification$species_name)) {
+  duplicates <- unique(
+    species_classification$species_name[
+      duplicated(species_classification$species_name)
+    ]
+  )
+  
+  stop(
+    "Duplicate species names in classification CSV: ",
+    paste(duplicates, collapse = ", ")
+  )
+}
+
+# Check permitted category values
+if (!all(
+  species_classification$category %in% c("butterfly", "moth")
+)) {
+  stop("Invalid category in species-classification.csv.")
+}
+
+# Check permitted UK status values
+if (!all(
+  species_classification$uk_status %in% c("UK", "non-UK")
+)) {
+  stop("Invalid uk_status in species-classification.csv.")
+}
+
+# Check personal sighting flags
+for (column in c("seen_uk", "seen_non_uk")) {
+  if (!all(
+    species_classification[[column]] %in% c("yes", "no")
+  )) {
+    stop("Invalid values in classification column: ", column)
+  }
+}
+
+# ------------------------------------------------------------
+# Match catalogue against observed species
+# ------------------------------------------------------------
+
+observed_species <- unique(
+  unlist(
+    lapply(posts, function(post) {
+      unlist(
+        lapply(post$sites, function(site) {
+          vapply(
+            site$species,
+            function(species) species$name,
+            character(1)
+          )
+        })
+      )
+    })
+  )
+)
+
+# Normalise species names for matching
+normalise_species_name <- function(x) {
+  x <- enc2utf8(x)
+  x <- gsub("[\u2018\u2019]", "'", x)
+  x <- gsub("[\u2010\u2011\u2012\u2013\u2014]", "-", x)
+  x <- trimws(x)
+  tolower(x)
+}
+
+observed_species_keys <- normalise_species_name(
+  observed_species
+)
+
+catalogue_species_keys <- normalise_species_name(
+  species_classification$species_name
+)
+
+# Check for duplicate names after normalisation
+if (anyDuplicated(catalogue_species_keys)) {
+  stop(
+    "Duplicate species names after normalising punctuation/case ",
+    "in species-classification.csv."
+  )
+}
+
+missing_species <- observed_species[
+  !observed_species_keys %in% catalogue_species_keys
+]
+
+if (length(missing_species) > 0) {
+  stop(
+    paste0(
+      "The following observed species are missing from ",
+      "species-classification.csv:\n",
+      paste(missing_species, collapse = "\n")
+    )
+  )
+}
+
+# Retain only catalogue entries matching observed species
+species_catalogue <- species_classification[
+  catalogue_species_keys %in% observed_species_keys,
+  required_columns
+]
+
+# Convert catalogue numbers to integers
+species_catalogue$no <- as.integer(
+  species_catalogue$no
+)
+
+# Convert catalogue rows into JSON-friendly records
+species_catalogue <- lapply(
+  seq_len(nrow(species_catalogue)),
+  function(i) {
+    as.list(species_catalogue[i, , drop = FALSE])
+  }
+)
 # ------------------------------------------------------------
 # Assemble complete dataset
 # ------------------------------------------------------------
 
 dataset <- list(
-  schema_version = 1,
+  schema_version = 2,
+  species_catalogue = species_catalogue,
   posts = posts
 )
 
