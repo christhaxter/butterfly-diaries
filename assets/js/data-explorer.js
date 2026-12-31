@@ -1985,6 +1985,13 @@ document.addEventListener("DOMContentLoaded", function () {
     // Reset the species ranking measure.
     rankingMeasure = "records";
   
+    categorySelect.value = "all";
+    geographySelect.value = "all";
+    familySelect.value = "all";
+    
+    updateSubfamilyOptions();
+    subfamilySelect.value = "all";
+    
     refreshExplorer();
   }
 
@@ -2055,6 +2062,10 @@ document.addEventListener("DOMContentLoaded", function () {
   analysisSelect.addEventListener("change", refreshExplorer);
   resetButton.addEventListener("click", resetFilters);
   
+  categorySelect.addEventListener("change", refreshExplorer);
+  geographySelect.addEventListener("change", refreshExplorer);
+  subfamilySelect.addEventListener("change", refreshExplorer);
+
   // Seasonal measure selector.
   seasonalMeasureSelect.addEventListener("change", refreshExplorer);
   seasonalResolutionSelect.addEventListener("change", refreshExplorer);
