@@ -191,6 +191,44 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
 
       </div>
 
+      <!-- Classification filters -->
+      <div class="classification-filter-grid">
+      
+        <div class="filter-control">
+          <label for="filter-category">Species category</label>
+          <select id="filter-category">
+            <option value="all">All categories</option>
+            <option value="uk">UK butterflies</option>
+            <option value="non-uk">Non-UK butterflies</option>
+            <option value="moths">Moths</option>
+          </select>
+        </div>
+      
+        <div class="filter-control">
+          <label for="filter-geography">Personal sightings</label>
+          <select id="filter-geography">
+            <option value="all">All sightings</option>
+            <option value="uk">Seen in UK</option>
+            <option value="overseas">Seen outside UK</option>
+          </select>
+        </div>
+      
+        <div class="filter-control">
+          <label for="filter-family">Family</label>
+          <select id="filter-family">
+            <option value="all">All families</option>
+          </select>
+        </div>
+      
+        <div class="filter-control">
+          <label for="filter-subfamily">Sub-family</label>
+          <select id="filter-subfamily">
+            <option value="all">All sub-families</option>
+          </select>
+        </div>
+      
+      </div>
+      
       <p class="filter-note" id="filter-summary" aria-live="polite">
         Loading records...
       </p>
