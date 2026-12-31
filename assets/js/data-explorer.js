@@ -540,12 +540,27 @@ document.addEventListener("DOMContentLoaded", function () {
     const stats = calculateStatistics(filteredSites);
     const breakdown = stats.speciesBreakdown;
 
+    const personalUKSpecies = new Set();
+
+    filteredSites.forEach(function (entry) {
+      entry.species.forEach(function (species) {
+        const classification = speciesClassification.get(
+          normaliseSpeciesName(species.name)
+        );
+
+        if (classification && classification.seen_uk === "yes") {
+          personalUKSpecies.add(
+            normaliseSpeciesName(species.name)
+          );
+        }
+      });
+    });
+
     statSpecies.textContent =
       formatNumber(stats.species) +
       " (" +
-      formatNumber(breakdown.uk) +
+      formatNumber(personalUKSpecies.size) +
       "*)";
-
     statRecords.textContent = formatNumber(stats.records);
     statIndividuals.textContent = formatNumber(stats.individuals);
     statSites.textContent = formatNumber(stats.sites);
