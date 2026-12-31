@@ -154,15 +154,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (
       classification.category === "butterfly" &&
-      classification.seen_uk === "yes"
+      classification.uk_status === "UK"
     ) {
       return "uk";
     }
 
     if (
       classification.category === "butterfly" &&
-      classification.seen_uk === "no" &&
-      classification.seen_non_uk === "yes"
+      classification.uk_status === "non-UK"
     ) {
       return "non-uk";
     }
@@ -1976,6 +1975,13 @@ document.addEventListener("DOMContentLoaded", function () {
     updateYearDropdownLabel();
   
     sourceSelect.value = "";
+    
+    categorySelect.value = "all";
+    geographySelect.value = "all";
+    familySelect.value = "all";
+    updateSubfamilyOptions();
+    subfamilySelect.value = "all";
+    
     groupSelect.value = "";
   
     // Reset the seasonal chart controls.
@@ -2045,13 +2051,16 @@ document.addEventListener("DOMContentLoaded", function () {
     refreshExplorer();
   });
   sourceSelect.addEventListener("change", refreshExplorer);
-  
+
+  categorySelect.addEventListener("change", refreshExplorer);
+  geographySelect.addEventListener("change", refreshExplorer);
+  subfamilySelect.addEventListener("change", refreshExplorer);
+
   familySelect.addEventListener("change", function () {
     updateSubfamilyOptions();
     subfamilySelect.value = "all";
     refreshExplorer();
   });
-
   analysisSelect.addEventListener("change", refreshExplorer);
   resetButton.addEventListener("click", resetFilters);
   
