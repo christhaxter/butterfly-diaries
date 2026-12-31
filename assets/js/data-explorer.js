@@ -43,6 +43,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const seasonalMeasureSelect = document.getElementById("seasonal-measure");
   const seasonalResolutionSelect = document.getElementById("seasonal-resolution");
   
+  const seasonalPlotSelect = document.getElementById("seasonal-plot");
+  
   const statSpeciesBreakdown = document.getElementById("stat-species-breakdown");
   
   const categorySelect = document.getElementById("filter-category");
@@ -323,7 +325,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Apply shared filters
   // ----------------------------------------------------------
 
-  function getFilteredSites() {
+  function getFilteredSites(options = {}) {
   
     const startDate = startDateInput.value;
     const endDate = endDateInput.value;
@@ -374,14 +376,15 @@ document.addEventListener("DOMContentLoaded", function () {
         }
   
         // Species selection.
+        // Can be bypassed for phenology group plots.
         let species = site.species || [];
-  
-        if (selectedSpecies.length > 0) {
+        
+        if (!options.ignoreSpeciesSelection && selectedSpecies.length > 0) {
           species = species.filter(function (item) {
             return selectedSpecies.includes(item.name);
           });
         }
-  
+        
         // Classification and personal sightings filters.
         species = species.filter(function (item) {
   
@@ -1010,12 +1013,81 @@ document.addEventListener("DOMContentLoaded", function () {
   
     const measure = seasonalMeasureSelect.value;
     const resolution = seasonalResolutionSelect.value;
+    const plotMode = seasonalPlotSelect.value;
   
     const selectedSpecies = Array.from(
       speciesContainer.querySelectorAll("input[type='checkbox']:checked")
     ).map(checkbox => checkbox.value);
   
-    if (selectedSpecies.length === 0) {
+    // Selected species mode uses the existing shared Species filter.
+    // Other modes retrieve records without that particular filter.
+    let chartSites = filteredSites;
+    let speciesForPlot = selectedSpecies;
+  
+    if (plotMode !== "selected") {
+  
+      chartSites = getFilteredSites({
+        ignoreSpeciesSelection: true
+      });
+  
+      const speciesSet = new Set();
+  
+      chartSites.forEach(function (entry) {
+  
+        entry.species.forEach(function (species) {
+  
+          const classification = speciesClassification.get(
+            normaliseSpeciesName(species.name)
+          );
+  
+          let includeSpecies = false;
+  
+          if (plotMode === "all") {
+            includeSpecies = true;
+          }
+  
+          if (
+            plotMode === "uk" &&
+            classification &&
+            classification.category === "butterfly" &&
+            classification.uk_status === "UK"
+          ) {
+            includeSpecies = true;
+          }
+  
+          if (
+            plotMode === "non-uk" &&
+            classification &&
+            classification.category === "butterfly" &&
+            classification.uk_status === "non-UK"
+          ) {
+            includeSpecies = true;
+          }
+  
+          if (
+            plotMode === "moths" &&
+            classification &&
+            classification.category === "moth"
+          ) {
+            includeSpecies = true;
+          }
+  
+          if (includeSpecies) {
+            speciesSet.add(species.name);
+          }
+  
+        });
+  
+      });
+  
+      speciesForPlot = Array.from(speciesSet).sort(function (a, b) {
+        return a.localeCompare(b);
+      });
+  
+    }
+  
+    // Preserve the empty starting state for Selected species.
+    if (plotMode === "selected" && selectedSpecies.length === 0) {
       showSeasonalMessage(
         "Select one or more species using the shared Species filter to display seasonal trends."
       );
@@ -1033,7 +1105,7 @@ document.addEventListener("DOMContentLoaded", function () {
   
     const availableSpecies = new Set();
   
-    filteredSites.forEach(function (entry) {
+    chartSites.forEach(function (entry) {
   
       const date = entry.date;
   
@@ -1056,7 +1128,7 @@ document.addEventListener("DOMContentLoaded", function () {
   
       entry.species.forEach(function (species) {
   
-        if (!selectedSpecies.includes(species.name)) return;
+        if (!speciesForPlot.includes(species.name)) return;
   
         availableSpecies.add(species.name);
   
@@ -1101,7 +1173,7 @@ document.addEventListener("DOMContentLoaded", function () {
   
     });
   
-    const plottedSpecies = selectedSpecies.filter(function (species) {
+    const plottedSpecies = speciesForPlot.filter(function (species) {
       return availableSpecies.has(species);
     });
   
@@ -1987,7 +2059,8 @@ document.addEventListener("DOMContentLoaded", function () {
     // Reset the seasonal chart controls.
     seasonalMeasureSelect.value = "records";
     seasonalResolutionSelect.value = "monthly";
-  
+    seasonalPlotSelect.value = "selected";
+    
     // Reset the species ranking measure.
     rankingMeasure = "records";
   
@@ -2067,6 +2140,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Seasonal measure selector.
   seasonalMeasureSelect.addEventListener("change", refreshExplorer);
   seasonalResolutionSelect.addEventListener("change", refreshExplorer);
+  seasonalPlotSelect.addEventListener("change", refreshExplorer);
   
   // Close both dropdowns when clicking outside them.
   const speciesDropdown = document.querySelector(".species-dropdown:not(.year-dropdown)");
