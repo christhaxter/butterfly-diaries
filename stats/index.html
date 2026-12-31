@@ -13,7 +13,7 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
   <header class="explorer-header">
     <h1>Explore the data</h1>
     <p>
-      Explore the butterfly records collected on my travels and local visits.
+      Explore the butterfly records collected on your travels and local visits.
       Filter the observations, investigate patterns and discover how sightings
       vary between species, sites and years.
     </p>
@@ -29,11 +29,11 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
       <div class="statistic-card">
         <span class="statistic-label">Species recorded</span>
         <strong class="statistic-value" id="stat-species">—</strong>
-      
+
         <small class="statistic-footnote">
           * Butterfly sp. seen in UK
         </small>
-      
+
         <details class="species-breakdown">
           <summary>Species breakdown</summary>
           <ul id="stat-species-breakdown"></ul>
@@ -114,130 +114,130 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
         </div>
 
         <div class="filter-grid">
-      
-        <!-- Dates: stacked in the first column -->
-        <div class="filter-control filter-date-column">
-      
-          <div class="filter-control">
-            <label for="filter-start-date">From</label>
-            <input type="date" id="filter-start-date">
-          </div>
-      
-          <div class="filter-control">
-            <label for="filter-end-date">To</label>
-            <input type="date" id="filter-end-date">
-          </div>
-      
-        </div>
-      
-        <!-- Species -->
-        <div class="filter-control filter-multiselect filter-species-control">
-          <span class="filter-label">Species</span>
-          <details class="species-dropdown">
-            <summary>
-              <span id="species-dropdown-label">All species</span>
-            </summary>
-          
-            <div id="filter-species"
-                 class="species-checkbox-list"
-                 role="group"
-                 aria-label="Select species">
+
+          <!-- Dates: stacked in the first column -->
+          <div class="filter-control filter-date-column">
+
+            <div class="filter-control">
+              <label for="filter-start-date">From</label>
+              <input type="date" id="filter-start-date">
             </div>
-          </details>
-          <p class="control-help">
-            Tick one or more species. Leave all unchecked for all species.
-          </p>
-        </div>
-      
-        <!-- Year -->
-        <div class="filter-control filter-multiselect filter-year-control">
-          <span class="filter-label">Year</span>
-        
-          <details class="species-dropdown year-dropdown">
-            <summary>
-              <span id="year-dropdown-label">All years</span>
-            </summary>
-        
-            <div id="filter-year"
-                 class="species-checkbox-list"
-                 role="group"
-                 aria-label="Select years">
+
+            <div class="filter-control">
+              <label for="filter-end-date">To</label>
+              <input type="date" id="filter-end-date">
             </div>
-          </details>
-        
-          <p class="control-help">
-            Tick one or more years. Leave all unchecked for all years.
-          </p>
+
+          </div>
+
+          <!-- Species -->
+          <div class="filter-control filter-multiselect filter-species-control">
+            <span class="filter-label">Species</span>
+            <details class="species-dropdown">
+              <summary>
+                <span id="species-dropdown-label">All species</span>
+              </summary>
+
+              <div id="filter-species"
+                   class="species-checkbox-list"
+                   role="group"
+                   aria-label="Select species">
+              </div>
+            </details>
+            <p class="control-help">
+              Tick one or more species. Leave all unchecked for all species.
+            </p>
+          </div>
+
+          <!-- Year -->
+          <div class="filter-control filter-multiselect filter-year-control">
+            <span class="filter-label">Year</span>
+
+            <details class="species-dropdown year-dropdown">
+              <summary>
+                <span id="year-dropdown-label">All years</span>
+              </summary>
+
+              <div id="filter-year"
+                   class="species-checkbox-list"
+                   role="group"
+                   aria-label="Select years">
+              </div>
+            </details>
+
+            <p class="control-help">
+              Tick one or more years. Leave all unchecked for all years.
+            </p>
+          </div>
+
+          <!-- Data source -->
+          <div class="filter-control filter-source-control">
+            <label for="filter-source">Data source</label>
+            <select id="filter-source">
+              <option value="">All sources</option>
+              <option value="diary">Butterfly Diaries</option>
+            </select>
+          </div>
+
+          <!-- Retained for compatibility with existing JavaScript -->
+          <div hidden>
+            <label for="filter-group">Species group</label>
+            <select id="filter-group">
+              <option value="">All groups</option>
+            </select>
+          </div>
+
         </div>
-      
-        <!-- Data source -->
-        <div class="filter-control filter-source-control">
-          <label for="filter-source">Data source</label>
-          <select id="filter-source">
-            <option value="">All sources</option>
-            <option value="diary">Butterfly Diaries</option>
-          </select>
+
+        <!-- Classification filters -->
+        <div class="classification-filter-grid">
+
+          <div class="filter-control">
+            <label for="filter-category">Species category</label>
+            <select id="filter-category">
+              <option value="all">All categories</option>
+              <option value="uk">UK butterflies</option>
+              <option value="non-uk">Non-UK butterflies</option>
+              <option value="moths">Moths</option>
+            </select>
+          </div>
+
+          <div class="filter-control">
+            <label for="filter-geography">Personal sightings</label>
+            <select id="filter-geography">
+              <option value="all">All sightings</option>
+              <option value="uk">Seen in UK</option>
+              <option value="overseas">Seen outside UK</option>
+            </select>
+          </div>
+
+          <div class="filter-control">
+            <label for="filter-family">Family</label>
+            <select id="filter-family">
+              <option value="all">All families</option>
+            </select>
+          </div>
+
+          <div class="filter-control">
+            <label for="filter-subfamily">Sub-family</label>
+            <select id="filter-subfamily">
+              <option value="all">All sub-families</option>
+            </select>
+          </div>
+
         </div>
-      
-        <!-- Retained for compatibility with existing JavaScript -->
-        <div hidden>
-          <label for="filter-group">Species group</label>
-          <select id="filter-group">
-            <option value="">All groups</option>
-          </select>
-        </div>
-      
-      </div>        
+
+        <p class="filter-note" id="filter-summary" aria-live="polite">
+          Loading records...
+        </p>
 
       </div>
-
-      <!-- Classification filters -->
-      <div class="classification-filter-grid">
-      
-        <div class="filter-control">
-          <label for="filter-category">Species category</label>
-          <select id="filter-category">
-            <option value="all">All categories</option>
-            <option value="uk">UK butterflies</option>
-            <option value="non-uk">Non-UK butterflies</option>
-            <option value="moths">Moths</option>
-          </select>
-        </div>
-      
-        <div class="filter-control">
-          <label for="filter-geography">Personal sightings</label>
-          <select id="filter-geography">
-            <option value="all">All sightings</option>
-            <option value="uk">Seen in UK</option>
-            <option value="overseas">Seen outside UK</option>
-          </select>
-        </div>
-      
-        <div class="filter-control">
-          <label for="filter-family">Family</label>
-          <select id="filter-family">
-            <option value="all">All families</option>
-          </select>
-        </div>
-      
-        <div class="filter-control">
-          <label for="filter-subfamily">Sub-family</label>
-          <select id="filter-subfamily">
-            <option value="all">All sub-families</option>
-          </select>
-        </div>
-      
-      </div>
-      
-      <p class="filter-note" id="filter-summary" aria-live="polite">
-        Loading records...
-      </p>
 
     </section>
 
     <!-- Seasonal trends controls -->
     <div class="seasonal-controls" id="seasonal-controls" hidden>
-    
+
       <button type="button"
               class="seasonal-toggle"
               id="toggle-seasonal-controls"
@@ -246,12 +246,12 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
         <span>Seasonal trends settings</span>
         <span class="seasonal-chevron" aria-hidden="true"></span>
       </button>
-    
+
       <div class="seasonal-disclosure-content"
            id="seasonal-disclosure-content">
-    
+
         <div class="seasonal-control-grid">
-    
+
           <div class="seasonal-control">
             <label for="seasonal-resolution">Temporal resolution</label>
             <select id="seasonal-resolution">
@@ -263,7 +263,7 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
               Choose how observations are grouped along the time axis.
             </p>
           </div>
-    
+
           <div class="seasonal-control">
             <label for="seasonal-measure">Measure</label>
             <select id="seasonal-measure">
@@ -275,9 +275,9 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
               Choose what is measured on the vertical axis.
             </p>
           </div>
-    
+
         </div>
-    
+
       </div>
     </div>
 
@@ -311,28 +311,28 @@ description: Explore and analyse butterfly records from Butterfly Diaries.
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-  
+
     // Existing mobile filter toggle
     const filters = document.getElementById("explorer-filters");
     const toggle = document.getElementById("toggle-filters");
-  
+
     if (filters && toggle) {
       toggle.addEventListener("click", function () {
         const isOpen = filters.classList.toggle("filters-open");
         toggle.setAttribute("aria-expanded", String(isOpen));
       });
     }
-  
+
     // Seasonal trends controls toggle
     const seasonalControls = document.getElementById("seasonal-controls");
     const seasonalToggle = document.getElementById("toggle-seasonal-controls");
-  
+
     if (seasonalControls && seasonalToggle) {
       seasonalToggle.addEventListener("click", function () {
         const isOpen = seasonalControls.classList.toggle("seasonal-open");
         seasonalToggle.setAttribute("aria-expanded", String(isOpen));
       });
     }
-  
+
   });
 </script>

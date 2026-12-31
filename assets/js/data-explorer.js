@@ -45,6 +45,11 @@ document.addEventListener("DOMContentLoaded", function () {
   
   const statSpeciesBreakdown = document.getElementById("stat-species-breakdown");
   
+  const categorySelect = document.getElementById("filter-category");
+  const geographySelect = document.getElementById("filter-geography");
+  const familySelect = document.getElementById("filter-family");
+  const subfamilySelect = document.getElementById("filter-subfamily");
+  
   // ----------------------------------------------------------
   // Analysis descriptions
   // ----------------------------------------------------------
@@ -180,6 +185,62 @@ document.addEventListener("DOMContentLoaded", function () {
     return element;
   }
 
+  // ----------------------------------------------------------
+  // Family classifications
+  // ----------------------------------------------------------
+
+  function populateClassificationFilters() {
+
+    const catalogue = dataset.species_catalogue || [];
+
+    // Populate Family
+    const families = [...new Set(
+      catalogue.map(item => item.family).filter(Boolean)
+    )].sort();
+
+    families.forEach(function (family) {
+      const option = document.createElement("option");
+      option.value = family;
+      option.textContent = family;
+      familySelect.appendChild(option);
+    });
+
+    // Populate Sub-family
+    updateSubfamilyOptions();
+
+  }
+
+  function updateSubfamilyOptions() {
+
+    const catalogue = dataset.species_catalogue || [];
+    const selectedFamily = familySelect.value;
+
+    const subfamilies = [...new Set(
+      catalogue
+        .filter(item =>
+          selectedFamily === "all" ||
+          item.family === selectedFamily
+        )
+        .map(item => item.sub_family)
+        .filter(Boolean)
+    )].sort();
+
+    subfamilySelect.replaceChildren();
+
+    const allOption = document.createElement("option");
+    allOption.value = "all";
+    allOption.textContent = "All sub-families";
+    subfamilySelect.appendChild(allOption);
+
+    subfamilies.forEach(function (subfamily) {
+      const option = document.createElement("option");
+      option.value = subfamily;
+      option.textContent = subfamily;
+      subfamilySelect.appendChild(option);
+    });
+
+  }
+  
   // ----------------------------------------------------------
   // Populate filter controls
   // ----------------------------------------------------------
@@ -1912,6 +1973,13 @@ document.addEventListener("DOMContentLoaded", function () {
     refreshExplorer();
   });
   sourceSelect.addEventListener("change", refreshExplorer);
+  
+  familySelect.addEventListener("change", function () {
+    updateSubfamilyOptions();
+    subfamilySelect.value = "all";
+    refreshExplorer();
+  });
+
   analysisSelect.addEventListener("change", refreshExplorer);
   resetButton.addEventListener("click", resetFilters);
   
@@ -1978,6 +2046,8 @@ document.addEventListener("DOMContentLoaded", function () {
         );
       
       });
+      
+      populateClassificationFilters();
       
       // Check that every observed species has a classification.
       const observedSpecies = getAllSpecies(dataset.posts);
