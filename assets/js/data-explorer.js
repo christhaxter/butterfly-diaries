@@ -95,6 +95,9 @@ document.addEventListener("DOMContentLoaded", function () {
   
   let rankingMeasure = "records";
 
+  let overviewPopupFamily = null;
+  let overviewPopupClose = null;
+
   const svgNS = "http://www.w3.org/2000/svg";
 
   // ----------------------------------------------------------
@@ -2345,6 +2348,448 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // ----------------------------------------------------------
+  // Overview: interactive taxonomic composition
+  // ----------------------------------------------------------
+
+  function drawOverview(filteredSites) {
+
+    chartContainer.replaceChildren();
+    detailsContainer.replaceChildren();
+
+    // Build a set of distinct species remaining after
+    // all the shared filters have been applied.
+    const selectedSpecies = new Set();
+
+    filteredSites.forEach(function (entry) {
+      entry.species.forEach(function (species) {
+        if (species.name) {
+          selectedSpecies.add(species.name);
+        }
+      });
+    });
+
+    // Group distinct species using the classification catalogue.
+    const families = new Map();
+
+    selectedSpecies.forEach(function (name) {
+
+      const classification = speciesClassification.get(
+        normaliseSpeciesName(name)
+      );
+
+      const family = classification && classification.family
+        ? classification.family
+        : "Unclassified";
+
+      const subfamily = classification && classification.sub_family
+        ? classification.sub_family
+        : "Unassigned";
+
+      if (!families.has(family)) {
+        families.set(family, new Map());
+      }
+
+      const subfamilies = families.get(family);
+
+      if (!subfamilies.has(subfamily)) {
+        subfamilies.set(subfamily, []);
+      }
+
+      subfamilies.get(subfamily).push(name);
+
+    });
+
+    if (selectedSpecies.size === 0) {
+
+      const message = document.createElement("p");
+      message.className = "explorer-message";
+      message.textContent =
+        "No species match the current filters.";
+
+      chartContainer.appendChild(message);
+      return;
+    }
+
+    // Restrained palette matching the existing site colours.
+    const colours = [
+      "#718b78",
+      "#b7a477",
+      "#8296a5",
+      "#a17d91",
+      "#9b9b68",
+      "#c18465",
+      "#648f8c",
+      "#8c7ca6",
+      "#a0a0a0",
+      "#6d8295",
+      "#b18b62",
+      "#829b86",
+      "#bd8b8b",
+      "#7c8c65"
+    ];
+
+    // Draw a pie chart and its accompanying legend.
+    function createPieChart(items, heading, onSliceClick) {
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "overview-pie-layout";
+
+      const svg = createSvgElement("svg", {
+        viewBox: "0 0 320 320",
+        role: "img",
+        "aria-label": heading
+      });
+
+      svg.style.width = "100%";
+      svg.style.maxWidth = "340px";
+      svg.style.height = "auto";
+      svg.style.display = "block";
+      svg.style.margin = "0 auto";
+
+      const total = items.reduce(
+        (sum, item) => sum + item.species.length,
+        0
+      );
+
+      const cx = 160;
+      const cy = 160;
+      const radius = 130;
+
+      let currentAngle = -Math.PI / 2;
+
+      items.forEach(function (item, index) {
+
+        const value = item.species.length;
+        const fraction = value / total;
+        const nextAngle = currentAngle + fraction * Math.PI * 2;
+
+        const colour = colours[index % colours.length];
+
+        let segment;
+
+        // A single category needs a circle rather than
+        // an arc whose start and end coordinates coincide.
+        if (items.length === 1) {
+
+          segment = createSvgElement("circle", {
+            cx: cx,
+            cy: cy,
+            r: radius,
+            fill: colour,
+            stroke: "#ffffff",
+            "stroke-width": 2
+          });
+
+        } else {
+
+          const x1 = cx + radius * Math.cos(currentAngle);
+          const y1 = cy + radius * Math.sin(currentAngle);
+          const x2 = cx + radius * Math.cos(nextAngle);
+          const y2 = cy + radius * Math.sin(nextAngle);
+
+          const largeArc = fraction > 0.5 ? 1 : 0;
+
+          const path = [
+            "M", cx, cy,
+            "L", x1, y1,
+            "A", radius, radius, 0, largeArc, 1, x2, y2,
+            "Z"
+          ].join(" ");
+
+          segment = createSvgElement("path", {
+            d: path,
+            fill: colour,
+            stroke: "#ffffff",
+            "stroke-width": 2
+          });
+
+        }
+
+        const percentage = fraction * 100;
+
+        const speciesList = item.species
+          .slice()
+          .sort((a, b) => a.localeCompare(b, "en-GB"));
+
+        const tooltip =
+          item.name + "\n" +
+          value + " species (" +
+          percentage.toFixed(1) + "%)\n\n" +
+          speciesList.join(", ");
+
+        segment.appendChild(
+          createSvgElement("title", {}, tooltip)
+        );
+
+        if (onSliceClick) {
+
+          segment.style.cursor = "pointer";
+
+          segment.addEventListener("click", function () {
+            onSliceClick(item.name);
+          });
+
+        }
+
+        svg.appendChild(segment);
+
+        currentAngle = nextAngle;
+
+      });
+
+      wrapper.appendChild(svg);
+
+      // Legend and species counts.
+      const legend = document.createElement("div");
+      legend.className = "overview-pie-legend";
+
+      items.forEach(function (item, index) {
+
+        const row = document.createElement("div");
+        row.className = "overview-pie-legend-item";
+
+        const swatch = document.createElement("span");
+        swatch.className = "overview-pie-swatch";
+        swatch.style.background =
+          colours[index % colours.length];
+
+        const label = document.createElement("span");
+        label.textContent =
+          item.name + " (" + item.species.length + ")";
+
+        row.appendChild(swatch);
+        row.appendChild(label);
+
+        legend.appendChild(row);
+
+      });
+
+      wrapper.appendChild(legend);
+
+      return wrapper;
+    }
+
+    // Convert a family/sub-family map into chart data.
+    function makePieItems(map) {
+
+      return Array.from(map.entries())
+        .map(function ([name, species]) {
+
+          return {
+            name: name,
+            species: Array.isArray(species)
+              ? species
+              : Array.from(species.values()).flat()
+          };
+
+        })
+        .sort(function (a, b) {
+          return a.name.localeCompare(b.name, "en-GB");
+        });
+
+    }
+
+    // Display a family breakdown in a popup.
+    function showFamilyPopup(family) {
+
+      overviewPopupFamily = family;
+
+      const subfamilies = families.get(family);
+
+      if (!subfamilies) return;
+
+      const overlay = document.createElement("div");
+      overlay.className = "overview-popup-overlay";
+
+      overlay.style.position = "fixed";
+      overlay.style.inset = "0";
+      overlay.style.zIndex = "10000";
+      overlay.style.background = "rgba(25, 30, 25, 0.55)";
+      overlay.style.display = "flex";
+      overlay.style.alignItems = "center";
+      overlay.style.justifyContent = "center";
+      overlay.style.padding = "1rem";
+
+      const panel = document.createElement("div");
+      panel.className = "overview-popup";
+      panel.setAttribute("role", "dialog");
+      panel.setAttribute("aria-modal", "true");
+      panel.setAttribute("aria-label", family + " sub-family breakdown");
+
+      panel.style.background = "#ffffff";
+      panel.style.color = "#343b35";
+      panel.style.width = "min(680px, 100%)";
+      panel.style.maxHeight = "85vh";
+      panel.style.overflowY = "auto";
+      panel.style.padding = "1.5rem";
+      panel.style.borderRadius = "12px";
+      panel.style.boxShadow = "0 8px 35px rgba(0,0,0,0.25)";
+
+      const header = document.createElement("div");
+      header.style.display = "flex";
+      header.style.justifyContent = "space-between";
+      header.style.alignItems = "center";
+      header.style.gap = "1rem";
+
+      const title = document.createElement("h3");
+      title.textContent = family;
+      title.style.margin = "0";
+
+      const closeButton = document.createElement("button");
+      closeButton.type = "button";
+      closeButton.textContent = "Close";
+      closeButton.className = "button button-secondary";
+      closeButton.setAttribute("aria-label", "Close family breakdown");
+
+      function escapePopup(event) {
+        if (event.key === "Escape") {
+          closePopup();
+        }
+      }
+
+      function closePopup() {
+        document.removeEventListener("keydown", escapePopup);
+        overlay.remove();
+        overviewPopupFamily = null;
+        overviewPopupClose = null;
+      }
+
+      closeButton.addEventListener("click", closePopup);
+
+      header.appendChild(title);
+      header.appendChild(closeButton);
+      panel.appendChild(header);
+
+      const count = Array.from(subfamilies.values())
+        .reduce((sum, names) => sum + names.length, 0);
+
+      const summary = document.createElement("p");
+      summary.textContent =
+        count + " distinct species across " +
+        subfamilies.size + " sub-families.";
+
+      panel.appendChild(summary);
+
+      const subfamilyItems = makePieItems(subfamilies);
+
+      panel.appendChild(
+        createPieChart(subfamilyItems, family + " sub-families", null)
+      );
+
+      // Show the species belonging to each sub-family.
+      const speciesDetails = document.createElement("div");
+      speciesDetails.className = "overview-subfamily-details";
+
+      subfamilyItems.forEach(function (item) {
+
+        const section = document.createElement("section");
+
+        const heading = document.createElement("h4");
+        heading.textContent =
+          item.name + " (" + item.species.length + ")";
+
+        const list = document.createElement("p");
+        list.textContent = item.species
+          .slice()
+          .sort((a, b) => a.localeCompare(b, "en-GB"))
+          .join(", ");
+
+        section.appendChild(heading);
+        section.appendChild(list);
+        speciesDetails.appendChild(section);
+
+      });
+
+      panel.appendChild(speciesDetails);
+      overlay.appendChild(panel);
+
+      overlay.addEventListener("click", function (event) {
+        if (event.target === overlay) {
+          closePopup();
+        }
+      });
+
+      overviewPopupClose = closePopup;
+      document.addEventListener("keydown", escapePopup);
+
+      chartContainer.appendChild(overlay);
+
+      closeButton.focus();
+
+    }
+
+    // If a family is selected in the shared filter,
+    // show its sub-family composition directly.
+    const selectedFamily = familySelect.value;
+
+    if (selectedFamily !== "all") {
+
+      const subfamilies = families.get(selectedFamily);
+
+      const heading = document.createElement("h3");
+      heading.textContent =
+        "Sub-family composition: " + selectedFamily;
+
+      chartContainer.appendChild(heading);
+
+      if (!subfamilies || subfamilies.size === 0) {
+
+        const message = document.createElement("p");
+        message.textContent =
+          "No sub-family classifications are available for this selection.";
+
+        chartContainer.appendChild(message);
+        return;
+      }
+
+      const items = makePieItems(subfamilies);
+
+      chartContainer.appendChild(
+        createPieChart(items, "Sub-families within " + selectedFamily, null)
+      );
+
+      return;
+    }
+
+    // Otherwise, show the overall family composition.
+    const heading = document.createElement("h3");
+    heading.textContent = "Species by family";
+
+    chartContainer.appendChild(heading);
+
+    const familyItems = makePieItems(families);
+
+    chartContainer.appendChild(
+      createPieChart(
+        familyItems,
+        "Species by family",
+        showFamilyPopup
+      )
+    );
+
+    const note = document.createElement("p");
+    note.style.marginTop = "1rem";
+    note.style.fontSize = "0.85rem";
+    note.style.color = "#626a62";
+    note.textContent =
+      "Each species is counted once, regardless of how many records " +
+      "it has. Select a family segment to see its sub-family breakdown.";
+
+    detailsContainer.appendChild(note);
+
+    // Keep an open popup synchronised with the current filters.
+    if (
+      overviewPopupFamily &&
+      families.has(overviewPopupFamily)
+    ) {
+      showFamilyPopup(overviewPopupFamily);
+    } else {
+      overviewPopupFamily = null;
+    }
+
+  }
+  
+  // ----------------------------------------------------------
   // Update analysis information
   // ----------------------------------------------------------
 
@@ -2357,6 +2802,13 @@ document.addEventListener("DOMContentLoaded", function () {
     analysisTitle.textContent = analysis.title;
     analysisDescription.textContent = analysis.description;
 
+    if (selectedAnalysis === "overview") {
+
+      drawOverview(filteredSites);
+      return;
+
+    }
+    
     if (selectedAnalysis === "species") {
 
       drawSpeciesRanking(filteredSites);
@@ -2437,6 +2889,13 @@ document.addEventListener("DOMContentLoaded", function () {
     subfamilySelect.value = "all";
   
     reconcileFilters(null);
+
+    if (overviewPopupClose) {
+      overviewPopupClose();
+    } else {
+      overviewPopupFamily = null;
+    }
+
     refreshExplorer();
   
   }
@@ -2488,8 +2947,14 @@ document.addEventListener("DOMContentLoaded", function () {
   // ----------------------------------------------------------
   
   function applyFilterChange(anchor) {
+
+    if (overviewPopupClose) {
+      overviewPopupClose();
+    }
+
     reconcileFilters(anchor);
     refreshExplorer();
+
   }
   
   // Dates: retain both date values and adapt the other filters.
@@ -2534,7 +2999,15 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   
   // Analysis selector.
-  analysisSelect.addEventListener("change", refreshExplorer);
+  analysisSelect.addEventListener("change", function () {
+
+    if (overviewPopupClose) {
+      overviewPopupClose();
+    }
+
+    refreshExplorer();
+
+  });
   
   resetButton.addEventListener("click", resetFilters);
 
