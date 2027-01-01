@@ -2441,7 +2441,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       svg.style.width = "100%";
-      svg.style.maxWidth = "340px";
+      svg.style.maxWidth = onSliceClick ? "460px" : "340px";
       svg.style.height = "auto";
       svg.style.display = "block";
       svg.style.margin = "0 auto";
