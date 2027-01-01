@@ -178,7 +178,9 @@ description: Butterfly field trips, natural history observations and photography
     </article>
   {% endfor %}
 
-  <p><a href="{{ '/journal/' | relative_url }}">All field trips →</a></p>
+  <p class="home-latest-link">
+    <a href="{{ '/journal/' | relative_url }}">All field trips →</a>
+  </p>
 </section>
 
 <section class="home-news">
@@ -215,9 +217,15 @@ description: Butterfly field trips, natural history observations and photography
       </p>
     </div>
 
-    <div class="home-news-accent" aria-hidden="true">
-      <span>2027</span>
-      <span>NEW KIT</span>
+    <div class="home-news-image">
+      <img
+        src="{{ '/assets/images/z70_news.jpg' | relative_url }}"
+        alt="Nikon Z70 camera and lens">
+    
+      <div class="home-news-accent" aria-hidden="true">
+        <span>2027</span>
+        <span>NEW KIT</span>
+      </div>
     </div>
 
   </article>
