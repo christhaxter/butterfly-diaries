@@ -98,11 +98,3 @@
   }
 
 }
-
-@media (max-width: 420px) {
-
-  .home-statistics-grid {
-    grid-template-columns: 1fr;
-  }
-
-}
