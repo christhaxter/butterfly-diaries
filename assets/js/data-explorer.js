@@ -2134,7 +2134,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const pathData = points.map(function (point, index) {
   
           return (index === 0 ? "M" : "L") +
-            xPosition(point.plotDay) + " " +
+            (xPosition(point.plotDay) + (point.jitterOffset || 0)) + " " +
             yPosition(point.value);
   
         }).join(" ");
