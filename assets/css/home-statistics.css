@@ -98,3 +98,18 @@
   }
 
 }
+
+.featured-encounters-link {
+  margin: 1.25rem 0 0;
+  text-align: right;
+}
+
+.featured-encounters-link a {
+  color: #526b57;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.featured-encounters-link a:hover {
+  text-decoration: underline;
+}
