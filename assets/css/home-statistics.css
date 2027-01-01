@@ -1,0 +1,108 @@
+/* Homepage: At a glance */
+
+.home-statistics {
+  margin: 3rem 0;
+  padding: 2rem 0;
+  border-top: 1px solid #dce4dc;
+  border-bottom: 1px solid #dce4dc;
+}
+
+.home-statistics-heading {
+  margin-bottom: 1.5rem;
+}
+
+.home-statistics-heading h2 {
+  margin-bottom: 0.35rem;
+}
+
+.home-statistics-heading p {
+  margin: 0;
+  color: #687468;
+}
+
+.home-statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.home-statistic-card {
+  min-width: 0;
+  padding: 1.25rem;
+  background: #f5f7f4;
+  border: 1px solid #e2e8e1;
+  border-radius: 8px;
+}
+
+.home-statistic-label {
+  display: block;
+  margin-bottom: 0.65rem;
+  color: #59675b;
+  font-size: 0.9rem;
+}
+
+.home-statistic-value {
+  display: block;
+  color: #344d3b;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.home-statistic-footnote {
+  display: block;
+  margin-top: 0.4rem;
+  color: #748074;
+  font-size: 0.75rem;
+}
+
+.home-species-breakdown {
+  margin-top: 0.85rem;
+  font-size: 0.85rem;
+}
+
+.home-species-breakdown summary {
+  color: #526b57;
+  cursor: pointer;
+}
+
+.home-species-breakdown ul {
+  margin: 0.65rem 0 0;
+  padding-left: 1.2rem;
+  color: #59675b;
+}
+
+.home-species-breakdown li {
+  margin: 0.25rem 0;
+}
+
+.home-statistics-link {
+  margin: 1.25rem 0 0;
+  text-align: right;
+}
+
+.home-statistics-link a {
+  color: #526b57;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.home-statistics-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+
+  .home-statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 420px) {
+
+  .home-statistics-grid {
+    grid-template-columns: 1fr;
+  }
+
+}

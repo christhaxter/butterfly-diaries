@@ -4,6 +4,8 @@ title: Home
 description: Butterfly field trips, natural history observations and photography from Butterfly Diaries.
 ---
 
+<link rel="stylesheet" href="{{ '/assets/css/home-statistics.css' | relative_url }}">
+
 <section class="home-intro">
   <h1>Butterfly Diaries</h1>
   <p class="home-lead">Field notes, photographs and encounters</p>
@@ -27,6 +29,54 @@ description: Butterfly field trips, natural history observations and photography
     &nbsp; · &nbsp;
     <a href="{{ '/gallery/' | relative_url }}">View the Gallery →</a>
   </p>
+</section>
+
+<section class="home-statistics"
+         id="home-statistics"
+         data-source-url="{{ '/assets/data/butterfly-diaries-data.json' | relative_url }}"
+         aria-labelledby="home-statistics-heading">
+
+  <div class="home-statistics-heading">
+    <h2 id="home-statistics-heading">At a glance</h2>
+    <p>A snapshot of the butterfly records collected so far.</p>
+  </div>
+
+  <div class="home-statistics-grid">
+
+    <div class="home-statistic-card">
+      <span class="home-statistic-label">Species recorded</span>
+      <strong class="home-statistic-value" id="home-stat-species">—</strong>
+      <small class="home-statistic-footnote">
+        UK butterflies shown in brackets
+      </small>
+
+      <details class="home-species-breakdown">
+        <summary>Species breakdown</summary>
+        <ul id="home-stat-species-breakdown"></ul>
+      </details>
+    </div>
+
+    <div class="home-statistic-card">
+      <span class="home-statistic-label">Species records</span>
+      <strong class="home-statistic-value" id="home-stat-records">—</strong>
+    </div>
+
+    <div class="home-statistic-card">
+      <span class="home-statistic-label">Individuals counted</span>
+      <strong class="home-statistic-value" id="home-stat-individuals">—</strong>
+    </div>
+
+    <div class="home-statistic-card">
+      <span class="home-statistic-label">Sites visited</span>
+      <strong class="home-statistic-value" id="home-stat-sites">—</strong>
+    </div>
+
+  </div>
+
+  <p class="home-statistics-link">
+    <a href="{{ '/stats/' | relative_url }}">Explore the data →</a>
+  </p>
+
 </section>
 
 <section class="featured-encounters">
@@ -95,3 +145,5 @@ description: Butterfly field trips, natural history observations and photography
 
   <p><a href="{{ '/journal/' | relative_url }}">All field trips →</a></p>
 </section>
+
+<script src="{{ '/assets/js/home-statistics.js' | relative_url }}" defer></script>
