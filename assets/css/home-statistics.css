@@ -242,3 +242,142 @@
   padding-top: 2rem;
   border-top: 1px solid #dce4dc;
 }
+
+/* Homepage: News and updates */
+
+.home-news {
+  margin: 3rem 0 2rem;
+  padding: 2rem;
+  background: #f5f7f4;
+  border: 1px solid #e2e8e1;
+  border-radius: 10px;
+}
+
+.home-news-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #dce4dc;
+}
+
+.home-news-eyebrow {
+  margin: 0 0 0.4rem;
+  color: #718a74;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.home-news-heading h2 {
+  margin: 0;
+  color: #344d3b;
+}
+
+.home-news-date {
+  color: #748074;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.home-news-feature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.home-news-content {
+  max-width: 760px;
+}
+
+.home-news-content h3 {
+  margin: 0 0 0.85rem;
+  color: #344d3b;
+  font-size: 1.3rem;
+}
+
+.home-news-content p {
+  margin: 0 0 0.8rem;
+  color: #59675b;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.home-news-content p:last-child {
+  margin-bottom: 0;
+}
+
+.home-news-accent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  border: 1px solid #cbd8ca;
+  border-radius: 50%;
+  color: #526b57;
+  transform: rotate(8deg);
+}
+
+.home-news-accent span:first-child {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.home-news-accent span:last-child {
+  margin-top: 0.2rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 600px) {
+
+  .home-news {
+    padding: 1.25rem;
+  }
+
+  .home-news-feature {
+    gap: 1rem;
+  }
+
+  .home-news-accent {
+    width: 82px;
+    height: 82px;
+  }
+
+  .home-news-accent span:first-child {
+    font-size: 1.3rem;
+  }
+
+  .home-news-accent span:last-child {
+    font-size: 0.52rem;
+  }
+
+  .home-news-content h3 {
+    font-size: 1.1rem;
+  }
+
+  .home-news-content p {
+    font-size: 0.88rem;
+  }
+
+}
+
+@media (max-width: 420px) {
+
+  .home-news-feature {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .home-news-accent {
+    align-self: flex-end;
+  }
+
+}

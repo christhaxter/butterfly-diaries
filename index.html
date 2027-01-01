@@ -65,6 +65,43 @@ description: Butterfly field trips, natural history observations and photography
   
 </section>
 
+<section class="home-explore">
+
+  <div class="home-explore-heading">
+    <h2>Explore Butterfly Diaries</h2>
+    <p>Discover the butterflies, places and experiences behind the records.</p>
+  </div>
+
+  <div class="home-explore-grid">
+
+    <a class="home-explore-card"
+       href="{{ '/journal/' | relative_url }}">
+      <h3>Journal <span aria-hidden="true">→</span></h3>
+      <p>Read field trips, wildlife encounters and observations.</p>
+    </a>
+
+    <a class="home-explore-card"
+       href="{{ '/species/' | relative_url }}">
+      <h3>Species <span aria-hidden="true">→</span></h3>
+      <p>Browse butterfly species and discover their records.</p>
+    </a>
+
+    <a class="home-explore-card"
+       href="{{ '/map/' | relative_url }}">
+      <h3>Map <span aria-hidden="true">→</span></h3>
+      <p>Explore butterfly sightings and locations on the map.</p>
+    </a>
+
+    <a class="home-explore-card"
+       href="{{ '/places/' | relative_url }}">
+      <h3>Places <span aria-hidden="true">→</span></h3>
+      <p>Discover the sites and destinations visited.</p>
+    </a>
+
+  </div>
+
+</section>
+
 <section class="home-statistics"
          id="home-statistics"
          data-source-url="{{ '/assets/data/butterfly-diaries-data.json' | relative_url }}"
@@ -113,43 +150,6 @@ description: Butterfly field trips, natural history observations and photography
 
 </section>
 
-<section class="home-explore">
-
-  <div class="home-explore-heading">
-    <h2>Explore Butterfly Diaries</h2>
-    <p>Discover the butterflies, places and experiences behind the records.</p>
-  </div>
-
-  <div class="home-explore-grid">
-
-    <a class="home-explore-card"
-       href="{{ '/journal/' | relative_url }}">
-      <h3>Journal <span aria-hidden="true">→</span></h3>
-      <p>Read field trips, wildlife encounters and observations.</p>
-    </a>
-
-    <a class="home-explore-card"
-       href="{{ '/species/' | relative_url }}">
-      <h3>Species <span aria-hidden="true">→</span></h3>
-      <p>Browse butterfly species and discover their records.</p>
-    </a>
-
-    <a class="home-explore-card"
-       href="{{ '/map/' | relative_url }}">
-      <h3>Map <span aria-hidden="true">→</span></h3>
-      <p>Explore butterfly sightings and locations on the map.</p>
-    </a>
-
-    <a class="home-explore-card"
-       href="{{ '/places/' | relative_url }}">
-      <h3>Places <span aria-hidden="true">→</span></h3>
-      <p>Discover the sites and destinations visited.</p>
-    </a>
-
-  </div>
-
-</section>
-
 <section class="home-latest">
   <h2>Latest field trips</h2>
 
@@ -179,6 +179,49 @@ description: Butterfly field trips, natural history observations and photography
   {% endfor %}
 
   <p><a href="{{ '/journal/' | relative_url }}">All field trips →</a></p>
+</section>
+
+<section class="home-news">
+
+  <div class="home-news-heading">
+    <div>
+      <p class="home-news-eyebrow">FROM THE FIELD</p>
+      <h2>News & updates</h2>
+    </div>
+    <span class="home-news-date">January 2027</span>
+  </div>
+
+  <article class="home-news-feature">
+
+    <div class="home-news-content">
+      <h3>A little update to the field kit</h3>
+
+      <p>
+        There's some new equipment joining me on my travels this year.
+        I've recently upgraded my camera to the Nikon Z70, alongside
+        a NIKKOR Z 100–400mm zoom lens and a 105mm macro lens.
+      </p>
+
+      <p>
+        I'm looking forward to exploring what these additions can
+        bring to future trips — from wildlife and butterflies at
+        a distance to the intricate details of insects and other
+        creatures up close. 
+      </p>
+      
+      <p>
+        I've already given the kit a bit of a test run, particularly for
+        birds, and will report back with a separate post soon.
+      </p>
+    </div>
+
+    <div class="home-news-accent" aria-hidden="true">
+      <span>2027</span>
+      <span>NEW KIT</span>
+    </div>
+
+  </article>
+
 </section>
 
 <script src="{{ '/assets/js/home-statistics.js' | relative_url }}" defer></script>
