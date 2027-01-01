@@ -1899,6 +1899,7 @@ document.addEventListener("DOMContentLoaded", function () {
       series.points.forEach(function (point) {
     
         // Daily zeroes are not displayed as markers.
+        if (point.value === 0) return;
         if (resolution === "daily" && !point.actual) return;
     
         const key = point.plotDay + "|" + point.value;
