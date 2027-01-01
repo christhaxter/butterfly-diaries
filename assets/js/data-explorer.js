@@ -1886,6 +1886,70 @@ document.addEventListener("DOMContentLoaded", function () {
       );
       return;
     }
+    
+    // --------------------------------------------------------
+    // Separate overlapping points using ordered horizontal jitter.
+    // Only markers move; the underlying dates and values do not.
+    // --------------------------------------------------------
+    
+    const overlappingPoints = new Map();
+    
+    plottedSeries.forEach(function (series) {
+    
+      series.points.forEach(function (point) {
+    
+        // Daily zeroes are not displayed as markers.
+        if (resolution === "daily" && !point.actual) return;
+    
+        const key = point.plotDay + "|" + point.value;
+    
+        if (!overlappingPoints.has(key)) {
+          overlappingPoints.set(key, []);
+        }
+    
+        overlappingPoints.get(key).push({
+          species: series.species,
+          year: series.year,
+          point: point
+        });
+    
+      });
+    
+    });
+    
+    const jitterSpacing = {
+      daily: 1.5,
+      weekly: 3,
+      monthly: 5
+    };
+    
+    overlappingPoints.forEach(function (group) {
+    
+      if (group.length < 2) return;
+    
+      // Preserve the selected species order, then year order.
+      group.sort(function (a, b) {
+    
+        const speciesDifference =
+          plottedSpecies.indexOf(a.species) -
+          plottedSpecies.indexOf(b.species);
+    
+        if (speciesDifference !== 0) return speciesDifference;
+    
+        return selectedYears.indexOf(a.year) -
+          selectedYears.indexOf(b.year);
+    
+      });
+    
+      group.forEach(function (item, index) {
+    
+        item.point.jitterOffset =
+          (index - (group.length - 1) / 2) *
+          jitterSpacing[resolution];
+    
+      });
+    
+    });
   
     // --------------------------------------------------------
     // Y-axis scaling
@@ -2096,7 +2160,7 @@ document.addEventListener("DOMContentLoaded", function () {
         ) return;
   
         const circle = createSvgElement("circle", {
-          cx: xPosition(point.plotDay),
+          cx: xPosition(point.plotDay) + (point.jitterOffset || 0),
           cy: yPosition(point.value),
           r: 4,
           fill: colour,
