@@ -314,24 +314,24 @@
 
 .home-news-image {
   position: relative;
-  flex-shrink: 0;
-  width: 145px;
-  height: 110px;
-  margin-right: 25px;
+  flex: 0 0 170px;
+  width: 170px;
+  height: 128px;
+  margin-right: 20px;
 }
 
-.home-news-image {
-  position: relative;
-  flex-shrink: 0;
-  width: 200px;
-  height: 150px;
-  margin-right: 25px;
+.home-news-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
 .home-news-accent {
   position: absolute;
-  top: -22px;
-  right: -25px;
+  top: -18px;
+  right: -18px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -370,9 +370,10 @@
   }
 
   .home-news-image {
-    width: 155px;
-    height: 116px;
-    margin-right: 20px;
+    flex: 0 0 135px;
+    width: 135px;
+    height: 102px;
+    margin-right: 18px;
   }
 
   .home-news-accent {
