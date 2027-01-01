@@ -544,6 +544,8 @@ document.addEventListener("DOMContentLoaded", function () {
   
   function updateCheckboxAvailability(container, availableValues) {
   
+    const isSpeciesFilter = container === speciesContainer;
+  
     container.querySelectorAll("input[type='checkbox']").forEach(
       function (checkbox) {
   
@@ -553,15 +555,29 @@ document.addEventListener("DOMContentLoaded", function () {
           !availableValues.has(checkbox.value) &&
           !checkbox.checked;
   
-        checkbox.disabled = unavailable;
-  
         const wrapper = checkbox.closest(".species-checkbox-option");
   
-        if (wrapper) {
-          wrapper.classList.toggle(
-            "filter-option-unavailable",
-            unavailable
-          );
+        if (isSpeciesFilter) {
+  
+          // Hide unavailable species.
+          if (wrapper) {
+            wrapper.hidden = unavailable;
+          }
+  
+          checkbox.disabled = false;
+  
+        } else {
+  
+          // Keep unavailable years visible but disabled.
+          checkbox.disabled = unavailable;
+  
+          if (wrapper) {
+            wrapper.classList.toggle(
+              "filter-option-unavailable",
+              unavailable
+            );
+          }
+  
         }
   
       }
