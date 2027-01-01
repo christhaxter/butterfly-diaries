@@ -300,16 +300,14 @@
 }
 
 .home-news-feature {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
+  position: relative;
+  display: block;
 }
 
 .home-news-content {
+  width: calc(100% - 220px);
   max-width: 760px;
 }
-
 .home-news-content h3 {
   margin: 0 0 0.85rem;
   color: #344d3b;
@@ -330,11 +328,13 @@
 /* Photograph with overlapping new-kit badge */
 
 .home-news-image {
-  position: relative;
-  flex: 0 0 170px;
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
   width: 170px;
   height: 128px;
-  margin-right: 20px;
+  margin: 0;
 }
 
 .home-news-image img {
@@ -425,6 +425,7 @@
   }
 
   .home-news-content {
+    width: auto;
     max-width: none;
   }
 
@@ -441,6 +442,10 @@
   }
 
   .home-news-image {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
     flex: 0 0 125px;
     width: 125px;
     height: 94px;
