@@ -1,0 +1,86 @@
+no,species_name,scientific_name,category,uk_status,seen_uk,seen_non_uk,family,sub_family
+1,Adonis blue,Polyommatus bellargus,butterfly,UK,yes,no,Lycaenidae,Polyommatinae
+2,African grass blue,Zizeeria knysna,butterfly,non-UK,no,yes,Lycaenidae,Polyommatinae
+3,Beet webworm moth,Spoladea recurvalis,moth,non-UK,no,yes,Crambidae,Spilomelinae
+4,Black hairstreak,Satyrium pruni,butterfly,UK,yes,no,Lycaenidae,Theclinae
+5,Brimstone,Gonepteryx rhamni,butterfly,UK,yes,yes,Pieridae,Coliadinae
+6,Brimstone/female cleopatra,Gonepteryx spp,butterfly,non-UK,no,yes,Pieridae,Coliadinae
+7,Brown argus,Aricia agestis,butterfly,UK,yes,no,Lycaenidae,Polyommatinae
+8,Brown hairstreak,Thecla betulae,butterfly,UK,yes,no,Lycaenidae,Theclinae
+9,Buff-tip [caterpillar],Phalera bucephala,moth,UK,yes,no,Notodontidae,Phalerinae
+10,Burnet companion,Euclidia glyphica,moth,UK,yes,no,Erebidae,Erebinae
+11,Cardinal,Argynnis pandora,butterfly,non-UK,no,yes,Nymphalidae,Heliconiinae
+12,Chalk hill blue,Polyommatus coridon,butterfly,UK,yes,no,Lycaenidae,Polyommatinae
+13,Cinnabar,Tyria jacobaeae,moth,UK,yes,no,Erebidae,Arctiinae
+14,Cleopatra,Gonepteryx cleopatra,butterfly,non-UK,no,yes,Pieridae,Coliadinae
+15,Clouded yellow,Colias croceus,butterfly,UK,yes,no,Pieridae,Coliadinae
+16,Comma,Polygonia c-album,butterfly,UK,yes,no,Nymphalidae,Nymphalinae
+17,Common blue,Polyommatus icarus,butterfly,UK,yes,no,Lycaenidae,Polyommatinae
+18,Common heath,Ematurga atomaria,moth,UK,yes,no,Geometridae,Ennominae
+19,Dark green fritillary,Argynnis aglaja,butterfly,UK,yes,no,Nymphalidae,Heliconiinae
+20,Dingy skipper,Erynnis tages,butterfly,UK,yes,no,Hesperiidae,Pyrginae
+21,Duke of Burgundy,Hamearis lucina,butterfly,UK,yes,no,Riodinidae,Nemeobiinae
+22,Essex skipper,Thymelicus lineola,butterfly,UK,yes,no,Hesperiidae,Hesperiinae
+23,Garden tiger moth,Arctia caja,moth,UK,yes,no,Erebidae,Arctiinae
+24,Gatekeeper,Pyronia tithonus,butterfly,UK,yes,no,Nymphalidae,Satyrinae
+25,Grayling,Hipparchia semele,butterfly,UK,yes,no,Nymphalidae,Satyrinae
+26,Green-veined white,Pieris napi,butterfly,UK,yes,no,Pieridae,Pierinae
+27,Grizzled skipper,Pyrgus malvae,butterfly,UK,yes,no,Hesperiidae,Pyrginae
+28,Heath fritillary,Melitaea athalia,butterfly,UK,yes,no,Nymphalidae,Nymphalinae
+29,Holly blue,Celastrina argiolus,butterfly,UK,yes,no,Lycaenidae,Polyommatinae
+30,Hummingbird hawkmoth,Macroglossum stellatarum,moth,UK,yes,yes,Sphingidae,Macroglossinae
+31,Jersey tiger,Euplagia quadripunctaria,moth,UK,yes,no,Erebidae,Arctiinae
+32,Lang's short-tailed blue,Leptotes pirithous,butterfly,non-UK,no,yes,Lycaenidae,Polyommatinae
+33,Large heath,Coenonympha tullia,butterfly,UK,yes,no,Nymphalidae,Satyrinae
+34,Large skipper,Ochlodes sylvanus,butterfly,UK,yes,no,Hesperiidae,Hesperiinae
+35,Large white,Pieris brassicae,butterfly,UK,yes,yes,Pieridae,Pierinae
+36,Latticed heath,Chiasmia clathrata,moth,UK,yes,no,Geometridae,Ennominae
+37,Long-tailed blue,Lampides boeticus,butterfly,UK,no,yes,Lycaenidae,Polyommatinae
+38,Marbled white,Melanargia galathea,butterfly,UK,yes,no,Nymphalidae,Satyrinae
+39,Meadow brown,Maniola jurtina,butterfly,UK,yes,no,Nymphalidae,Satyrinae
+40,Northern brown argus,Aricia artaxerxes,butterfly,UK,yes,no,Lycaenidae,Polyommatinae
+41,Orange tip,Anthocharis cardamines,butterfly,UK,yes,no,Pieridae,Pierinae
+42,Painted lady,Vanessa cardui,butterfly,UK,yes,yes,Nymphalidae,Nymphalinae
+43,Peacock,Aglais io,butterfly,UK,yes,yes,Nymphalidae,Nymphalinae
+44,Purple emperor,Apatura iris,butterfly,UK,yes,no,Nymphalidae,Apaturinae
+45,Purple hairstreak,Favonius quercus,butterfly,UK,yes,no,Lycaenidae,Theclinae
+46,Queen of Spain fritillary,Issoria lathonia,butterfly,UK,yes,no,Nymphalidae,Heliconiinae
+47,Red admiral,Vanessa atalanta,butterfly,UK,yes,yes,Nymphalidae,Nymphalinae
+48,Ringlet,Aphantopus hyperantus,butterfly,UK,yes,no,Nymphalidae,Satyrinae
+49,Silver-spotted skipper,Hesperia comma,butterfly,UK,yes,no,Hesperiidae,Hesperiinae
+50,Silver-studded blue,Plebejus argus,butterfly,UK,yes,no,Lycaenidae,Polyommatinae
+51,Silver-washed fritillary,Argynnis paphia,butterfly,UK,yes,no,Nymphalidae,Heliconiinae
+52,Silver-Y,Autographa gamma,moth,UK,yes,no,Noctuidae,Plusiinae
+53,Six-spot burnet,Zygaena filipendulae,moth,UK,yes,no,Zygaenidae,Zygaeninae
+54,Small blue,Cupido minimus,butterfly,UK,yes,no,Lycaenidae,Polyommatinae
+55,Small copper,Lycaena phlaeas,butterfly,UK,yes,no,Lycaenidae,Lycaeninae
+56,Small heath,Coenonympha pamphilus,butterfly,UK,yes,no,Nymphalidae,Satyrinae
+57,Small skipper,Thymelicus sylvestris,butterfly,UK,yes,no,Hesperiidae,Hesperiinae
+58,Small tortoiseshell,Aglais urticae,butterfly,UK,yes,no,Nymphalidae,Nymphalinae
+59,Small white,Pieris rapae,butterfly,UK,yes,yes,Pieridae,Pierinae
+60,Southern small white,Pieris mannii,butterfly,non-UK,no,yes,Pieridae,Pierinae
+61,Speckled wood,Pararge aegeria,butterfly,UK,yes,no,Nymphalidae,Satyrinae
+62,Swallowtail,Papilio machaon,butterfly,UK,yes,yes,Papilionidae,Papilioninae
+63,Tree grayling,Hipparchia statilinus,butterfly,non-UK,no,yes,Nymphalidae,Satyrinae
+64,Two-tailed pasha,Charaxes jasius,butterfly,non-UK,no,yes,Nymphalidae,Charaxinae
+65,Vapourer moth,Orgyia antiqua,moth,UK,yes,no,Erebidae,Lymantriinae
+66,Wall brown,Lasiommata megera,butterfly,UK,yes,yes,Nymphalidae,Satyrinae
+67,Western bath white,Pontia daplidice,butterfly,non-UK,no,yes,Pieridae,Pierinae
+68,White-letter hairstreak,Satyrium w-album,butterfly,UK,yes,no,Lycaenidae,Theclinae
+69,White admiral,Limenitis camilla,butterfly,UK,yes,no,Nymphalidae,Limenitidinae
+70,Wood white,Leptidea sinapis,butterfly,UK,yes,no,Pieridae,Dismorphiinae
+71,Lulworth skipper,Thymelicus acteon,butterfly,UK,no,no,Hesperiidae,Hesperiinae
+72,Chequered skipper,Carterocephalus palaemon,butterfly,UK,no,no,Hesperiidae,Heteropterinae
+73,Pearl-bordered fritillary,Boloria euphrosyne,butterfly,UK,no,no,Nymphalidae,Heliconiinae
+74,Small pearl-bordered fritillary,Boloria selene,butterfly,UK,no,no,Nymphalidae,Heliconiinae
+75,Glanville fritillary,Melitaea cinxia,butterfly,UK,no,no,Nymphalidae,Nymphalinae
+76,Marsh fritillary,Euphydryas aurinia,butterfly,UK,no,no,Nymphalidae,Nymphalinae
+77,High brown fritillary,Argynnis adippe,butterfly,UK,no,no,Nymphalidae,Heliconiinae
+78,Large blue,Phengaris arion,butterfly,UK,no,no,Lycaenidae,Polyommatinae
+79,Cryptic wood white,Leptidea juvernica,butterfly,UK,no,no,Pieridae,Dismorphiinae
+80,Mountain ringlet,Erebia epiphron,butterfly,UK,no,no,Nymphalidae,Satyrinae
+81,Scotch argus,Erebia aethiops,butterfly,UK,no,no,Nymphalidae,Satyrinae
+82,Large tortoiseshell,Nymphalis polychloros,butterfly,UK,no,no,Nymphalidae,Nymphalinae
+83,Green hairstreak,Callophrys rubi,butterfly,UK,yes,no,Lycaenidae,Theclinae
+84,Camberwell beauty,Nymphalis antiopa,butterfly,non-UK,no,no,Nymphalidae,Nymphalinae
+85,Apollo,Parnassius apollo,butterfly,non-UK,no,no,Papilionidae,Parnassiinae
