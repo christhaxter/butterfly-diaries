@@ -1015,10 +1015,26 @@ document.addEventListener("DOMContentLoaded", function () {
     const selectedSpecies = Array.from(
       speciesContainer.querySelectorAll("input[type='checkbox']:checked")
     ).map(checkbox => checkbox.value);
-  
-    if (selectedSpecies.length === 0) {
+    
+    const hasClassificationFilter =
+      categorySelect.value !== "all" ||
+      geographySelect.value !== "all" ||
+      familySelect.value !== "all" ||
+      subfamilySelect.value !== "all";
+    
+    const speciesToPlot = selectedSpecies.length > 0
+      ? selectedSpecies
+      : hasClassificationFilter
+        ? Array.from(new Set(
+            filteredSites.flatMap(entry =>
+              entry.species.map(species => species.name)
+            )
+          ))
+        : [];
+    
+    if (speciesToPlot.length === 0) {
       showSeasonalMessage(
-        "Select one or more species using the shared Species filter to display seasonal trends."
+        "Select one or more species, or apply a species classification filter, to display seasonal trends."
       );
       return;
     }
@@ -1057,7 +1073,7 @@ document.addEventListener("DOMContentLoaded", function () {
   
       entry.species.forEach(function (species) {
   
-        if (!selectedSpecies.includes(species.name)) return;
+        if (!speciesToPlot.includes(species.name)) return;
   
         availableSpecies.add(species.name);
   
@@ -1102,7 +1118,7 @@ document.addEventListener("DOMContentLoaded", function () {
   
     });
   
-    const plottedSpecies = selectedSpecies.filter(function (species) {
+    const plottedSpecies = speciesToPlot.filter(function (species) {
       return availableSpecies.has(species);
     });
   
