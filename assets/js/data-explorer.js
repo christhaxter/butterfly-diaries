@@ -543,14 +543,12 @@ document.addEventListener("DOMContentLoaded", function () {
   // ----------------------------------------------------------
   
   function updateCheckboxAvailability(container, availableValues) {
-  
-    const isSpeciesFilter = container === speciesContainer;
+
+    const isSpeciesFilter = container.id === "filter-species";
   
     container.querySelectorAll("input[type='checkbox']").forEach(
       function (checkbox) {
   
-        // Retain a selected option even if the date range makes
-        // it temporarily impossible to find matching records.
         const unavailable =
           !availableValues.has(checkbox.value) &&
           !checkbox.checked;
@@ -559,12 +557,12 @@ document.addEventListener("DOMContentLoaded", function () {
   
         if (isSpeciesFilter) {
   
-          // Hide unavailable species.
+          // Hide unavailable species and prevent selection.
           if (wrapper) {
-            wrapper.hidden = unavailable;
+            wrapper.style.display = unavailable ? "none" : "";
           }
   
-          checkbox.disabled = false;
+          checkbox.disabled = unavailable;
   
         } else {
   
