@@ -320,12 +320,12 @@
   margin-right: 25px;
 }
 
-.home-news-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 8px;
+.home-news-image {
+  position: relative;
+  flex-shrink: 0;
+  width: 200px;
+  height: 150px;
+  margin-right: 25px;
 }
 
 .home-news-accent {
@@ -370,8 +370,8 @@
   }
 
   .home-news-image {
-    width: 120px;
-    height: 90px;
+    width: 155px;
+    height: 116px;
     margin-right: 20px;
   }
 
