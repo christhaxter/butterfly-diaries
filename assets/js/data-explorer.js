@@ -190,55 +190,8 @@ document.addEventListener("DOMContentLoaded", function () {
   // ----------------------------------------------------------
 
   function populateClassificationFilters() {
-
-    const catalogue = dataset.species_catalogue || [];
-
-    // Populate Family
-    const families = [...new Set(
-      catalogue.map(item => item.family).filter(Boolean)
-    )].sort();
-
-    families.forEach(function (family) {
-      const option = document.createElement("option");
-      option.value = family;
-      option.textContent = family;
-      familySelect.appendChild(option);
-    });
-
-    // Populate Sub-family
-    updateSubfamilyOptions();
-
-  }
-
-  function updateSubfamilyOptions() {
-
-    const catalogue = dataset.species_catalogue || [];
-    const selectedFamily = familySelect.value;
-
-    const subfamilies = [...new Set(
-      catalogue
-        .filter(item =>
-          selectedFamily === "all" ||
-          item.family === selectedFamily
-        )
-        .map(item => item.sub_family)
-        .filter(Boolean)
-    )].sort();
-
-    subfamilySelect.replaceChildren();
-
-    const allOption = document.createElement("option");
-    allOption.value = "all";
-    allOption.textContent = "All sub-families";
-    subfamilySelect.appendChild(allOption);
-
-    subfamilies.forEach(function (subfamily) {
-      const option = document.createElement("option");
-      option.value = subfamily;
-      option.textContent = subfamily;
-      subfamilySelect.appendChild(option);
-    });
-
+    familySelect.value = "all";
+    subfamilySelect.value = "all";
   }
   
   // ----------------------------------------------------------
@@ -323,31 +276,41 @@ document.addEventListener("DOMContentLoaded", function () {
   // ----------------------------------------------------------
   // Apply shared filters
   // ----------------------------------------------------------
-
-  function getFilteredSites() {
+  
+  function getFilteredSites(excludeDimension) {
   
     const startDate = startDateInput.value;
     const endDate = endDateInput.value;
   
-    const selectedSpecies = Array.from(
-      speciesContainer.querySelectorAll("input[type='checkbox']:checked")
-    ).map(function (checkbox) {
-      return checkbox.value;
-    });
+    const selectedSpecies = excludeDimension === "species"
+      ? []
+      : Array.from(
+          speciesContainer.querySelectorAll("input[type='checkbox']:checked")
+        ).map(checkbox => checkbox.value);
   
-    const selectedYears = Array.from(
-      yearContainer.querySelectorAll("input[type='checkbox']:checked")
-    ).map(function (checkbox) {
-      return checkbox.value;
-    });
+    const selectedYears = excludeDimension === "years"
+      ? []
+      : Array.from(
+          yearContainer.querySelectorAll("input[type='checkbox']:checked")
+        ).map(checkbox => checkbox.value);
   
     const selectedSource = sourceSelect.value;
   
-    // New classification filters.
-    const selectedCategory = categorySelect.value;
-    const selectedGeography = geographySelect.value;
-    const selectedFamily = familySelect.value;
-    const selectedSubfamily = subfamilySelect.value;
+    const selectedCategory = excludeDimension === "category"
+      ? "all"
+      : categorySelect.value;
+  
+    const selectedGeography = excludeDimension === "geography"
+      ? "all"
+      : geographySelect.value;
+  
+    const selectedFamily = excludeDimension === "family"
+      ? "all"
+      : familySelect.value;
+  
+    const selectedSubfamily = excludeDimension === "subfamily"
+      ? "all"
+      : subfamilySelect.value;
   
     const filteredSites = [];
   
@@ -361,8 +324,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const siteDate = getSiteDate(site, post);
   
         // Date range.
-        if (startDate && (!siteDate || siteDate < startDate)) return;
-        if (endDate && (!siteDate || siteDate > endDate)) return;
+        // The dates dimension can be excluded when calculating
+        // which dates are available under the other filters.
+        if (excludeDimension !== "dates") {
+          if (startDate && (!siteDate || siteDate < startDate)) return;
+          if (endDate && (!siteDate || siteDate > endDate)) return;
+        }
   
         // Year selection.
         if (selectedYears.length > 0) {
@@ -463,6 +430,377 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   
     return filteredSites;
+  }
+  
+  
+  // ----------------------------------------------------------
+  // Calculate available filter values
+  // ----------------------------------------------------------
+  
+  function getAvailableFilterValues(dimension) {
+  
+    const candidateSites = getFilteredSites(dimension);
+    const available = new Set();
+  
+    candidateSites.forEach(function (entry) {
+  
+      // Species.
+      if (dimension === "species") {
+  
+        entry.species.forEach(function (species) {
+          if (species.name) {
+            available.add(species.name);
+          }
+        });
+  
+        return;
+      }
+  
+      // Years.
+      if (dimension === "years") {
+  
+        if (entry.date && entry.date.length >= 4) {
+          available.add(entry.date.substring(0, 4));
+        }
+  
+        return;
+      }
+  
+      // Date boundaries.
+      if (dimension === "dates") {
+  
+        if (entry.date && entry.date.length >= 10) {
+          available.add(entry.date);
+        }
+  
+        return;
+      }
+  
+      // Classification-based availability.
+      entry.species.forEach(function (species) {
+  
+        const classification = speciesClassification.get(
+          normaliseSpeciesName(species.name)
+        );
+  
+        if (!classification) return;
+  
+        if (dimension === "category") {
+  
+          if (
+            classification.category === "butterfly" &&
+            classification.uk_status === "UK"
+          ) {
+            available.add("uk");
+          }
+  
+          if (
+            classification.category === "butterfly" &&
+            classification.uk_status === "non-UK"
+          ) {
+            available.add("non-uk");
+          }
+  
+          if (classification.category === "moth") {
+            available.add("moths");
+          }
+  
+        }
+  
+        if (dimension === "geography") {
+  
+          if (classification.seen_uk === "yes") {
+            available.add("uk");
+          }
+  
+          if (classification.seen_non_uk === "yes") {
+            available.add("overseas");
+          }
+  
+        }
+  
+        if (dimension === "family" && classification.family) {
+          available.add(classification.family);
+        }
+  
+        if (
+          dimension === "subfamily" &&
+          classification.sub_family
+        ) {
+          available.add(classification.sub_family);
+        }
+  
+      });
+  
+    });
+  
+    return available;
+  }
+  
+  
+  // ----------------------------------------------------------
+  // Update checkbox availability
+  // ----------------------------------------------------------
+  
+  function updateCheckboxAvailability(container, availableValues) {
+  
+    container.querySelectorAll("input[type='checkbox']").forEach(
+      function (checkbox) {
+  
+        // Retain a selected option even if the date range makes
+        // it temporarily impossible to find matching records.
+        const unavailable =
+          !availableValues.has(checkbox.value) &&
+          !checkbox.checked;
+  
+        checkbox.disabled = unavailable;
+  
+        const wrapper = checkbox.closest(".species-checkbox-option");
+  
+        if (wrapper) {
+          wrapper.classList.toggle(
+            "filter-option-unavailable",
+            unavailable
+          );
+        }
+  
+      }
+    );
+  
+  }
+  
+  
+  // ----------------------------------------------------------
+  // Update fixed classification dropdown availability
+  // ----------------------------------------------------------
+  
+  function updateFixedSelectAvailability(select, availableValues) {
+  
+    Array.from(select.options).forEach(function (option) {
+  
+      if (option.value === "all") {
+        option.disabled = false;
+        return;
+      }
+  
+      // Do not disable the current selection. This matters when
+      // the date range is incompatible with the selected filter:
+      // the date values must not be silently changed.
+      option.disabled =
+        !availableValues.has(option.value) &&
+        option.value !== select.value;
+  
+    });
+  
+  }
+  
+  
+  // ----------------------------------------------------------
+  // Rebuild Family and Sub-family dropdowns
+  // ----------------------------------------------------------
+  
+  function rebuildClassificationSelect(select, availableValues, allLabel) {
+  
+    const selectedValue = select.value;
+  
+    const values = Array.from(availableValues).sort(function (a, b) {
+      return a.localeCompare(b, "en-GB");
+    });
+  
+    // Preserve a current selection even if it temporarily has no
+    // matching records because of the date-range exception.
+    if (
+      selectedValue !== "all" &&
+      !availableValues.has(selectedValue)
+    ) {
+      values.push(selectedValue);
+    }
+  
+    select.replaceChildren();
+  
+    const allOption = document.createElement("option");
+    allOption.value = "all";
+    allOption.textContent = allLabel;
+    select.appendChild(allOption);
+  
+    values.forEach(function (value) {
+  
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+  
+      select.appendChild(option);
+  
+    });
+  
+    select.value = selectedValue || "all";
+  
+  }
+  
+  
+  // ----------------------------------------------------------
+  // Synchronise all available filter options
+  // ----------------------------------------------------------
+  
+  function updateFilterAvailability() {
+  
+    const availableSpecies = getAvailableFilterValues("species");
+    const availableYears = getAvailableFilterValues("years");
+  
+    const availableCategories = getAvailableFilterValues("category");
+    const availableGeography = getAvailableFilterValues("geography");
+  
+    const availableFamilies = getAvailableFilterValues("family");
+    const availableSubfamilies = getAvailableFilterValues("subfamily");
+  
+    const availableDates = Array.from(
+      getAvailableFilterValues("dates")
+    ).sort();
+  
+    // Species and Year checkboxes.
+    updateCheckboxAvailability(speciesContainer, availableSpecies);
+    updateCheckboxAvailability(yearContainer, availableYears);
+  
+    // Fixed classification options.
+    updateFixedSelectAvailability(
+      categorySelect,
+      availableCategories
+    );
+  
+    updateFixedSelectAvailability(
+      geographySelect,
+      availableGeography
+    );
+  
+    // Dynamic classification options.
+    rebuildClassificationSelect(
+      familySelect,
+      availableFamilies,
+      "All families"
+    );
+  
+    rebuildClassificationSelect(
+      subfamilySelect,
+      availableSubfamilies,
+      "All sub-families"
+    );
+  
+    // Date boundaries respond to the other filters.
+    // The actual From and To values are deliberately untouched.
+    if (availableDates.length > 0) {
+  
+      startDateInput.min = availableDates[0];
+      startDateInput.max = availableDates[availableDates.length - 1];
+  
+      endDateInput.min = availableDates[0];
+      endDateInput.max = availableDates[availableDates.length - 1];
+  
+    } else {
+  
+      startDateInput.removeAttribute("min");
+      startDateInput.removeAttribute("max");
+  
+      endDateInput.removeAttribute("min");
+      endDateInput.removeAttribute("max");
+  
+    }
+  
+  }
+  
+  
+  // ----------------------------------------------------------
+  // Reconcile selections after a filter changes
+  // ----------------------------------------------------------
+  
+  function reconcileFilters(anchor) {
+  
+    const dimensions = [
+      "species",
+      "years",
+      "category",
+      "geography",
+      "family",
+      "subfamily"
+    ];
+  
+    // The most recently changed dimension is the anchor.
+    // Its selections are retained while incompatible selections
+    // in the other dimensions are removed.
+    dimensions.forEach(function (dimension) {
+  
+      if (dimension === anchor) return;
+  
+      const available = getAvailableFilterValues(dimension);
+  
+      if (dimension === "species") {
+  
+        speciesContainer.querySelectorAll(
+          "input[type='checkbox']:checked"
+        ).forEach(function (checkbox) {
+  
+          if (!available.has(checkbox.value)) {
+            checkbox.checked = false;
+          }
+  
+        });
+  
+      }
+  
+      if (dimension === "years") {
+  
+        yearContainer.querySelectorAll(
+          "input[type='checkbox']:checked"
+        ).forEach(function (checkbox) {
+  
+          if (!available.has(checkbox.value)) {
+            checkbox.checked = false;
+          }
+  
+        });
+  
+      }
+  
+      if (
+        dimension === "category" &&
+        categorySelect.value !== "all" &&
+        !available.has(categorySelect.value)
+      ) {
+        categorySelect.value = "all";
+      }
+  
+      if (
+        dimension === "geography" &&
+        geographySelect.value !== "all" &&
+        !available.has(geographySelect.value)
+      ) {
+        geographySelect.value = "all";
+      }
+  
+      if (
+        dimension === "family" &&
+        familySelect.value !== "all" &&
+        !available.has(familySelect.value)
+      ) {
+        familySelect.value = "all";
+      }
+  
+      if (
+        dimension === "subfamily" &&
+        subfamilySelect.value !== "all" &&
+        !available.has(subfamilySelect.value)
+      ) {
+        subfamilySelect.value = "all";
+      }
+  
+    });
+  
+    // Update option availability after all incompatible selections
+    // have been removed.
+    updateFilterAvailability();
+  
+    updateSpeciesDropdownLabel();
+    updateYearDropdownLabel();
+  
   }
 
   // ----------------------------------------------------------
@@ -1977,19 +2315,21 @@ document.addEventListener("DOMContentLoaded", function () {
   // ----------------------------------------------------------
 
   function resetFilters() {
+
     startDateInput.value = "";
     endDateInput.value = "";
   
-    speciesContainer.querySelectorAll("input[type='checkbox']").forEach(function (checkbox) {
+    speciesContainer.querySelectorAll(
+      "input[type='checkbox']"
+    ).forEach(function (checkbox) {
       checkbox.checked = false;
     });
-    updateSpeciesDropdownLabel();
   
-    yearContainer.querySelectorAll("input[type='checkbox']").forEach(function (checkbox) {
+    yearContainer.querySelectorAll(
+      "input[type='checkbox']"
+    ).forEach(function (checkbox) {
       checkbox.checked = false;
     });
-    
-    updateYearDropdownLabel();
   
     sourceSelect.value = "";
     groupSelect.value = "";
@@ -2004,11 +2344,11 @@ document.addEventListener("DOMContentLoaded", function () {
     categorySelect.value = "all";
     geographySelect.value = "all";
     familySelect.value = "all";
-    
-    updateSubfamilyOptions();
     subfamilySelect.value = "all";
-    
+  
+    reconcileFilters(null);
     refreshExplorer();
+  
   }
 
   // ----------------------------------------------------------
@@ -2057,30 +2397,56 @@ document.addEventListener("DOMContentLoaded", function () {
   // Event listeners
   // ----------------------------------------------------------
   
-  startDateInput.addEventListener("change", refreshExplorer);
-  endDateInput.addEventListener("change", refreshExplorer);
+  function applyFilterChange(anchor) {
+    reconcileFilters(anchor);
+    refreshExplorer();
+  }
+  
+  // Dates: retain both date values and adapt the other filters.
+  startDateInput.addEventListener("change", function () {
+    applyFilterChange("dates");
+  });
+  
+  endDateInput.addEventListener("change", function () {
+    applyFilterChange("dates");
+  });
+  
+  // Species.
   speciesContainer.addEventListener("change", function () {
-    updateSpeciesDropdownLabel();
-    refreshExplorer();
+    applyFilterChange("species");
   });
+  
+  // Years.
   yearContainer.addEventListener("change", function () {
-    updateYearDropdownLabel();
-    refreshExplorer();
+    applyFilterChange("years");
   });
-  sourceSelect.addEventListener("change", refreshExplorer);
+  
+  // Data source.
+  sourceSelect.addEventListener("change", function () {
+    applyFilterChange("source");
+  });
+  
+  // Classification filters.
+  categorySelect.addEventListener("change", function () {
+    applyFilterChange("category");
+  });
+  
+  geographySelect.addEventListener("change", function () {
+    applyFilterChange("geography");
+  });
   
   familySelect.addEventListener("change", function () {
-    updateSubfamilyOptions();
-    subfamilySelect.value = "all";
-    refreshExplorer();
+    applyFilterChange("family");
   });
-
-  analysisSelect.addEventListener("change", refreshExplorer);
-  resetButton.addEventListener("click", resetFilters);
   
-  categorySelect.addEventListener("change", refreshExplorer);
-  geographySelect.addEventListener("change", refreshExplorer);
-  subfamilySelect.addEventListener("change", refreshExplorer);
+  subfamilySelect.addEventListener("change", function () {
+    applyFilterChange("subfamily");
+  });
+  
+  // Analysis selector.
+  analysisSelect.addEventListener("change", refreshExplorer);
+  
+  resetButton.addEventListener("click", resetFilters);
 
   // Seasonal measure selector.
   seasonalMeasureSelect.addEventListener("change", refreshExplorer);
@@ -2163,8 +2529,9 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       
       populateFilters();
-
+      reconcileFilters(null);
       loadingMessage.hidden = true;
+
       errorMessage.hidden = true;
 
       refreshExplorer();
