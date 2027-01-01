@@ -2231,25 +2231,36 @@ document.addEventListener("DOMContentLoaded", function () {
     yearLegend.style.fontSize = "0.85rem";
   
     selectedYears.forEach(function (year, index) {
-  
+
       const item = document.createElement("span");
       item.style.display = "inline-flex";
       item.style.alignItems = "center";
       item.style.gap = "0.4rem";
-  
-      const line = document.createElement("span");
-      line.style.display = "inline-block";
-      line.style.width = "25px";
-      line.style.borderTop = "2px " +
-        (yearLineStyles[index % yearLineStyles.length]
-          ? "dashed"
-          : "solid") +
-        " #555b55";
-  
+    
+      const dash =
+        yearLineStyles[index % yearLineStyles.length];
+    
+      const line = createSvgElement("svg", {
+        width: 32,
+        height: 10,
+        viewBox: "0 0 32 10",
+        style: "display: inline-block; overflow: visible;"
+      });
+    
+      line.appendChild(createSvgElement("line", {
+        x1: 0,
+        y1: 5,
+        x2: 32,
+        y2: 5,
+        stroke: "#555b55",
+        "stroke-width": 2,
+        "stroke-dasharray": dash || "none"
+      }));
+    
       item.appendChild(line);
       item.appendChild(document.createTextNode(year));
       yearLegend.appendChild(item);
-  
+    
     });
   
     detailsContainer.appendChild(yearLegend);
