@@ -4,6 +4,8 @@ baseurl: "/butterfly-diaries"
 title: "Butterfly Diaries"
 description: "A collection of butterfly and nature adventures on a quest to see all UK lepidoptera."
 
+image_base_2027: "https://raw.githubusercontent.com/christhaxter/butterflydiaries_images_2027/main/assets/images/"
+
 markdown: kramdown
 permalink: /:year/:month/:day/:title/
 
